@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -412,57 +413,122 @@
     // Fast list load: only lightweight summary rows are loaded first.
     // Full customer data is fetched only when a user opens that applicant.
     const FAST_PAGE_SIZE = 1200;
-    const API_TIMEOUT_MS = 25000;
 
-    async function fetchJsonSafe(url, options = {}, timeoutMs = API_TIMEOUT_MS) {
-        const controller = new AbortController();
+    // Reliability settings: Apps Script/Sheets can occasionally be slow when many users hit it together.
+    // Do not fail after only 25 seconds. GET requests retry automatically; POST is never auto-retried.
+    const API_TIMEOUT_MS = 60000;
+    const GET_MAX_RETRIES = 2;
+    const RETRY_BASE_DELAY_MS = 900;
+    const FAST_CACHE_TTL_MS = 60000; // 1 minute browser cache prevents repeated list calls.
+    const FAST_CACHE_PREFIX = 'anik_verifier_fast_v3:';
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    function fastCacheKey(url) {
+        // noCache is intentionally excluded so a forced refresh never creates another cache key.
+        return FAST_CACHE_PREFIX + url.replace(/([?&])noCache=1(&|$)/, '$1').replace(/[?&]$/, '');
+    }
+
+    function readFastCache(url, allowStale = false) {
+        try {
+            const raw = localStorage.getItem(fastCacheKey(url));
+            if (!raw) return null;
+            const cached = JSON.parse(raw);
+            if (!cached || !cached.savedAt || !cached.result) return null;
+            if (!allowStale && (Date.now() - cached.savedAt) > FAST_CACHE_TTL_MS) return null;
+            return cached.result;
+        } catch (_) { return null; }
+    }
+
+    function writeFastCache(url, result) {
+        try {
+            localStorage.setItem(fastCacheKey(url), JSON.stringify({ savedAt: Date.now(), result }));
+        } catch (_) {
+            // Storage full/private mode: dashboard must continue normally.
+        }
+    }
+
+    async function fetchJsonSafe(url, options = {}, timeoutMs = API_TIMEOUT_MS, retryCount = null) {
+        const method = String(options.method || 'GET').toUpperCase();
+        const maxRetries = retryCount === null ? (method === 'GET' ? GET_MAX_RETRIES : 0) : retryCount;
         const externalSignal = options.signal;
-        let externalAbortHandler = null;
 
-        if (externalSignal) {
-            if (externalSignal.aborted) controller.abort();
-            else {
-                externalAbortHandler = () => controller.abort();
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            const controller = new AbortController();
+            let externalAbortHandler = null;
+            let timedOut = false;
+            let cancelledByCaller = false;
+
+            if (externalSignal) {
+                if (externalSignal.aborted) {
+                    const cancelled = new Error('REQUEST_CANCELLED');
+                    cancelled.code = 'REQUEST_CANCELLED';
+                    throw cancelled;
+                }
+                externalAbortHandler = () => { cancelledByCaller = true; controller.abort(); };
                 externalSignal.addEventListener('abort', externalAbortHandler, { once: true });
             }
-        }
 
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-            const response = await fetch(url, {
-                ...options,
-                signal: controller.signal,
-                redirect: 'follow',
-                cache: 'no-store'
-            });
-
-            const raw = await response.text();
-            const text = (raw || '').trim();
-
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}${response.statusText ? ' - ' + response.statusText : ''}`);
-            }
-            if (!text) {
-                throw new Error('Server returned an empty response.');
-            }
-            if (/^<!doctype\s+html/i.test(text) || /^<html/i.test(text) || text.charAt(0) === '<') {
-                throw new Error('Google Apps Script returned HTML instead of JSON. Check the Web App deployment URL/access and deploy the latest version.');
-            }
+            const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
 
             try {
-                return JSON.parse(text);
-            } catch (jsonError) {
-                throw new Error('Server response is not valid JSON. First response: ' + text.slice(0, 120));
+                const response = await fetch(url, {
+                    ...options,
+                    signal: controller.signal,
+                    redirect: 'follow',
+                    cache: method === 'GET' ? 'default' : 'no-store',
+                    headers: {
+                        ...(options.headers || {}),
+                        ...(method !== 'GET' ? { 'Content-Type': 'text/plain;charset=utf-8' } : {})
+                    }
+                });
+
+                // Temporary Google/server errors can recover on the next try.
+                if ([429, 500, 502, 503, 504].includes(response.status) && attempt < maxRetries) {
+                    await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 350));
+                    continue;
+                }
+
+                const raw = await response.text();
+                const text = (raw || '').trim();
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}${response.statusText ? ' - ' + response.statusText : ''}`);
+                }
+                if (!text) throw new Error('Server returned an empty response.');
+                if (/^<!doctype\s+html/i.test(text) || /^<html/i.test(text) || text.charAt(0) === '<') {
+                    throw new Error('Google Apps Script returned HTML instead of JSON. Check Web App deployment/access.');
+                }
+
+                try {
+                    return JSON.parse(text);
+                } catch (_) {
+                    throw new Error('Server response is not valid JSON. First response: ' + text.slice(0, 120));
+                }
+            } catch (error) {
+                if (cancelledByCaller) {
+                    const cancelled = new Error('REQUEST_CANCELLED');
+                    cancelled.code = 'REQUEST_CANCELLED';
+                    throw cancelled;
+                }
+
+                const retryableNetworkError = error && (error.name === 'TypeError' || error.name === 'AbortError');
+                if ((timedOut || retryableNetworkError) && attempt < maxRetries) {
+                    await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 350));
+                    continue;
+                }
+
+                if (timedOut || (error && error.name === 'AbortError')) {
+                    throw new Error('Server busy आहे. थोडा उशीर झाला; कृपया पुन्हा प्रयत्न करा.');
+                }
+                throw error;
+            } finally {
+                clearTimeout(timer);
+                if (externalSignal && externalAbortHandler) externalSignal.removeEventListener('abort', externalAbortHandler);
             }
-        } catch (error) {
-            if (error && error.name === 'AbortError') {
-                throw new Error('Request timed out or was cancelled. Please try again.');
-            }
-            throw error;
-        } finally {
-            clearTimeout(timer);
-            if (externalSignal && externalAbortHandler) externalSignal.removeEventListener('abort', externalAbortHandler);
         }
+
+        throw new Error('Request failed. Please try again.');
     }
 
     function getTodayISO() {
@@ -497,37 +563,57 @@
         fetchData();
     });
 
+    function applyFastResult(result) {
+        allApplicants = (Array.isArray(result && result.data) ? result.data : []).sort((a, b) => {
+            const dateA = parseDate(a.actualTime || a.timestamp || a.Timestamp || a.visitDate);
+            const dateB = parseDate(b.actualTime || b.timestamp || b.Timestamp || b.visitDate);
+            return (dateB ? dateB.getTime() : 0) - (dateA ? dateA.getTime() : 0);
+        });
+        populateUnitFilter(allApplicants);
+        populateStaffFilter(allApplicants);
+        filterAndRender();
+    }
+
     async function fetchData(forceNoCache = false) {
-        // Cancel an older list request when the user quickly changes date/range.
+        // Only one list request per browser tab. Older request is cancelled when filters are reloaded.
         if (dataFetchController) dataFetchController.abort();
         const requestController = new AbortController();
         dataFetchController = requestController;
         const showFullLoader = allApplicants.length === 0;
+        const baseUrl = buildFastDataUrl();
+
+        // Very recent cache = instant dashboard and zero extra server hit.
+        if (!forceNoCache) {
+            const cached = readFastCache(baseUrl, false);
+            if (cached && cached.status === 'success') {
+                applyFastResult(cached);
+                if (showFullLoader) ui.pageLoader.classList.add('hidden');
+                if (dataFetchController === requestController) dataFetchController = null;
+                return;
+            }
+        }
 
         try {
             if (showFullLoader) ui.pageLoader.classList.remove('hidden');
-            let url = buildFastDataUrl();
+            let url = baseUrl;
             if (forceNoCache === true) url += '&noCache=1';
 
-            const result = await fetchJsonSafe(url, { method: 'GET', signal: requestController.signal });
+            const result = await fetchJsonSafe(url, { method: 'GET', signal: requestController.signal }, API_TIMEOUT_MS, GET_MAX_RETRIES);
             if (result.status !== 'success') throw new Error(result.message || 'Unknown server error');
 
-            allApplicants = (Array.isArray(result.data) ? result.data : []).sort((a, b) => {
-                const dateA = parseDate(a.actualTime || a.timestamp || a.Timestamp || a.visitDate);
-                const dateB = parseDate(b.actualTime || b.timestamp || b.Timestamp || b.visitDate);
-                return (dateB ? dateB.getTime() : 0) - (dateA ? dateA.getTime() : 0);
-            });
-
-            populateUnitFilter(allApplicants);
-            populateStaffFilter(allApplicants);
-            filterAndRender();
+            writeFastCache(baseUrl, result);
+            applyFastResult(result);
         } catch (error) {
-            // A newer request replaced this one; do not flash a false error.
-            if (requestController.signal.aborted) return;
+            // A newer request replaced this one; do not show a false timeout/cancel error.
+            if (requestController.signal.aborted || error.code === 'REQUEST_CANCELLED') return;
 
-            // Keep already-loaded data visible if a refresh fails.
-            if (allApplicants.length === 0) {
-                ui.applicantListContainer.innerHTML = `<p style="text-align:center; padding:20px; color:var(--danger-color); font-weight:600;">डेटा लोड करताना त्रुटी: ${error.message}</p>`;
+            // If server is temporarily busy, show older cached data instead of a blank/error page.
+            const stale = readFastCache(baseUrl, true);
+            if (allApplicants.length === 0 && stale && stale.status === 'success') {
+                applyFastResult(stale);
+                console.warn('Server busy; showing cached data.', error);
+            } else if (allApplicants.length === 0) {
+                ui.applicantListContainer.innerHTML = `<p style="text-align:center; padding:20px; color:var(--danger-color); font-weight:600;">डेटा सध्या लोड होत नाही: ${error.message}<br><button type="button" onclick="fetchData(true)" style="margin-top:12px;padding:9px 16px;border:0;border-radius:20px;cursor:pointer;">पुन्हा प्रयत्न करा</button></p>`;
             } else {
                 console.error('Refresh failed:', error);
             }
@@ -897,7 +983,7 @@
                 const formData = new FormData(form); 
                 const data = { action: 'updateVerification', row: currentApplicant.row }; 
                 for (let [k, v] of formData.entries()) data[k] = v; 
-                const result = await fetchJsonSafe(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) }, 35000); 
+                const result = await fetchJsonSafe(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) }, 60000, 0); 
                 if (result.status === 'success') { 
                     applicantDetailsCache.delete(Number(currentApplicant.row)); 
                     statusEl.style.color = 'var(--success-color)'; 
@@ -907,8 +993,22 @@
                     btn.innerHTML = '<i class="fas fa-check-circle"></i> अपडेट पूर्ण झाले';
                     btn.style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
 
-                    // यादी background मध्ये refresh
-                    setTimeout(() => fetchData(true), 300);
+                    // पूर्ण list पुन्हा server वरून आणू नका.
+                    // अनेक verifier एकाच वेळी update करत असतील तर हा बदल server load खूप कमी करतो.
+                    const localUpdate = {
+                        VerificationStatus: data.verificationStatus || 'Pending',
+                        IsInfoCorrect: data.isInfoCorrect || '',
+                        IsVideoCallDone: data.isVideoCallDone || '',
+                        cast: data.cast || '',
+                        ApprovedLoanAmount: data.approvedLoanAmount || '',
+                        VerifierRemarks: data.verifierRemarks || '',
+                        VerifierName: data.verifierName || ''
+                    };
+                    Object.assign(currentApplicant, localUpdate);
+                    const summaryRow = allApplicants.find(a => Number(a.row) === Number(currentApplicant.row));
+                    if (summaryRow) Object.assign(summaryRow, localUpdate);
+                    applicantDetailsCache.set(Number(currentApplicant.row), { ...currentApplicant });
+                    filterAndRender();
 
                     // Button पुन्हा normal
                     setTimeout(() => {
