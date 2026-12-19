@@ -1,7 +1,4 @@
-
-
-
-
+html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -10,230 +7,907 @@
     <title>ब्रांच मॅनेजर डॅशबोर्ड - अनिक फायनान्शियल</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #007bff; --primary-rgb: 0, 123, 255; --primary-dark: #0056b3;
-            --success-color: #28a745; --success-rgb: 40, 167, 69;
-            --danger-color: #dc3545; --danger-rgb: 220, 53, 69;
-            --warning-color: #ffc107; --warning-rgb: 255, 193, 7;
-            
-            --light-bg: #f5f7fa; --white-color: #ffffff;
-            --dark-text: #2c3e50; --light-text: #7f8c8d; --border-color: #dfe6e9;
-            
-            --card-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            --card-shadow-hover: 0 10px 25px rgba(0,0,0,0.1);
-            --border-radius-md: 10px; --border-radius-lg: 15px;
-            --transition-speed: 0.2s ease-in-out;
+            --primary: #2563eb;
+            --primary-rgb: 37, 99, 235;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+
+            --success: #10b981;
+            --success-rgb: 16, 185, 129;
+            --success-soft: #ecfdf5;
+
+            --danger: #ef4444;
+            --danger-rgb: 239, 68, 68;
+            --danger-soft: #fef2f2;
+
+            --warning: #f59e0b;
+            --warning-rgb: 245, 158, 11;
+            --warning-soft: #fffbeb;
+
+            --bg-app: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.10);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { 
-            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; 
-            background-color: var(--light-bg); margin: 0; color: var(--dark-text);
-            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--bg-app);
+            margin: 0;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
-            overflow-y: auto; /* Desktop + mobile page scroll enabled */
+            overflow-y: auto;
+            line-height: 1.5;
         }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(var(--primary-rgb), 0.4); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(var(--primary-rgb), 0.7); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        #full-page-loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.3s ease, visibility 0.3s; backdrop-filter: blur(5px); }
-        .loader-spinner { border: 5px solid #f3f3f3; border-top: 5px solid var(--primary-color); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
-        #full-page-loader p { font-weight: 600; margin-top: 20px; font-size: 1.1rem; color: var(--dark-text); }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        #full-page-loader.hidden { opacity: 0; visibility: hidden; }
+        /* Full Page Loader */
+        #full-page-loader {
+            position: fixed; inset: 0;
+            background: rgba(248, 250, 252, 0.88);
+            backdrop-filter: blur(8px);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: opacity 0.25s ease, visibility 0.25s;
+        }
+        #full-page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-card {
+            background: var(--bg-surface);
+            padding: 28px 36px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
+            text-align: center;
+        }
+        .loader-spinner {
+            width: 44px; height: 44px;
+            border: 4px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .loader-card p { margin: 0; font-weight: 600; font-size: 0.98rem; color: var(--text-main); }
+        .loader-card span { font-size: 0.82rem; color: var(--text-muted); }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .dashboard-container { display: flex; flex-direction: column; min-height: 100vh; height: auto; }
-        .top-bar-subtitle { margin: 6px 0 0; color: var(--light-text); font-size: 0.9rem; font-weight: 500; }
-        .filter-summary { padding: 10px 15px; border-bottom: 1px solid var(--border-color); background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-        .summary-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(var(--primary-rgb), 0.08); color: var(--primary-dark); font-weight: 700; font-size: 0.85rem; }
-        .summary-chip i { color: var(--primary-color); }
-        .summary-note { font-size: 0.82rem; color: var(--light-text); font-weight: 500; }
-    
-        .top-bar { background-color: var(--white-color); padding: 15px 30px; border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.03); z-index: 100; }
-        .top-bar-header h1 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 15px; font-weight: 700; color: #1e2a38; }
-        .top-bar-header img { height: 35px; }
-        .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
-        
-        .kpi-card { background-color: var(--white-color); border-radius: var(--border-radius-lg); padding: 15px 20px; transition: all var(--transition-speed); cursor: pointer; display: flex; align-items: center; gap: 15px; border: 1px solid var(--border-color); box-shadow: var(--card-shadow); position: relative; overflow: hidden; }
-        .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background-color: var(--color); transition: width 0.3s; }
-        .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
-        
-        /* Active KPI Style */
-        .kpi-card.active-filter { border-color: var(--color); box-shadow: 0 0 0 3px rgba(0,0,0,0.05); transform: translateY(-3px); }
-        .kpi-card.active-filter::before { width: 10px; }
+        /* Toast Notification */
+        #toast-container {
+            position: fixed; bottom: 24px; right: 24px;
+            z-index: 10000; display: flex; flex-direction: column; gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            pointer-events: auto;
+            background: #0f172a; color: #fff;
+            padding: 12px 18px; border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            font-size: 0.88rem; font-weight: 600;
+            display: flex; align-items: center; gap: 10px;
+            animation: toastIn 0.22s ease;
+            max-width: 360px;
+        }
+        .toast.success { background: #065f46; }
+        .toast.error { background: #991b1b; }
+        .toast.info { background: #1e40af; }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-        .kpi-icon { font-size: 1.5rem; width: 45px; height: 45px; border-radius: 50%; display: grid; place-items: center; color: var(--white-color); flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        #kpi-total { --color: var(--primary-color); } #kpi-pending { --color: var(--warning-color); } #kpi-approved { --color: var(--success-color); } #kpi-rejected { --color: var(--danger-color); }
-        #kpi-total .kpi-icon { background: linear-gradient(135deg, #007bff, #0056b3); } #kpi-pending .kpi-icon { background: linear-gradient(135deg, #ffc107, #e0a800); } #kpi-approved .kpi-icon { background: linear-gradient(135deg, #28a745, #1e7e34); } #kpi-rejected .kpi-icon { background: linear-gradient(135deg, #dc3545, #b02a37); }
-        .kpi-content h3 { margin: 0 0 3px 0; font-size: 2.2rem; font-weight: 700; line-height: 1; }
-        .kpi-content p { margin: 0; color: var(--light-text); font-weight: 600; font-size: 0.9rem; }
-        #kpi-total h3 { color: var(--primary-dark); } #kpi-pending h3 { color: #d39e00; } #kpi-approved h3 { color: var(--success-color); } #kpi-rejected h3 { color: var(--danger-color); }
+        /* Layout Container */
+        .dashboard-container { display: flex; flex-direction: column; min-height: 100vh; }
 
-        .main-layout { display: flex; flex: 1; overflow: visible; position: relative; min-height: calc(100vh - 190px); }
-        .applicant-sidebar { width: 400px; background-color: var(--white-color); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; transition: transform 0.3s ease; z-index: 50; align-self: flex-start; max-height: calc(100vh - 190px); position: sticky; top: 0; }
-        
-        .sidebar-filters { padding: 15px; border-bottom: 1px solid var(--border-color); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background-color: #fcfdff; flex-shrink: 0; }
+        /* Top Bar */
+        .top-bar {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px 18px;
+            box-shadow: var(--shadow-xs);
+            z-index: 100;
+        }
+        .top-bar-row {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; flex-wrap: wrap;
+        }
+        .top-bar-header { display: flex; align-items: center; gap: 14px; }
+        .brand-logo-wrap {
+            background: var(--bg-subtle); border: 1px solid var(--border);
+            padding: 6px 10px; border-radius: 10px; display: flex; align-items: center;
+        }
+        .top-bar-header img { height: 30px; display: block; }
+        .top-bar-title h1 {
+            margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+        .top-bar-subtitle {
+            margin: 2px 0 0; color: var(--text-muted); font-size: 0.8rem; font-weight: 500;
+        }
+
+        .top-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .top-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 8px 14px; border-radius: 9px;
+            font-size: 0.84rem; font-weight: 600; font-family: inherit;
+            border: 1px solid var(--border); background: var(--bg-surface);
+            color: var(--text-main); cursor: pointer; transition: all var(--transition);
+        }
+        .top-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); transform: translateY(-1px); }
+        .top-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .top-btn.primary:hover { background: var(--primary-dark); }
+        .top-btn.emerald { background: var(--success-soft); color: #047857; border-color: rgba(var(--success-rgb), 0.25); }
+        .top-btn.emerald:hover { background: #d1fae5; }
+        .top-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        /* KPI Strip */
+        .kpi-container {
+            display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 14px; margin-top: 16px;
+        }
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex; align-items: center; gap: 14px;
+            cursor: pointer; transition: all var(--transition);
+            position: relative; overflow: hidden;
+            box-shadow: var(--shadow-xs);
+        }
+        .kpi-card::after {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+            background: var(--kpi-color); transition: width var(--transition);
+        }
+        .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+        .kpi-card.active-filter {
+            border-color: var(--kpi-color);
+            background: var(--kpi-soft);
+            box-shadow: 0 0 0 3px rgba(var(--kpi-rgb), 0.12);
+        }
+        .kpi-card.active-filter::after { width: 6px; }
+
+        #kpi-total { --kpi-color: var(--primary); --kpi-rgb: var(--primary-rgb); --kpi-soft: #f8fbff; }
+        #kpi-pending { --kpi-color: var(--warning); --kpi-rgb: var(--warning-rgb); --kpi-soft: #fffdf5; }
+        #kpi-approved { --kpi-color: var(--success); --kpi-rgb: var(--success-rgb); --kpi-soft: #f4fbf8; }
+        #kpi-rejected { --kpi-color: var(--danger); --kpi-rgb: var(--danger-rgb); --kpi-soft: #fff7f7; }
+
+        .kpi-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0;
+        }
+        #kpi-total .kpi-icon { background: var(--primary-soft); color: var(--primary); }
+        #kpi-pending .kpi-icon { background: var(--warning-soft); color: #b45309; }
+        #kpi-approved .kpi-icon { background: var(--success-soft); color: #059669; }
+        #kpi-rejected .kpi-icon { background: var(--danger-soft); color: #dc2626; }
+
+        .kpi-content { min-width: 0; flex: 1; }
+        .kpi-content h3 { margin: 0; font-size: 1.7rem; font-weight: 800; line-height: 1.1; color: var(--text-main); }
+        .kpi-content p { margin: 3px 0 0; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+        .kpi-sub { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Main Split Layout */
+        .main-layout { display: flex; flex: 1; align-items: flex-start; position: relative; }
+
+        /* Sidebar */
+        .applicant-sidebar {
+            width: 410px; flex-shrink: 0;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            position: sticky; top: 0;
+            height: 100vh;
+            z-index: 40;
+        }
+
+        .sidebar-filters {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-subtle);
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            flex-shrink: 0;
+        }
         .filter-group.full-width { grid-column: 1 / -1; }
-        .sidebar-filters input, .sidebar-filters select { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 0.95rem; transition: border-color var(--transition-speed); }
-        .sidebar-filters input:focus, .sidebar-filters select:focus { border-color: var(--primary-color); outline: none; }
-        .date-filter-label { font-size: 0.8rem; font-weight: 600; color: var(--dark-text); margin-bottom: 3px; display: block; }
-        .sidebar-filters input:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
-        .clear-filter-btn { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--primary-rgb), 0.25); background: rgba(var(--primary-rgb), 0.08); color: var(--primary-dark); font-weight: 700; cursor: pointer; transition: all var(--transition-speed); font-family: inherit; }
-        .clear-filter-btn:hover { background: rgba(var(--primary-rgb), 0.14); transform: translateY(-1px); }
-        .data-load-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .data-load-btn { width: 100%; padding: 10px 10px; border-radius: 8px; border: 1px solid rgba(var(--primary-rgb), 0.25); font-family: inherit; font-weight: 700; cursor: pointer; transition: all var(--transition-speed); display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
-        .data-load-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
-        .data-load-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
-        #load-date-data-btn { grid-column: 1 / -1; background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
-        #load-current-month-btn { background: #eef6ff; color: var(--primary-dark); }
-        #load-previous-month-btn { background: #fff8e6; color: #9a6700; border-color: rgba(255,193,7,.55); }
-        #date-filter-hint { grid-column: 1 / -1; font-size: 0.78rem; color: var(--light-text); margin-top: -4px; line-height: 1.4; }
 
-        .applicant-list-container { flex: 1; overflow-y: auto; background-color: #fff; }
-        .applicant-item { display: flex; flex-direction: column; gap: 6px; padding: 15px; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background-color var(--transition-speed); position: relative; }
-        .applicant-item:hover { background-color: #f8f9fa; }
-        .applicant-item.active { background-color: rgba(var(--primary-rgb), 0.05); }
-        .applicant-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background-color: var(--primary-color); }
-        .applicant-info h4 { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--dark-text); }
-        .applicant-info p { margin: 4px 0 0; font-size: 0.85rem; color: var(--light-text); }
-        .status-pill { padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
-        .status-pill.Approved { background-color: rgba(var(--success-rgb), 0.1); color: var(--success-color); border: 1px solid rgba(var(--success-rgb), 0.2); } .status-pill.Rejected { background-color: rgba(var(--danger-rgb), 0.1); color: var(--danger-color); border: 1px solid rgba(var(--danger-rgb), 0.2); } .status-pill.Pending { background-color: rgba(var(--warning-rgb), 0.15); color: #b07d03; border: 1px solid rgba(var(--warning-rgb), 0.2); }
-        
-        .details-panel { flex: 1; padding: 25px; overflow: visible; background-color: var(--light-bg); scroll-behavior: smooth; min-width: 0; }
-        #welcome-message { text-align: center; padding-top: 15vh; color: var(--light-text); opacity: 0.8; }
-        #welcome-message i { animation: pulse 2s infinite ease-in-out; margin-bottom: 15px; color: var(--primary-color); }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-        .details-view-card { background-color: var(--white-color); border-radius: var(--border-radius-lg); box-shadow: var(--card-shadow); overflow: hidden; margin-bottom: 30px; }
-        
-        .details-header { padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); background: #fff; flex-wrap: wrap; gap: 15px; }
-        .details-header .header-left { display: flex; align-items: center; gap: 15px; flex: 1; }
+        .search-wrap { position: relative; }
+        .search-wrap i.search-icon {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 0.88rem; pointer-events: none;
+        }
+        .search-wrap input { padding-left: 34px !important; padding-right: 32px !important; }
+        .search-clear-btn {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            border: none; background: transparent; color: var(--text-muted);
+            cursor: pointer; width: 24px; height: 24px; border-radius: 50%;
+            display: none; place-items: center; font-size: 0.85rem;
+        }
+        .search-clear-btn.visible { display: grid; }
+        .search-clear-btn:hover { background: #e2e8f0; color: var(--text-main); }
 
-        #back-to-list-btn { display: none; margin-right: 10px; background: #f0f2f5; border: 1px solid var(--border-color); color: var(--dark-text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; place-items: center; }
+        .date-filter-label {
+            font-size: 0.74rem; font-weight: 700; color: var(--text-secondary);
+            margin-bottom: 3px; display: block; text-transform: uppercase; letter-spacing: 0.02em;
+        }
+        .sidebar-filters input, .sidebar-filters select {
+            width: 100%; padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-size: 0.86rem; font-family: inherit; font-weight: 500;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .sidebar-filters input:focus, .sidebar-filters select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+            outline: none;
+        }
+        .sidebar-filters input:disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
 
-        .whatsapp-copy-tool { padding: 15px 25px; background-color: #f1fff7; border-bottom: 1px solid var(--border-color); }
-        .whatsapp-link-box-container { border: 1px solid #c7e5d2; border-radius: 8px; background-color: var(--white-color); padding: 15px; display: flex; flex-direction: column; gap: 10px; }
-        .whatsapp-link-box-container h4 { margin: 0; font-size: 1rem; color: #075e54; font-weight: 600; }
-        #jitsi-link-display { padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; background-color: #f8fafc; overflow-x: auto; white-space: nowrap; }
-        #jitsi-link-display b { font-family: monospace; color: var(--primary-dark); font-size: 0.95rem; }
-        #copy-whatsapp-btn { background-color: #25d366; color: white; padding: 8px 15px; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9rem; align-self: flex-start; }
-        #copy-whatsapp-btn:hover { background-color: #128c7e; }
+        .data-load-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .data-load-btn {
+            padding: 8px 10px; border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            font-family: inherit; font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; transition: all var(--transition);
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .data-load-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+        .data-load-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        #load-date-data-btn { grid-column: 1 / -1; background: var(--primary); color: #fff; border-color: var(--primary); }
+        #load-date-data-btn:hover:not(:disabled) { background: var(--primary-dark); }
+        #load-current-month-btn { background: var(--primary-soft); color: var(--primary-dark); border-color: rgba(var(--primary-rgb), 0.25); }
+        #load-previous-month-btn { background: var(--warning-soft); color: #92400e; border-color: rgba(var(--warning-rgb), 0.35); }
 
-        .header-actions { display: flex; align-items: center; gap: 10px; order: 3; }
-        .action-button { padding: 10px 18px; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all var(--transition-speed); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;}
-        .call-button { background-color: var(--success-color); color: white; box-shadow: 0 4px 10px rgba(var(--success-rgb), 0.2); }
-        .call-button:hover { background-color: #1e7e34; transform: translateY(-2px); }
-        
-        .details-header .loan-amounts { text-align: right; order: 2; }
-        .details-header .loan-amount { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); margin: 0; }
+        #date-filter-hint {
+            grid-column: 1 / -1; font-size: 0.74rem; color: var(--text-muted);
+            line-height: 1.35; padding: 2px 2px 0;
+        }
 
-        .tabs-container { overflow-x: auto; white-space: nowrap; background-color: #fff; border-bottom: 1px solid var(--border-color); padding: 0 20px; }
-        .tabs { display: flex; border-bottom: 2px solid transparent; }
-        .tab-button { padding: 15px 20px; border: none; background: transparent; cursor: pointer; font-size: 0.95rem; font-weight: 600; color: var(--light-text); transition: color var(--transition-speed); display: inline-flex; align-items: center; gap: 8px; border-bottom: 3px solid transparent; }
-        .tab-button.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
-        .tab-button:hover { color: var(--primary-color); }
-        
-        .tab-content { display: none; padding: 25px; animation: fadeIn 0.3s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .clear-filter-btn {
+            width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong); background: var(--bg-surface);
+            color: var(--text-secondary); font-weight: 700; font-size: 0.82rem;
+            cursor: pointer; transition: all var(--transition); font-family: inherit;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .clear-filter-btn:hover { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+        /* Filter Summary Strip */
+        .filter-summary {
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+        }
+        .summary-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px; border-radius: 999px;
+            background: var(--primary-soft); color: var(--primary-dark);
+            font-weight: 700; font-size: 0.76rem;
+        }
+        .summary-note { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; width: 100%; }
+
+        /* Applicant List */
+        .applicant-list-container {
+            flex: 1; overflow-y: auto; background: var(--bg-surface);
+            padding: 8px;
+        }
+        .applicant-item {
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--bg-surface);
+            position: relative;
+        }
+        .applicant-item:hover {
+            border-color: #93c5fd;
+            background: #f8fbff;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-xs);
+        }
+        .applicant-item.active {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.14);
+        }
+        .app-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .applicant-info h4 {
+            margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--text-main);
+            line-height: 1.3;
+        }
+        .app-item-meta {
+            margin: 4px 0 0; font-size: 0.79rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .app-item-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border);
+            font-size: 0.78rem;
+        }
+        .app-loan-tag {
+            font-weight: 700; color: var(--primary-dark);
+            background: #eff6ff; padding: 2px 8px; border-radius: 6px;
+        }
+        .app-officer-tag { color: var(--text-secondary); font-weight: 600; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .status-pill {
+            padding: 3px 9px; border-radius: 999px; font-size: 0.72rem;
+            font-weight: 700; white-space: nowrap; flex-shrink: 0;
+        }
+        .status-pill.Approved { background: var(--success-soft); color: #047857; border: 1px solid rgba(var(--success-rgb), 0.25); }
+        .status-pill.Rejected { background: var(--danger-soft); color: #b91c1c; border: 1px solid rgba(var(--danger-rgb), 0.25); }
+        .status-pill.Pending { background: var(--warning-soft); color: #b45309; border: 1px solid rgba(var(--warning-rgb), 0.3); }
+
+        .load-more-list-btn {
+            width: 100%; padding: 10px; margin-top: 4px;
+            border-radius: 10px; border: 1px dashed var(--primary);
+            background: var(--primary-soft); color: var(--primary-dark);
+            font-weight: 700; font-size: 0.84rem; font-family: inherit;
+            cursor: pointer; transition: background var(--transition);
+        }
+        .load-more-list-btn:hover { background: #dbeafe; }
+
+        /* Details Panel */
+        .details-panel {
+            flex: 1; padding: 22px 24px 60px; min-width: 0;
+        }
+        #welcome-message {
+            background: var(--bg-surface); border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-lg); padding: 60px 24px;
+            text-align: center; color: var(--text-muted); max-width: 680px; margin: 40px auto;
+        }
+        .welcome-icon-ring {
+            width: 78px; height: 78px; margin: 0 auto 18px;
+            border-radius: 50%; background: var(--primary-soft); color: var(--primary);
+            display: grid; place-items: center; font-size: 2rem;
+        }
+        #welcome-message h2 { margin: 0 0 8px; color: var(--text-main); font-size: 1.35rem; }
+        #welcome-message p { margin: 0; font-size: 0.94rem; }
+
+        .details-view-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        /* Applicant Navigation Bar */
+        .details-nav-strip {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 20px; background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border); gap: 10px; flex-wrap: wrap;
+        }
+        .nav-strip-left { display: flex; align-items: center; gap: 10px; }
+        .nav-position-badge {
+            font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);
+            background: var(--bg-surface); border: 1px solid var(--border);
+            padding: 4px 10px; border-radius: 999px;
+        }
+        .nav-strip-actions { display: flex; align-items: center; gap: 6px; }
+        .mini-nav-btn {
+            padding: 5px 11px; border-radius: 8px;
+            border: 1px solid var(--border-strong); background: var(--bg-surface);
+            color: var(--text-main); font-size: 0.78rem; font-weight: 700;
+            font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+            transition: all var(--transition);
+        }
+        .mini-nav-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+        .mini-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        #back-to-list-btn {
+            display: none; background: var(--bg-surface); border: 1px solid var(--border-strong);
+            color: var(--text-main); width: 36px; height: 36px; border-radius: 10px;
+            cursor: pointer; font-size: 1rem; place-items: center; flex-shrink: 0;
+        }
+
+        /* Hero Header */
+        .details-header {
+            padding: 20px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border);
+            gap: 16px; flex-wrap: wrap;
+        }
+        .header-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+        .avatar-circle {
+            width: 52px; height: 52px; border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff; font-weight: 800; font-size: 1.2rem;
+            display: grid; place-items: center; flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+        }
+        .header-title-block h2 { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
+        .header-subline {
+            margin: 4px 0 0; font-size: 0.85rem; color: var(--text-secondary);
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+        .header-phone-link {
+            color: var(--primary-dark); text-decoration: none; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--primary-soft); padding: 2px 8px; border-radius: 6px;
+        }
+        .header-phone-link:hover { background: #dbeafe; }
+
+        .header-right-cluster { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .loan-amount-box {
+            background: var(--bg-subtle); border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 10px; text-align: right;
+        }
+        .loan-amount-box span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+        .loan-amount-box strong { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .action-button {
+            padding: 9px 15px; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: 700; font-size: 0.85rem; font-family: inherit;
+            transition: all var(--transition); white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+        }
+        .call-button { background: var(--success); color: #fff; box-shadow: 0 4px 10px rgba(var(--success-rgb), 0.22); }
+        .call-button:hover { background: #059669; transform: translateY(-1px); }
+        .wa-direct-btn { background: #22c55e; color: #fff; }
+        .wa-direct-btn:hover { background: #16a34a; transform: translateY(-1px); }
+
+        /* WhatsApp Copy Bar */
+        .whatsapp-copy-tool { padding: 12px 24px; background: #f0fdf4; border-bottom: 1px solid #dcfce7; }
+        .whatsapp-link-box-container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .whatsapp-link-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+        .whatsapp-link-info i { color: #16a34a; font-size: 1.2rem; }
+        #jitsi-link-display {
+            font-size: 0.83rem; color: #166534; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        #jitsi-link-display b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--primary-dark); }
+        #copy-whatsapp-btn {
+            background: #16a34a; color: #fff; padding: 7px 14px; border: none; border-radius: 8px;
+            cursor: pointer; font-weight: 700; font-size: 0.82rem; font-family: inherit;
+            display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+        }
+        #copy-whatsapp-btn:hover { background: #15803d; }
+
+        /* Tabs */
+        .tabs-container {
+            overflow-x: auto; white-space: nowrap;
+            background: var(--bg-surface); border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+        }
+        .tabs { display: flex; gap: 4px; }
+        .tab-button {
+            padding: 13px 16px; border: none; background: transparent; cursor: pointer;
+            font-size: 0.88rem; font-weight: 700; font-family: inherit;
+            color: var(--text-muted); transition: all var(--transition);
+            display: inline-flex; align-items: center; gap: 7px;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-button:hover { color: var(--primary); background: var(--bg-subtle); }
+        .tab-button.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        .tab-content { display: none; padding: 22px 24px; animation: fadeIn 0.2s ease; }
         .tab-content.active { display: block; }
-        .tab-content h3 { font-size: 1.2rem; margin: 0 0 20px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; display: flex; align-items: center; gap: 10px; color: var(--primary-dark); }
-        
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
-        .info-group { display: flex; align-items: flex-start; gap: 12px; background: #fcfdff; padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border-color); border-left: 4px solid var(--primary-color); }
-        .info-group i { color: var(--primary-color); font-size: 1.1rem; margin-top: 4px; }
-        .info-group label { font-weight: 600; color: var(--dark-text); font-size: 0.85rem; margin-bottom: 3px; display: block; }
-        .info-group p { margin: 0; color: var(--light-text); font-weight: 500; font-size: 0.95rem; word-break: break-word; }
-        
-        .map-container img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border-color); }
-        .map-container a.map-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; text-decoration: none; color: var(--primary-color); font-weight: 600; }
-        
-        .photo-gallery, .document-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; }
-        .photo-link-item { display: block; border-radius: 8px; overflow: hidden; background-color: #f8f9fa; border: 1px solid var(--border-color); transition: transform 0.2s; text-decoration: none; }
-        .photo-link-item:hover { transform: translateY(-3px); box-shadow: 0 5px 10px rgba(0,0,0,0.05); border-color: var(--primary-color); }
-        .photo-link-item .photo-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100px; color: var(--dark-text); font-weight: 600; font-size: 0.9rem; }
-        .photo-link-item i { font-size: 2rem; color: var(--primary-color); margin-bottom: 8px; }
-        
-        .verification-section { border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-bottom: 20px; background-color: var(--white-color); }
-        .verification-section h4 { margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 15px; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; color: var(--primary-dark); }
-        .verification-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-content h3 {
+            font-size: 1.05rem; margin: 0 0 16px; padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 8px; color: var(--text-main);
+        }
+
+        /* Financial Health Cards & Bar */
+        .finance-hero-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px; margin-bottom: 18px;
+        }
+        .finance-stat-card {
+            background: var(--bg-subtle); border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 16px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .finance-stat-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+        }
+        .finance-stat-card label { display: block; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+        .finance-stat-card strong { font-size: 1.25rem; font-weight: 800; }
+
+        .health-meter-box {
+            background: var(--bg-subtle); border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 16px; margin-bottom: 22px;
+        }
+        .health-meter-head {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.85rem; font-weight: 700;
+        }
+        .health-bar-track {
+            height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+        }
+        .health-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+        /* Info Grid */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+        .info-group {
+            display: flex; align-items: flex-start; gap: 11px;
+            background: var(--bg-subtle); padding: 11px 14px;
+            border-radius: 10px; border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+        }
+        .info-group i { color: var(--primary); font-size: 0.95rem; margin-top: 3px; flex-shrink: 0; }
+        .info-group label { font-weight: 700; color: var(--text-secondary); font-size: 0.76rem; margin-bottom: 2px; display: block; }
+        .info-group p { margin: 0; color: var(--text-main); font-weight: 600; font-size: 0.9rem; word-break: break-word; }
+
+        .verification-section {
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 18px; margin-bottom: 16px; background: var(--bg-surface);
+        }
+        .verification-section h4 {
+            margin: 0 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+            font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+            color: var(--primary-dark);
+        }
+
+        /* Media Galleries */
+        .photo-gallery, .document-gallery {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+        }
+        .photo-link-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 116px; border-radius: 12px; text-decoration: none;
+            background: var(--bg-subtle); border: 1px solid var(--border);
+            color: var(--text-main); font-weight: 700; font-size: 0.85rem;
+            font-family: inherit; cursor: pointer;
+            transition: all var(--transition); gap: 7px; padding: 10px;
+        }
+        .photo-link-item:hover {
+            transform: translateY(-2px); border-color: var(--primary);
+            background: var(--primary-soft); color: var(--primary-dark); box-shadow: var(--shadow-xs);
+        }
+        .photo-link-item i { font-size: 1.85rem; color: var(--primary); }
+        .photo-link-item small { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+        .map-container img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); }
+        .map-container a.map-link {
+            display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
+            padding: 8px 14px; border-radius: 8px; background: var(--primary-soft);
+            text-decoration: none; color: var(--primary-dark); font-weight: 700; font-size: 0.85rem;
+        }
+
+        /* Approval Form */
+        .verification-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
         .form-group.full-width { grid-column: 1 / -1; }
-        .form-group label { font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; display: block;}
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 0.95rem; font-family: inherit;}
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-color); outline: none; }
-        .form-actions { text-align: right; margin-top: 15px; }
-        .form-actions button { background: var(--primary-color); color: white; padding: 12px 30px; border: none; border-radius: 50px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: background 0.2s; }
-        .form-actions button:hover { background: var(--primary-dark); }
-
-        @media (min-width: 769px) {
-            .applicant-list-container { max-height: calc(100vh - 520px); min-height: 260px; overflow-y: auto; }
-            .details-view-card { margin-bottom: 60px; }
-            .top-bar { position: relative; }
+        .form-group label { font-weight: 700; margin-bottom: 5px; font-size: 0.84rem; display: block; color: var(--text-secondary); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 12px; border-radius: 9px;
+            border: 1px solid var(--border-strong); font-size: 0.92rem; font-family: inherit;
+            background: var(--bg-surface); color: var(--text-main);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary); outline: none;
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
         }
 
-        @media (max-width: 1200px) {
-            .details-header { flex-direction: column; align-items: flex-start; }
-            .details-header .loan-amounts { order: 1; align-self: flex-start; text-align: left; margin-top: 10px;}
-            .details-header .header-left { order: 2; width: 100%; }
-            .details-header .header-actions { order: 3; width: 100%; justify-content: flex-start; margin-top: 10px; }
+        .quick-remarks-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .quick-remark-chip {
+            padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-strong);
+            background: var(--bg-subtle); color: var(--text-secondary);
+            font-size: 0.76rem; font-weight: 600; font-family: inherit;
+            cursor: pointer; transition: all var(--transition);
+        }
+        .quick-remark-chip:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+        .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+        .form-actions button {
+            background: var(--primary); color: #fff; padding: 11px 26px; border: none;
+            border-radius: 10px; cursor: pointer; font-size: 0.94rem; font-weight: 700;
+            font-family: inherit; display: inline-flex; align-items: center; gap: 8px;
+            transition: all var(--transition);
+        }
+        .form-actions button:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+        .form-actions button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* Summary Modal */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px); z-index: 9500;
+            display: none; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            background: var(--bg-surface); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+            width: 100%; max-width: 860px; max-height: 88vh;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .modal-header {
+            padding: 16px 20px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .modal-header h3 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+        .modal-close-btn {
+            width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--bg-subtle); cursor: pointer; font-size: 1rem; color: var(--text-main);
+        }
+        .modal-body { padding: 18px 20px; overflow-y: auto; }
+        .summary-table-wrap { overflow-x: auto; margin-bottom: 18px; }
+        table.summary-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        table.summary-table th, table.summary-table td {
+            padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left;
+        }
+        table.summary-table th { background: var(--bg-subtle); color: var(--text-secondary); font-weight: 700; }
+        table.summary-table tr:hover td { background: #f8fbff; }
+
+        /* Media / Document Popup Lightbox Modal */
+        .media-modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(6px);
+            z-index: 9650;
+            display: none; align-items: center; justify-content: center;
+            padding: 14px;
+        }
+        .media-modal-backdrop.open { display: flex; }
+        .media-modal-card {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            width: min(1040px, 96vw);
+            height: min(88vh, 820px);
+            display: flex; flex-direction: column;
+            overflow: hidden;
+        }
+        .media-modal-toolbar {
+            padding: 12px 16px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; flex-wrap: wrap;
+        }
+        .media-modal-title {
+            font-weight: 700; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 9px;
+        }
+        .media-counter-pill {
+            background: rgba(37, 99, 235, 0.25);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            padding: 2px 9px; border-radius: 999px; font-size: 0.76rem;
+        }
+        .media-modal-controls {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .media-ctrl-btn {
+            padding: 6px 11px; border-radius: 8px;
+            border: 1px solid #475569; background: #0f172a; color: #f8fafc;
+            font-size: 0.8rem; font-weight: 600; font-family: inherit;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+            text-decoration: none; transition: all 0.15s ease;
+        }
+        .media-ctrl-btn:hover:not(:disabled) { background: #334155; border-color: #64748b; }
+        .media-ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .media-ctrl-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .media-ctrl-btn.primary:hover { background: var(--primary-dark); }
+        .media-ctrl-btn.close { background: #991b1b; border-color: #b91c1c; color: #fff; }
+        .media-ctrl-btn.close:hover { background: #dc2626; }
+
+        .media-stage {
+            flex: 1; position: relative;
+            overflow: auto;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0b1120 100%);
+            padding: 16px;
+        }
+        .media-stage img {
+            max-width: 100%; max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+        }
+        .media-stage iframe {
+            width: 100%; height: 100%;
+            border: none; border-radius: 8px; background: #fff;
+        }
+        .media-stage-loader {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 10px; color: #cbd5e1; font-size: 0.88rem; font-weight: 600;
+            pointer-events: none;
+        }
+        .media-stage-loader.hidden { display: none; }
+
+        /* Print Styles */
+        @media print {
+            .top-bar, .applicant-sidebar, .details-nav-strip, .whatsapp-copy-tool, .tabs-container, .header-actions, #toast-container, .media-modal-backdrop { display: none !important; }
+            .details-panel { padding: 0; }
+            .details-view-card { border: none; box-shadow: none; }
+            .tab-content { display: block !important; page-break-inside: avoid; }
         }
 
-        @media (max-width: 768px) { 
-            body { overflow: auto; }
-            .dashboard-container { height: auto; display: block; min-height: 100vh; }
-            .top-bar { padding: 15px; position: static; }
-            .top-bar-header h1 { font-size: 1.2rem; align-items: flex-start; }
-            .top-bar-header img { height: 30px; }
-            .top-bar-subtitle { font-size: 0.82rem; }
-            .sidebar-filters { grid-template-columns: 1fr; }
-            .filter-summary { padding: 10px 12px; }
-            .main-layout { display: block; overflow: visible; min-height: 0; }
-            .applicant-sidebar { width: 100%; height: auto; border-right: none; max-height: none; position: static; }
-            .applicant-list-container { max-height: none; overflow: visible; border-bottom: 1px solid var(--border-color); }
-            .details-panel { display: none; padding: 15px; height: auto; overflow: visible; }
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .kpi-container { grid-template-columns: repeat(2, 1fr); }
+            .applicant-sidebar { width: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { padding: 14px; }
+            .top-bar-title h1 { font-size: 1.08rem; }
+            .kpi-container { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .kpi-card { padding: 11px 12px; gap: 10px; }
+            .kpi-content h3 { font-size: 1.35rem; }
+            .main-layout { display: block; }
+            .applicant-sidebar {
+                width: 100%; position: static; height: auto; border-right: none;
+            }
+            .applicant-list-container { max-height: none; overflow: visible; }
+            .details-panel { display: none; padding: 12px 12px 40px; }
             .main-layout.mobile-details-active .applicant-sidebar { display: none; }
             .main-layout.mobile-details-active .details-panel { display: block; }
             #back-to-list-btn { display: grid; }
-            .kpi-container { grid-template-columns: 1fr 1fr; }
-            .details-header, .tab-content, .verification-section { padding-left: 15px; padding-right: 15px; }
-            .tabs-container { padding: 0 10px; }
+            .details-header, .tab-content, .whatsapp-copy-tool { padding-left: 14px; padding-right: 14px; }
+            .tabs-container { padding: 0 8px; }
+            .media-modal-card { width: 98vw; height: 90vh; }
         }
     </style>
 </head>
 <body>
 
-<div id="full-page-loader"><div class="loader-spinner"></div><p>डॅशबोर्ड लोड होत आहे, कृपया थांबा...</p></div>
+<div id="full-page-loader">
+    <div class="loader-card">
+        <div class="loader-spinner"></div>
+        <p id="loader-title">डॅशबोर्ड लोड होत आहे...</p>
+        <span id="loader-sub">कृपया थोडा वेळ थांबा, सर्व्हरवरून डेटा आणला जात आहे.</span>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- Summary Report Modal -->
+<div class="modal-backdrop" id="summary-modal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3><i class="fas fa-chart-pie" style="color:var(--primary)"></i> युनिट व अधिकारी निहाय गोषवारा</h3>
+            <button type="button" class="modal-close-btn" id="close-summary-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="summary-modal-body"></div>
+    </div>
+</div>
+
+<!-- Document & Photo Preview Popup Modal -->
+<div class="media-modal-backdrop" id="media-preview-modal">
+    <div class="media-modal-card">
+        <div class="media-modal-toolbar">
+            <div class="media-modal-title">
+                <i class="fas fa-file-image" style="color:#60a5fa;"></i>
+                <span id="media-modal-heading">कागदपत्र / फोटो</span>
+                <span class="media-counter-pill" id="media-counter-pill">1 / 1</span>
+            </div>
+            <div class="media-modal-controls">
+                <button type="button" class="media-ctrl-btn" id="media-prev-btn" title="मागील"><i class="fas fa-chevron-left"></i> मागील</button>
+                <button type="button" class="media-ctrl-btn" id="media-next-btn" title="पुढील">पुढील <i class="fas fa-chevron-right"></i></button>
+                <button type="button" class="media-ctrl-btn" id="media-zoom-out-btn" title="Zoom Out"><i class="fas fa-magnifying-glass-minus"></i></button>
+                <button type="button" class="media-ctrl-btn" id="media-zoom-in-btn" title="Zoom In"><i class="fas fa-magnifying-glass-plus"></i></button>
+                <button type="button" class="media-ctrl-btn" id="media-rotate-btn" title="फिरवा (Rotate)"><i class="fas fa-rotate-right"></i></button>
+                <button type="button" class="media-ctrl-btn" id="media-switch-mode-btn" title="Preview Mode बदला"><i class="fas fa-repeat"></i> Preview</button>
+                <a class="media-ctrl-btn primary" id="media-open-tab-btn" href="#" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> नवीन टॅब</a>
+                <button type="button" class="media-ctrl-btn close" id="media-close-btn" title="बंद करा"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="media-stage" id="media-stage">
+            <div class="media-stage-loader" id="media-stage-loader">
+                <div class="loader-spinner" style="border-color:#334155; border-top-color:#60a5fa;"></div>
+                <span>लोड होत आहे...</span>
+            </div>
+            <div id="media-stage-content" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+        </div>
+    </div>
+</div>
 
 <div class="dashboard-container">
     <header class="top-bar">
-        <div class="top-bar-header"><h1><img src="https://anikfin.com/wp-content/uploads/2024/06/anik-horizontal-1-1024x400.png" alt="Logo"> ब्रांच मॅनेजर डॅशबोर्ड</h1><p class="top-bar-subtitle">Fast open साठी चालू महिन्याचा डेटा load होईल. तारीख निवडून server वरून त्या कालावधीचा पूर्ण डेटा pagination सह load करता येईल.</p></div>
+        <div class="top-bar-row">
+            <div class="top-bar-header">
+                <div class="brand-logo-wrap">
+                    <img src="https://anikfin.com/wp-content/uploads/2024/06/anik-horizontal-1-1024x400.png" alt="Anik Financial">
+                </div>
+                <div class="top-bar-title">
+                    <h1>ब्रांच मॅनेजर डॅशबोर्ड</h1>
+                    <p class="top-bar-subtitle">Fast Load: चालू महिन्याचा डेटा आधी लोड होतो. तारीख निवडून जुना डेटा कधीही पाहता येतो.</p>
+                </div>
+            </div>
+            <div class="top-bar-actions">
+                <button type="button" class="top-btn" id="open-summary-btn"><i class="fas fa-chart-pie"></i> रिपोर्ट गोषवारा</button>
+                <button type="button" class="top-btn emerald" id="export-csv-btn"><i class="fas fa-file-csv"></i> Excel / CSV</button>
+                <button type="button" class="top-btn primary" id="refresh-data-btn"><i class="fas fa-rotate"></i> रिफ्रेश</button>
+            </div>
+        </div>
+
         <div class="kpi-container">
-            <div class="kpi-card" id="kpi-total"><div class="kpi-icon"><i class="fas fa-file-invoice"></i></div><div class="kpi-content"><h3 id="total-count">0</h3><p>एकूण अर्ज</p></div></div>
-            <div class="kpi-card" id="kpi-pending"><div class="kpi-icon"><i class="fas fa-hourglass-half"></i></div><div class="kpi-content"><h3 id="pending-count">0</h3><p>प्रलंबित</p></div></div>
-            <div class="kpi-card" id="kpi-approved"><div class="kpi-icon"><i class="fas fa-check-double"></i></div><div class="kpi-content"><h3 id="approved-count">0</h3><p>पास केलेले</p></div></div>
-            <div class="kpi-card" id="kpi-rejected"><div class="kpi-icon"><i class="fas fa-times-circle"></i></div><div class="kpi-content"><h3 id="rejected-count">0</h3><p>नामंजूर</p></div></div>
+            <div class="kpi-card" id="kpi-total">
+                <div class="kpi-icon"><i class="fas fa-file-invoice"></i></div>
+                <div class="kpi-content">
+                    <h3 id="total-count">0</h3>
+                    <p>एकूण अर्ज</p>
+                    <div class="kpi-sub" id="total-amount-sub">₹0</div>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpi-pending">
+                <div class="kpi-icon"><i class="fas fa-hourglass-half"></i></div>
+                <div class="kpi-content">
+                    <h3 id="pending-count">0</h3>
+                    <p>प्रलंबित (Pending)</p>
+                    <div class="kpi-sub" id="pending-amount-sub">₹0</div>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpi-approved">
+                <div class="kpi-icon"><i class="fas fa-check-double"></i></div>
+                <div class="kpi-content">
+                    <h3 id="approved-count">0</h3>
+                    <p>पास केलेले (Approved)</p>
+                    <div class="kpi-sub" id="approved-amount-sub">₹0</div>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpi-rejected">
+                <div class="kpi-icon"><i class="fas fa-times-circle"></i></div>
+                <div class="kpi-content">
+                    <h3 id="rejected-count">0</h3>
+                    <p>नामंजूर (Rejected)</p>
+                    <div class="kpi-sub" id="rejected-amount-sub">₹0</div>
+                </div>
+            </div>
         </div>
     </header>
 
     <div class="main-layout" id="main-layout">
         <aside class="applicant-sidebar">
             <div class="sidebar-filters">
-                <div class="filter-group full-width"><input type="text" id="search-box" placeholder="नाव किंवा गाव शोधा..."></div>
+                <div class="filter-group full-width search-wrap">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-box" placeholder="नाव, गाव, मोबाईल किंवा अर्ज क्र. शोधा...">
+                    <button type="button" class="search-clear-btn" id="search-clear-btn" title="शोध पुसा"><i class="fas fa-times"></i></button>
+                </div>
 
                 <div class="filter-group full-width">
                     <label for="dateModeFilter" class="date-filter-label">डेटा कालावधी</label>
                     <select id="dateModeFilter">
                         <option value="current_month" selected>चालू महिना (Fast Load)</option>
                         <option value="previous_month">मागील महिना</option>
+                        <option value="today">आजचा दिवस</option>
                         <option value="range">तारीख निवडा / Back Date Filter</option>
                         <option value="all">सुरुवातीपासून सर्व डेटा</option>
-                        <option value="today">आजचा दिवस</option>
                     </select>
                 </div>
-                
+
                 <div class="filter-group">
                     <label for="fromDateFilter" class="date-filter-label">पासूनची तारीख</label>
                     <input type="date" id="fromDateFilter">
@@ -242,65 +916,145 @@
                     <label for="toDateFilter" class="date-filter-label">पर्यंतची तारीख</label>
                     <input type="date" id="toDateFilter">
                 </div>
-                <div id="date-filter-hint">चालू महिन्याचा डेटा आधी लोड होईल. तारीख बदलल्यानंतर “तारीखेनुसार डेटा लोड करा” दाबा.</div>
+
+                <div id="date-filter-hint">चालू महिन्याचा डेटा लोड होत आहे.</div>
+
                 <div class="data-load-actions">
-                    <button type="button" id="load-date-data-btn" class="data-load-btn"><i class="fas fa-search"></i> तारीखेनुसार डेटा लोड करा</button>
+                    <button type="button" id="load-date-data-btn" class="data-load-btn"><i class="fas fa-cloud-arrow-down"></i> तारीखेनुसार डेटा लोड करा</button>
                     <button type="button" id="load-current-month-btn" class="data-load-btn"><i class="fas fa-calendar-day"></i> चालू महिना</button>
                     <button type="button" id="load-previous-month-btn" class="data-load-btn"><i class="fas fa-calendar-minus"></i> मागील महिना</button>
                 </div>
-                
+
                 <div class="filter-group"><select id="unit-filter"><option value="">सर्व युनिट</option></select></div>
                 <div class="filter-group"><select id="staff-filter"><option value="">सर्व अधिकारी</option></select></div>
-                <div class="filter-group full-width">
+
+                <div class="filter-group">
                     <select id="status-filter">
                         <option value="">सर्व स्टेटस</option>
-                        <option value="Pending">Pending (तपासायचे बाकी)</option>
-                        <option value="Approved">Approved (पास केलेले)</option>
+                        <option value="Pending">Pending (प्रलंबित)</option>
+                        <option value="Approved">Approved (पास)</option>
                         <option value="Rejected">Rejected (नामंजूर)</option>
                     </select>
                 </div>
-                <div class="filter-group full-width"><button type="button" id="clear-filter-btn" class="clear-filter-btn"><i class="fas fa-filter-circle-xmark"></i> सर्व फिल्टर काढा</button></div>
+                <div class="filter-group">
+                    <select id="sort-filter">
+                        <option value="newest">नवीनतम आधी</option>
+                        <option value="oldest">जुने आधी</option>
+                        <option value="amount_desc">जास्त रक्कम आधी</option>
+                        <option value="name_asc">नावाप्रमाणे (A-Z)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group full-width">
+                    <button type="button" id="clear-filter-btn" class="clear-filter-btn"><i class="fas fa-filter-circle-xmark"></i> सर्व फिल्टर रीसेट करा</button>
+                </div>
             </div>
+
             <div class="filter-summary">
                 <div class="summary-chip"><i class="fas fa-database"></i> <span id="loaded-scope-text">लोड: चालू महिना</span></div>
                 <div class="summary-chip"><i class="fas fa-list"></i> <span id="result-count-text">0 records</span></div>
-                <div class="summary-note" id="summary-note-text">मोबाईलवर आता filters lock राहणार नाहीत.</div>
+                <div class="summary-note" id="summary-note-text">फिल्टर वापरून अर्ज त्वरित शोधा.</div>
             </div>
+
             <div class="applicant-list-container" id="applicant-list-container"></div>
         </aside>
+
         <main class="details-panel" id="details-main-panel">
-            <div id="welcome-message"><h2><i class="fas fa-user-tie fa-4x"></i></h2><h2>मॅनेजर डॅशबोर्डमध्ये आपले स्वागत आहे!</h2><p>माहिती पाहण्यासाठी डावीकडील यादीतून एका नावावर क्लिक करा.</p></div>
+            <div id="welcome-message">
+                <div class="welcome-icon-ring"><i class="fas fa-user-tie"></i></div>
+                <h2>ब्रांच मॅनेजर डॅशबोर्डमध्ये स्वागत आहे!</h2>
+                <p>संपूर्ण माहिती, उत्पन्न-खर्च विश्लेषण, फोटो आणि अप्रूव्हलसाठी डावीकडील यादीतून एका ग्राहकावर क्लिक करा.</p>
+            </div>
             <div class="details-view-card" id="details-view" style="display: none;"></div>
         </main>
     </div>
 </div>
 
 <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpqr11pG1WIM6mhcltwUFM9lktbueurVSRUVzKjnEp0RCJY-Qmi_FEcew00wYcpWM/exec'; 
-    const JITSI_BASE_URL = 'https://meet.jit.si/'; 
-    let allApplicants = [], currentApplicant = null;
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpqr11pG1WIM6mhcltwUFM9lktbueurVSRUVzKjnEp0RCJY-Qmi_FEcew00wYcpWM/exec';
+    const JITSI_BASE_URL = 'https://meet.jit.si/';
+    const MANAGER_NAME_STORAGE_KEY = 'anik_bm_last_manager_name';
+
+    let allApplicants = [];
+    let currentFilteredApplicants = [];
+    let currentApplicant = null;
     let fetchAbortController = null;
+    let renderedCount = 0;
+    const LIST_CHUNK_SIZE = 60;
     const PAGE_SIZE = 500;
     const MAX_PAGES = 100;
     const dataCache = new Map();
     let activeLoadMeta = { mode: 'current_month', fromDate: '', toDate: '', serverTotal: null };
-    let isDataLoading = false;
+    let searchDebounceTimer = null;
+
+    // Popup Media Viewer State
+    const mediaViewer = {
+        items: [],
+        index: 0,
+        titlePrefix: 'कागदपत्र',
+        zoom: 1,
+        rotation: 0,
+        forceIframe: false
+    };
 
     const ui = {
-        pageLoader: document.getElementById('full-page-loader'), applicantListContainer: document.getElementById('applicant-list-container'),
-        detailsView: document.getElementById('details-view'), welcomeMessage: document.getElementById('welcome-message'),
-        searchBox: document.getElementById('search-box'), dateModeFilter: document.getElementById('dateModeFilter'),
-        fromDateFilter: document.getElementById('fromDateFilter'), toDateFilter: document.getElementById('toDateFilter'),
-        unitFilter: document.getElementById('unit-filter'), staffFilter: document.getElementById('staff-filter'),
-        statusFilter: document.getElementById('status-filter'), clearFilterBtn: document.getElementById('clear-filter-btn'),
-        loadDateDataBtn: document.getElementById('load-date-data-btn'), loadCurrentMonthBtn: document.getElementById('load-current-month-btn'),
-        loadPreviousMonthBtn: document.getElementById('load-previous-month-btn'), dateFilterHint: document.getElementById('date-filter-hint'),
-        loadedScopeText: document.getElementById('loaded-scope-text'), resultCountText: document.getElementById('result-count-text'), summaryNoteText: document.getElementById('summary-note-text'),
-        mainLayout: document.getElementById('main-layout'), detailsMainPanel: document.getElementById('details-main-panel'),
-        kpi: { totalCount: document.getElementById('total-count'), pendingCount: document.getElementById('pending-count'), approvedCount: document.getElementById('approved-count'), rejectedCount: document.getElementById('rejected-count') }
+        pageLoader: document.getElementById('full-page-loader'),
+        loaderTitle: document.getElementById('loader-title'),
+        loaderSub: document.getElementById('loader-sub'),
+        applicantListContainer: document.getElementById('applicant-list-container'),
+        detailsView: document.getElementById('details-view'),
+        welcomeMessage: document.getElementById('welcome-message'),
+        searchBox: document.getElementById('search-box'),
+        searchClearBtn: document.getElementById('search-clear-btn'),
+        dateModeFilter: document.getElementById('dateModeFilter'),
+        fromDateFilter: document.getElementById('fromDateFilter'),
+        toDateFilter: document.getElementById('toDateFilter'),
+        unitFilter: document.getElementById('unit-filter'),
+        staffFilter: document.getElementById('staff-filter'),
+        statusFilter: document.getElementById('status-filter'),
+        sortFilter: document.getElementById('sort-filter'),
+        clearFilterBtn: document.getElementById('clear-filter-btn'),
+        loadDateDataBtn: document.getElementById('load-date-data-btn'),
+        loadCurrentMonthBtn: document.getElementById('load-current-month-btn'),
+        loadPreviousMonthBtn: document.getElementById('load-previous-month-btn'),
+        refreshDataBtn: document.getElementById('refresh-data-btn'),
+        exportCsvBtn: document.getElementById('export-csv-btn'),
+        openSummaryBtn: document.getElementById('open-summary-btn'),
+        summaryModal: document.getElementById('summary-modal'),
+        closeSummaryModal: document.getElementById('close-summary-modal'),
+        summaryModalBody: document.getElementById('summary-modal-body'),
+        mediaModal: document.getElementById('media-preview-modal'),
+        mediaHeading: document.getElementById('media-modal-heading'),
+        mediaCounter: document.getElementById('media-counter-pill'),
+        mediaStageLoader: document.getElementById('media-stage-loader'),
+        mediaStageContent: document.getElementById('media-stage-content'),
+        mediaPrevBtn: document.getElementById('media-prev-btn'),
+        mediaNextBtn: document.getElementById('media-next-btn'),
+        mediaZoomInBtn: document.getElementById('media-zoom-in-btn'),
+        mediaZoomOutBtn: document.getElementById('media-zoom-out-btn'),
+        mediaRotateBtn: document.getElementById('media-rotate-btn'),
+        mediaSwitchModeBtn: document.getElementById('media-switch-mode-btn'),
+        mediaOpenTabBtn: document.getElementById('media-open-tab-btn'),
+        mediaCloseBtn: document.getElementById('media-close-btn'),
+        dateFilterHint: document.getElementById('date-filter-hint'),
+        loadedScopeText: document.getElementById('loaded-scope-text'),
+        resultCountText: document.getElementById('result-count-text'),
+        summaryNoteText: document.getElementById('summary-note-text'),
+        mainLayout: document.getElementById('main-layout'),
+        detailsMainPanel: document.getElementById('details-main-panel'),
+        toastContainer: document.getElementById('toast-container'),
+        kpi: {
+            totalCount: document.getElementById('total-count'),
+            pendingCount: document.getElementById('pending-count'),
+            approvedCount: document.getElementById('approved-count'),
+            rejectedCount: document.getElementById('rejected-count'),
+            totalAmt: document.getElementById('total-amount-sub'),
+            pendingAmt: document.getElementById('pending-amount-sub'),
+            approvedAmt: document.getElementById('approved-amount-sub'),
+            rejectedAmt: document.getElementById('rejected-amount-sub')
+        }
     };
-    
-    // मराठी लेबल्स
+
     const MARATHI_LABELS = {
         actualTime: "अर्ज केल्याची वेळ", Unit: "युनिट", customerName: "ग्राहक नाव", applicantAge: "वय", applicantGender: "लिंग", castcat: "जात प्रवर्ग",
         villageName: "गाव", taluka: "तालुका", district: "जिल्हा", mobileNumber: "मोबाईल क्रमांक", aadhaarNumber: "आधार क्रमांक", panNumber: "पॅन क्रमांक",
@@ -309,8 +1063,8 @@
         loanPurpose: "कर्जाचा उद्देश", loanProductType: "कर्ज प्रकार", repaymentPeriod: "परतफेड कालावधी (महिने)", loanCycle: "कर्ज सायकल (कितवे कर्ज?)",
         isExistingCustomer: "सध्या अनिकचे ग्राहक आहात?", existingAccountNumber: "सध्याचा खाते क्रमांक", familyTotalMembers: "घरातील एकूण सदस्य",
         familyEarningMembers: "कमावणारे सदस्य", familyTotalIncome: "एकूण मासिक उत्पन्न (रु)", expenseHousehold: "घरखर्च (रु)", expenseEducation: "शिक्षण खर्च (रु)",
-        expenseMedical: "वैद्यकीय खर्च (रु)", expenseExistingEMI: "इतर कर्जाचा चालू EMI", existingEMI: "इतर कर्जाचा चालू EMI", expenseOther: "इतर खर्च (रु)", 
-        expenseTotal: "एकूण मासिक खर्च (रु)", primaryIncomeSource: "प्राथमिक उत्पन्न स्रोत", primaryIncomeTypeDetails: "प्राथमिक उत्पन्नाचा तपशील", 
+        expenseMedical: "वैद्यकीय खर्च (रु)", expenseExistingEMI: "इतर कर्जाचा चालू EMI", existingEMI: "इतर कर्जाचा चालू EMI", expenseOther: "इतर खर्च (रु)",
+        expenseTotal: "एकूण मासिक खर्च (रु)", primaryIncomeSource: "प्राथमिक उत्पन्न स्रोत", primaryIncomeTypeDetails: "प्राथमिक उत्पन्नाचा तपशील",
         primaryIncomeAmount: "प्राथमिक मासिक उत्पन्न (रु)", secondaryIncomeSource: "दुय्यम उत्पन्न स्रोत", secondaryIncomeAmount: "दुय्यम मासिक उत्पन्न (रु)",
         Milkincome: "दुग्धउत्पादन (मासिक उत्पन्न/ लिटर)", assetLandAcres: "जमीन (एकर)", assetLandType: "जमीनीचा प्रकार", assetHouseType: "घराचा प्रकार",
         assetPlots: "प्लॉट्स/शॉप्स", assetEquipmentFarm: "शेतीसाठीची उपकरणे", assetEquipmentBusiness: "व्यवसायासाठीची उपकरणे", assetVehicle: "वाहन (उदा. दुचाकी, ट्रॅक्टर)",
@@ -320,8 +1074,8 @@
         guarantorDetails: "हमीदाराची माहिती", remarks: "अधिकारी निरीक्षण", visitDate: "भेटीची तारीख", fieldOfficerName: "क्षेत्र अधिकारी",
         gpsLatitude: "GPS अक्षांश", gpsLongitude: "GPS रेखांश", gpsAddress: "GPS पत्ता", photoLinks: "फोटो लिंक्स", supportdoc: "सहाय्यक कागदपत्रे",
         googleMapsLink: "गुगल मॅप्स लिंक", cast: "जात प्रवर्ग"
-    }; 
-    
+    };
+
     const STRUCTURED_FIELDS = {
         'ऑपरेशन्स आणि संपर्क तपशील': ['actualTime', 'Unit', 'branchName', 'centerName', 'villageName', 'taluka', 'district', 'gpsAddress', 'fieldOfficerName', 'visitDate', 'remarks'],
         'वैयक्तिक आणि KYC तपशील': ['customerName', 'applicantAge', 'applicantGender', 'castcat', 'maritalStatus', 'educationLevel', 'mobileNumber', 'aadhaarNumber', 'panNumber', 'isExistingCustomer', 'existingAccountNumber', 'cast'],
@@ -330,30 +1084,57 @@
         'कर्ज मागणी व परतफेड': ['loanAmountRequested', 'loanProductType', 'loanCycle', 'loanPurpose', 'repaymentPeriod', 'existingEMI', 'previousLoanSource', 'previousLoanDetails', 'guarantorDetails'],
         'मालमत्ता तपशील': ['assetLandAcres', 'assetLandType', 'assetHouseType', 'assetPlots', 'assetEquipmentFarm', 'assetEquipmentBusiness'],
         'पशुधन माहिती': ['cows', 'buffaloes', 'goats', 'poultry', 'pigs', 'bulls', 'other livestok', 'milkincome'],
-        'बचत आणि गुंतवणूक': ['savingsBankAccount', 'savingsPigmy', 'savingsInsurancePolicy', 'savingsInsuranceType', 'savingsOther'],
+        'बचत आणि गुंतवणूक': ['savingsBankAccount', 'savingsPigmy', 'savingsInsurancePolicy', 'savingsInsuranceType', 'savingsOther']
     };
 
     const FIELD_ICONS_MAP = {
         customerName: "fas fa-user", mobileNumber: "fas fa-phone-alt", aadhaarNumber: "fas fa-id-card", panNumber: "fas fa-address-card", castcat: "fas fa-address-card", applicantAge: "fas fa-birthday-cake", applicantGender: "fas fa-venus-mars", maritalStatus: "fas fa-ring", educationLevel: "fas fa-book", familyTotalMembers: "fas fa-users", familyEarningMembers: "fas fa-user-check", familyTotalIncome: "fas fa-money-bill-wave", expenseHousehold: "fas fa-home", expenseEducation: "fas fa-graduation-cap", expenseMedical: "fas fa-heartbeat", expenseExistingEMI: "fas fa-building-columns", expenseOther: "fas fa-receipt", expenseTotal: "fas fa-calculator", coApplicantName: "fas fa-user-friends", coApplicantAadhaar: "fas fa-id-card-alt", coApplicantPan: "fas fa-address-card", Unit: "fas fa-cubes", branchName: "fas fa-building", taluka: "fas fa-city", district: "fas fa-globe-asia", centerName: "fas fa-map-pin", fieldOfficerName: "fas fa-user-tie", villageName: "fas fa-map-marker-alt", gpsAddress: "fas fa-location-dot", primaryIncomeSource: "fas fa-briefcase", secondaryIncomeSource: "fas fa-sack-dollar", Milkincome: "fas fa-cow", primaryIncomeAmount: "fas fa-money-bill-wave", secondaryIncomeAmount: "fas fa-money-bill-transfer", savingsBankAccount: "fas fa-wallet", savingsPigmy: "fas fa-piggy-bank", savingsInsurancePolicy: "fas fa-shield-alt", savingsInsuranceType: "fas fa-file-contract", savingsOther: "fas fa-layer-group", assetLandAcres: "fas fa-mountain", assetLandType: "fas fa-seedling", assetHouseType: "fas fa-house-chimney", assetPlots: "fas fa-vector-square", assetEquipmentFarm: "fas fa-tractor", assetEquipmentBusiness: "fas fa-shop", assetVehicle: "fas fa-car", cows: "fas fa-cow", buffaloes: "fas fa-paw", goats: "fas fa-paw", 'other livestok': "fas fa-paw", bulls: "fas fa-paw", pigs: "fas fa-paw", poultry: "fas fa-egg", loanAmountRequested: "fas fa-rupee-sign", loanPurpose: "fas fa-hand-holding-dollar", repaymentPeriod: "fas fa-calendar-alt", previousLoanSource: "fas fa-landmark", existingEMI: "fas fa-bank", guarantorDetails: "fas fa-handshake", loanProductType: "fas fa-tags", loanCycle: "fas fa-circle-notch", visitDate: "fas fa-calendar-check", actualTime: "fas fa-clock", remarks: "fas fa-comment-dots", cast: "fas fa-users-cog", default: "fas fa-info-circle"
     };
 
-    function formatHeader(key) { return MARATHI_LABELS[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()).trim(); }
-    
-    // Date parsing: Google Sheet, ISO, dd/mm/yyyy, dd-mm-yyyy and HTML date inputs.
+    function escapeHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+        el.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(message)}</span>`;
+        ui.toastContainer.appendChild(el);
+        setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(8px)';
+            el.style.transition = 'all 0.2s ease';
+            setTimeout(() => el.remove(), 220);
+        }, 3200);
+    }
+
+    function formatHeader(key) {
+        return MARATHI_LABELS[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()).trim();
+    }
+
+    function formatINR(num) {
+        return '₹' + Math.round(Number(num) || 0).toLocaleString('en-IN');
+    }
+
     function parseDate(dateValue) {
         if (dateValue === null || dateValue === undefined || dateValue === '') return null;
         if (dateValue instanceof Date) return isNaN(dateValue.getTime()) ? null : new Date(dateValue.getTime());
 
         if (typeof dateValue === 'number') {
             if (dateValue > 100000000000) {
-                const epochDate = new Date(dateValue);
-                return isNaN(epochDate.getTime()) ? null : epochDate;
+                const d = new Date(dateValue);
+                return isNaN(d.getTime()) ? null : d;
             }
             if (dateValue > 20000) {
-                // Excel / Google Sheets serial date. Noon UTC avoids date-only timezone shifting.
                 const serialMs = Math.round((dateValue - 25569) * 86400 * 1000) + (12 * 60 * 60 * 1000);
-                const serialDate = new Date(serialMs);
-                return isNaN(serialDate.getTime()) ? null : serialDate;
+                const d = new Date(serialMs);
+                return isNaN(d.getTime()) ? null : d;
             }
             return null;
         }
@@ -362,14 +1143,14 @@
         let dateStr = dateValue.trim().replace(',', ' ').replace(/\s+/g, ' ');
         if (!dateStr) return null;
 
-        const makeLocalDate = (year, month, day, hour = 0, minute = 0, second = 0) => {
-            const date = new Date(year, month - 1, day, hour, minute, second, 0);
-            if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
-            return date;
+        const makeLocalDate = (y, m, d, hh = 0, mm = 0, ss = 0) => {
+            const dt = new Date(y, m - 1, d, hh, mm, ss, 0);
+            if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+            return dt;
         };
 
-        const parseTime = (value = '') => {
-            const t = String(value).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM|am|pm)?/);
+        const parseTime = (v = '') => {
+            const t = String(v).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM|am|pm)?/);
             if (!t) return { hour: 0, minute: 0, second: 0 };
             let hour = Number(t[1]);
             const minute = Number(t[2] || 0);
@@ -381,38 +1162,29 @@
         };
 
         let m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-        if (m) return makeLocalDate(Number(m[1]), Number(m[2]), Number(m[3]));
+        if (m) return makeLocalDate(+m[1], +m[2], +m[3]);
 
-        // ISO timestamp with timezone: convert to actual instant; later date-key is calculated in Asia/Kolkata.
         if (/^\d{4}-\d{2}-\d{2}[T\s]/.test(dateStr)) {
-            const isoDate = new Date(dateStr);
-            if (!isNaN(isoDate.getTime())) return isoDate;
+            const iso = new Date(dateStr);
+            if (!isNaN(iso.getTime())) return iso;
             m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?/);
-            if (m) return makeLocalDate(Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6] || 0));
+            if (m) return makeLocalDate(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0));
         }
 
         m = dateStr.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(.*))?$/);
         if (m) {
             const t = parseTime(m[4]);
-            return makeLocalDate(Number(m[3]), Number(m[2]), Number(m[1]), t.hour, t.minute, t.second);
+            return makeLocalDate(+m[3], +m[2], +m[1], t.hour, t.minute, t.second);
         }
 
         m = dateStr.match(/^(\d{1,2})-(\d{1,2})-(\d{4})(?:\s+(.*))?$/);
         if (m) {
             const t = parseTime(m[4]);
-            return makeLocalDate(Number(m[3]), Number(m[2]), Number(m[1]), t.hour, t.minute, t.second);
+            return makeLocalDate(+m[3], +m[2], +m[1], t.hour, t.minute, t.second);
         }
 
-        const fallback = new Date(dateStr);
-        return isNaN(fallback.getTime()) ? null : fallback;
-    }
-
-    function formatDateInputLocal(date) {
-        if (!(date instanceof Date) || isNaN(date.getTime())) return '';
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        const fb = new Date(dateStr);
+        return isNaN(fb.getTime()) ? null : fb;
     }
 
     function getIndiaTodayISO() {
@@ -435,7 +1207,7 @@
 
     function getCurrentMonthRange() { return getMonthRange(0); }
     function getPreviousMonthRange() { return getMonthRange(-1); }
-    function getTodayRange() { const today = getIndiaTodayISO(); return { fromDate: today, toDate: today }; }
+    function getTodayRange() { const t = getIndiaTodayISO(); return { fromDate: t, toDate: t }; }
 
     function normaliseRangeDates() {
         let fromDate = ui.fromDateFilter.value;
@@ -452,26 +1224,22 @@
         ui.toDateFilter.disabled = !isRange;
 
         if (mode === 'current_month') {
-            const range = getCurrentMonthRange();
-            ui.fromDateFilter.value = range.fromDate;
-            ui.toDateFilter.value = range.toDate;
-            ui.dateFilterHint.textContent = 'Fast Load: चालू महिन्याच्या पहिल्या तारखेपासून आजपर्यंतचा डेटा.';
+            const r = getCurrentMonthRange();
+            ui.fromDateFilter.value = r.fromDate; ui.toDateFilter.value = r.toDate;
+            ui.dateFilterHint.textContent = 'Fast Load: चालू महिन्याच्या १ तारखेपासून आजपर्यंतचा डेटा.';
         } else if (mode === 'previous_month') {
-            const range = getPreviousMonthRange();
-            ui.fromDateFilter.value = range.fromDate;
-            ui.toDateFilter.value = range.toDate;
+            const r = getPreviousMonthRange();
+            ui.fromDateFilter.value = r.fromDate; ui.toDateFilter.value = r.toDate;
             ui.dateFilterHint.textContent = 'मागील पूर्ण महिन्याचा डेटा निवडला आहे.';
         } else if (mode === 'today') {
-            const range = getTodayRange();
-            ui.fromDateFilter.value = range.fromDate;
-            ui.toDateFilter.value = range.toDate;
+            const r = getTodayRange();
+            ui.fromDateFilter.value = r.fromDate; ui.toDateFilter.value = r.toDate;
             ui.dateFilterHint.textContent = 'आजच्या दिवसाचा डेटा निवडला आहे.';
         } else if (mode === 'all') {
-            ui.fromDateFilter.value = '1900-01-01';
-            ui.toDateFilter.value = getIndiaTodayISO();
-            ui.dateFilterHint.textContent = 'सुरुवातीपासून आजपर्यंतचा सर्व डेटा load होईल.';
+            ui.fromDateFilter.value = '1900-01-01'; ui.toDateFilter.value = getIndiaTodayISO();
+            ui.dateFilterHint.textContent = 'सुरुवातीपासून आजपर्यंतचा सर्व डेटा लोड होईल.';
         } else {
-            ui.dateFilterHint.textContent = 'तारीख निवडा आणि “तारीखेनुसार डेटा लोड करा” दाबा. एकच तारीख दिल्यास त्या पूर्ण दिवसाचा डेटा दिसेल.';
+            ui.dateFilterHint.textContent = 'तारीख निवडा आणि “तारीखेनुसार डेटा लोड करा” दाबा.';
         }
     }
 
@@ -486,9 +1254,7 @@
 
     function validateDateRange(params = getDateFetchParams()) {
         if (!params.fromDate || !params.toDate) return { ok: false, message: 'कृपया सुरुवातीची आणि शेवटची तारीख निवडा.' };
-        const from = parseDate(params.fromDate);
-        const to = parseDate(params.toDate);
-        if (!from || !to) return { ok: false, message: 'निवडलेली तारीख योग्य नाही.' };
+        if (!parseDate(params.fromDate) || !parseDate(params.toDate)) return { ok: false, message: 'निवडलेली तारीख योग्य नाही.' };
         if (params.fromDate > params.toDate) return { ok: false, message: 'सुरुवातीची तारीख शेवटच्या तारखेपेक्षा पुढे असू शकत नाही.' };
         return { ok: true };
     }
@@ -511,10 +1277,7 @@
     }
 
     function displayDateRange(fromDate, toDate) {
-        const fmt = value => {
-            const [y, m, d] = String(value || '').split('-');
-            return y && m && d ? `${d}/${m}/${y}` : value;
-        };
+        const fmt = v => { const [y, m, d] = String(v || '').split('-'); return y && m && d ? `${d}/${m}/${y}` : v; };
         return fromDate === toDate ? fmt(fromDate) : `${fmt(fromDate)} ते ${fmt(toDate)}`;
     }
 
@@ -522,16 +1285,18 @@
         const label = activeLoadMeta.fromDate && activeLoadMeta.toDate
             ? `लोड: ${displayDateRange(activeLoadMeta.fromDate, activeLoadMeta.toDate)}`
             : 'लोड: डेटा उपलब्ध नाही';
-        if (ui.loadedScopeText) ui.loadedScopeText.textContent = label;
-        if (ui.resultCountText) ui.resultCountText.textContent = `${resultCount.toLocaleString('en-IN')} records`;
+        ui.loadedScopeText.textContent = label;
+        ui.resultCountText.textContent = `${resultCount.toLocaleString('en-IN')} अर्ज`;
+
         const mode = ui.dateModeFilter.value || activeLoadMeta.mode || 'current_month';
-        let note = 'तारीख, युनिट, अधिकारी आणि स्टेटस filters वापरा.';
-        if (mode === 'current_month') note = 'चालू महिन्याच्या पहिल्या तारखेपासून आजपर्यंतचा डेटा.';
-        else if (mode === 'previous_month') note = 'मागील पूर्ण महिन्याचा डेटा.';
-        else if (mode === 'range') note = 'निवडलेल्या तारीख कालावधीचा data server वरून load केला आहे.';
-        else if (mode === 'all') note = 'सुरुवातीपासून आजपर्यंतचा सर्व डेटा.';
-        else if (mode === 'today') note = 'आजच्या दिवसाचा डेटा.';
-        if (ui.summaryNoteText) ui.summaryNoteText.textContent = note;
+        const noteMap = {
+            current_month: 'चालू महिन्यातील अर्ज.',
+            previous_month: 'मागील पूर्ण महिन्यातील अर्ज.',
+            range: 'निवडलेल्या तारीख कालावधीतील अर्ज.',
+            all: 'सुरुवातीपासूनचे सर्व अर्ज.',
+            today: 'फक्त आजच्या दिवसाचे अर्ज.'
+        };
+        ui.summaryNoteText.textContent = noteMap[mode] || 'तारीख, युनिट आणि स्टेटस फिल्टर वापरा.';
     }
 
     function buildDataUrl(params, page = 1, offset = 0, cursor = '') {
@@ -559,8 +1324,9 @@
         let page = 1, offset = 0, cursor = '', serverTotal = null, backendPaginationWarning = false;
 
         while (page <= MAX_PAGES) {
+            ui.loaderSub.textContent = `पृष्ठ ${page} लोड होत आहे... (${rows.length.toLocaleString('en-IN')} अर्ज मिळाले)`;
             const response = await fetch(buildDataUrl(params, page, offset, cursor), { signal, cache: 'no-store' });
-            if (!response.ok) throw new Error(`Network error: ${response.status} ${response.statusText}`);
+            if (!response.ok) throw new Error(`Network error: ${response.status}`);
             const result = await response.json();
             if (result.status && String(result.status).toLowerCase() !== 'success') throw new Error(result.message || 'डेटा मिळाला नाही');
 
@@ -601,17 +1367,31 @@
             const rawDate = app.actualTime || app.ActualTime || app.timestamp || app.Timestamp || app.timeStamp || app.visitDate || app.VisitDate || app['Timestamp'];
             if (!app.actualTime && rawDate) app.actualTime = rawDate;
             app._parsedDate = parseDate(rawDate);
+            app._ts = app._parsedDate ? app._parsedDate.getTime() : 0;
             app._dateKey = getDateKey(rawDate, app._parsedDate);
+            app._displayDate = formatTimestamp(app._parsedDate);
             app._uniqueKey = rawUniqueKey(app, index);
             app.ManagerApprovalStatus = app.ManagerApprovalStatus || app.managerStatus || 'Pending';
+            app._unitClean = String(app.Unit || '').trim();
+            app._staffClean = String(app.fieldOfficerName || app.staffName || app.FieldOfficerName || '').trim();
+            app._loanNum = parseInt(app.loanAmountRequested || 0) || 0;
+            app._searchIndex = [
+                app.customerName || '',
+                app.villageName || '',
+                app.mobileNumber || '',
+                app.row || '',
+                app._unitClean,
+                app._staffClean
+            ].join(' ').toLowerCase();
             return app;
-        }).sort((a, b) => (b._parsedDate?.getTime() || 0) - (a._parsedDate?.getTime() || 0));
+        }).sort((a, b) => b._ts - a._ts);
     }
 
     function setDataLoading(isLoading) {
-        isDataLoading = isLoading;
         ui.pageLoader.classList.toggle('hidden', !isLoading);
-        [ui.loadDateDataBtn, ui.loadCurrentMonthBtn, ui.loadPreviousMonthBtn].forEach(btn => { if (btn) btn.disabled = isLoading; });
+        [ui.loadDateDataBtn, ui.loadCurrentMonthBtn, ui.loadPreviousMonthBtn, ui.refreshDataBtn].forEach(btn => {
+            if (btn) btn.disabled = isLoading;
+        });
     }
 
     function formatTimestamp(timestamp, includeTime = false) {
@@ -628,31 +1408,124 @@
 
     function parseMultiUrlString(urlString) {
         if (!urlString || typeof urlString !== 'string') return [];
-        return urlString.replace(/[\n;]/g, ',').split(',').map(url => url.trim()).filter(url => url && isValidUrl(url));
+        return urlString.replace(/[\n;]/g, ',').split(',').map(u => u.trim()).filter(u => u && isValidUrl(u));
+    }
+
+    // POPUP MEDIA PREVIEW HELPERS
+    function extractGoogleDriveFileId(url) {
+        if (!url || !url.includes('drive.google.com') && !url.includes('docs.google.com')) return null;
+        let m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return m[1];
+        m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m) return m[1];
+        return null;
+    }
+
+    function isLikelyDirectImage(url) {
+        return /\.(jpe?g|png|gif|webp|bmp|svg)(\?|$)/i.test(url) || url.includes('lh3.googleusercontent.com');
+    }
+
+    function openMediaPreview(items, startIndex = 0, titlePrefix = 'कागदपत्र') {
+        if (!Array.isArray(items) || !items.length) return;
+        mediaViewer.items = items;
+        mediaViewer.index = Math.max(0, Math.min(startIndex, items.length - 1));
+        mediaViewer.titlePrefix = titlePrefix;
+        mediaViewer.zoom = 1;
+        mediaViewer.rotation = 0;
+        mediaViewer.forceIframe = false;
+        ui.mediaModal.classList.add('open');
+        renderMediaViewerItem();
+    }
+
+    function closeMediaPreview() {
+        ui.mediaModal.classList.remove('open');
+        ui.mediaStageContent.innerHTML = '';
+    }
+
+    function renderMediaViewerItem() {
+        const url = mediaViewer.items[mediaViewer.index];
+        if (!url) return;
+
+        ui.mediaHeading.textContent = `${mediaViewer.titlePrefix} ${mediaViewer.index + 1}`;
+        ui.mediaCounter.textContent = `${mediaViewer.index + 1} / ${mediaViewer.items.length}`;
+        ui.mediaPrevBtn.disabled = mediaViewer.index <= 0;
+        ui.mediaNextBtn.disabled = mediaViewer.index >= mediaViewer.items.length - 1;
+        ui.mediaOpenTabBtn.href = url;
+
+        ui.mediaStageLoader.classList.remove('hidden');
+        ui.mediaStageContent.innerHTML = '';
+
+        const driveId = extractGoogleDriveFileId(url);
+        const canTryImage = !mediaViewer.forceIframe && (isLikelyDirectImage(url) || Boolean(driveId));
+
+        if (canTryImage) {
+            const imgSrc = driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600` : url;
+            const img = document.createElement('img');
+            img.alt = `${mediaViewer.titlePrefix} ${mediaViewer.index + 1}`;
+            img.src = imgSrc;
+            applyMediaTransform(img);
+
+            img.onload = () => ui.mediaStageLoader.classList.add('hidden');
+            img.onerror = () => {
+                // Fallback to Drive iframe preview or raw iframe (useful for PDFs / non-image docs)
+                mediaViewer.forceIframe = true;
+                renderMediaIframe(driveId ? `https://drive.google.com/file/d/${driveId}/preview` : url);
+            };
+            ui.mediaStageContent.appendChild(img);
+            toggleImageControls(true);
+        } else {
+            const previewUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : url;
+            renderMediaIframe(previewUrl);
+        }
+    }
+
+    function renderMediaIframe(iframeUrl) {
+        ui.mediaStageContent.innerHTML = '';
+        const iframe = document.createElement('iframe');
+        iframe.src = iframeUrl;
+        iframe.allow = 'autoplay';
+        iframe.onload = () => ui.mediaStageLoader.classList.add('hidden');
+        setTimeout(() => ui.mediaStageLoader.classList.add('hidden'), 2500);
+        ui.mediaStageContent.appendChild(iframe);
+        toggleImageControls(false);
+    }
+
+    function toggleImageControls(isImage) {
+        ui.mediaZoomInBtn.style.display = isImage ? 'inline-flex' : 'none';
+        ui.mediaZoomOutBtn.style.display = isImage ? 'inline-flex' : 'none';
+        ui.mediaRotateBtn.style.display = isImage ? 'inline-flex' : 'none';
+    }
+
+    function applyMediaTransform(imgEl = ui.mediaStageContent.querySelector('img')) {
+        if (!imgEl) return;
+        imgEl.style.transform = `scale(${mediaViewer.zoom}) rotate(${mediaViewer.rotation}deg)`;
     }
 
     function generateJitsiUrl(applicantName, rowId) {
         const safeName = (applicantName || 'Applicant').trim().replace(/[^a-zA-Z0-9]/g, '_').substring(0, 20);
         return JITSI_BASE_URL + encodeURIComponent(`AnikVeri_${safeName}_${rowId}`);
     }
-    
-    window.copyJitsiLink = function() {
-        const linkDisplayElement = document.getElementById('jitsi-link-content');
-        if (!linkDisplayElement) return;
-        const linkText = linkDisplayElement.innerText.trim();
-        const tempInput = document.createElement('textarea');
-        tempInput.value = `व्हिडिओ कॉल लिंक: ${linkText}`; 
-        document.body.appendChild(tempInput);
-        tempInput.select(); document.execCommand('copy'); document.body.removeChild(tempInput);
-        alert('✅ व्हिडिओ कॉल लिंक कॉपी केली आहे!');
-    }
 
-    window.startVideoCall = function(applicantName, rowId) {
-        const jitsiUrl = generateJitsiUrl(applicantName, rowId);
-        if (confirm(`तुम्ही ${applicantName} सोबत व्हिडिओ कॉल सुरू करत आहात. तयार आहात का?`)) {
-            window.open(jitsiUrl, '_blank');
+    window.copyJitsiLink = function () {
+        const el = document.getElementById('jitsi-link-content');
+        if (!el) return;
+        const text = `व्हिडिओ कॉल लिंक: ${el.innerText.trim()}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('व्हिडिओ कॉल लिंक कॉपी केली आहे!', 'success'));
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta);
+            showToast('व्हिडिओ कॉल लिंक कॉपी केली आहे!', 'success');
         }
-    }
+    };
+
+    window.startVideoCall = function (applicantName, rowId) {
+        const url = generateJitsiUrl(applicantName, rowId);
+        if (confirm(`तुम्ही ${applicantName} सोबत व्हिडिओ कॉल सुरू करत आहात. तयार आहात का?`)) {
+            window.open(url, '_blank');
+        }
+    };
 
     window.addEventListener('load', () => {
         ui.dateModeFilter.value = 'current_month';
@@ -666,7 +1539,8 @@
         const valid = validateDateRange(params);
         if (!valid.ok) {
             ui.dateFilterHint.textContent = valid.message;
-            ui.dateFilterHint.style.color = 'var(--danger-color)';
+            ui.dateFilterHint.style.color = 'var(--danger)';
+            showToast(valid.message, 'error');
             return;
         }
         ui.dateFilterHint.style.color = '';
@@ -684,8 +1558,9 @@
 
         if (fetchAbortController) fetchAbortController.abort();
         fetchAbortController = new AbortController();
+        ui.loaderTitle.textContent = `${displayDateRange(params.fromDate, params.toDate)} डेटा लोड होत आहे...`;
+        ui.loaderSub.textContent = 'कृपया थोडा वेळ थांबा...';
         setDataLoading(true);
-        ui.applicantListContainer.innerHTML = `<p style="text-align:center; padding:25px; color:#7f8c8d;">${displayDateRange(params.fromDate, params.toDate)} कालावधीचा डेटा load होत आहे...</p>`;
 
         try {
             const result = await fetchAllPages(params, fetchAbortController.signal);
@@ -697,17 +1572,19 @@
             populateStaffFilter(allApplicants);
             filterAndRender();
 
-            let message = `${parsed.length.toLocaleString('en-IN')} अर्ज load झाले.`;
-            if (Number.isFinite(result.serverTotal) && result.serverTotal > parsed.length) message += ` Server total: ${result.serverTotal.toLocaleString('en-IN')}.`;
-            if (result.backendPaginationWarning) message += ' Backend pagination पूर्ण आहे का ते तपासा.';
-            ui.dateFilterHint.textContent = message;
-            ui.dateFilterHint.style.color = result.backendPaginationWarning ? '#9a6700' : 'var(--success-color)';
+            let msg = `${parsed.length.toLocaleString('en-IN')} अर्ज लोड झाले.`;
+            if (Number.isFinite(result.serverTotal) && result.serverTotal > parsed.length) {
+                msg += ` (Server total: ${result.serverTotal.toLocaleString('en-IN')})`;
+            }
+            ui.dateFilterHint.textContent = msg;
+            ui.dateFilterHint.style.color = result.backendPaginationWarning ? '#b45309' : '#047857';
+            showToast(msg, 'success');
         } catch (error) {
             if (error.name === 'AbortError') return;
             console.error('Dashboard Load Error:', error);
-            ui.applicantListContainer.innerHTML = `<p style="text-align:center; padding:20px; color:var(--danger-color);">डेटा load करताना त्रुटी: ${error.message}</p>`;
-            ui.dateFilterHint.textContent = `डेटा load झाला नाही: ${error.message}`;
-            ui.dateFilterHint.style.color = 'var(--danger-color)';
+            ui.dateFilterHint.textContent = `डेटा लोड झाला नाही: ${error.message}`;
+            ui.dateFilterHint.style.color = 'var(--danger)';
+            showToast(`त्रुटी: ${error.message}`, 'error');
             if (allApplicants.length) filterAndRender();
         } finally {
             setDataLoading(false);
@@ -718,17 +1595,25 @@
         const removeKpiActive = () => document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active-filter'));
         const localFilterOnly = () => { removeKpiActive(); filterAndRender(); };
 
-        [ui.searchBox, ui.unitFilter, ui.staffFilter].forEach(el => {
-            el.addEventListener('input', localFilterOnly);
+        ui.searchBox.addEventListener('input', () => {
+            ui.searchClearBtn.classList.toggle('visible', ui.searchBox.value.length > 0);
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(localFilterOnly, 170);
+        });
+        ui.searchClearBtn.addEventListener('click', () => {
+            ui.searchBox.value = '';
+            ui.searchClearBtn.classList.remove('visible');
+            localFilterOnly();
+        });
+
+        [ui.unitFilter, ui.staffFilter, ui.statusFilter, ui.sortFilter].forEach(el => {
             el.addEventListener('change', localFilterOnly);
         });
-        ui.statusFilter.addEventListener('change', localFilterOnly);
 
         ui.dateModeFilter.addEventListener('change', async () => {
             removeKpiActive();
             applyDateModeUI();
-            const mode = ui.dateModeFilter.value;
-            if (mode !== 'range') await loadSelectedDateData();
+            if (ui.dateModeFilter.value !== 'range') await loadSelectedDateData();
         });
 
         [ui.fromDateFilter, ui.toDateFilter].forEach(el => {
@@ -741,7 +1626,7 @@
                 if (range.fromDate && !ui.toDateFilter.value) ui.toDateFilter.value = range.toDate;
                 if (range.toDate && !ui.fromDateFilter.value) ui.fromDateFilter.value = range.fromDate;
                 ui.dateFilterHint.textContent = 'तारीख बदलली आहे. नवीन डेटा पाहण्यासाठी “तारीखेनुसार डेटा लोड करा” दाबा.';
-                ui.dateFilterHint.style.color = '#9a6700';
+                ui.dateFilterHint.style.color = '#b45309';
             });
         });
 
@@ -764,12 +1649,60 @@
             await loadSelectedDateData();
         });
 
+        ui.refreshDataBtn.addEventListener('click', () => loadSelectedDateData(true));
+        ui.exportCsvBtn.addEventListener('click', exportFilteredCSV);
+        ui.openSummaryBtn.addEventListener('click', openSummaryModal);
+        ui.closeSummaryModal.addEventListener('click', () => ui.summaryModal.classList.remove('open'));
+        ui.summaryModal.addEventListener('click', e => { if (e.target === ui.summaryModal) ui.summaryModal.classList.remove('open'); });
+
+        // Popup Media Viewer Controls
+        ui.mediaCloseBtn.addEventListener('click', closeMediaPreview);
+        ui.mediaModal.addEventListener('click', e => { if (e.target === ui.mediaModal) closeMediaPreview(); });
+        ui.mediaPrevBtn.addEventListener('click', () => {
+            if (mediaViewer.index > 0) {
+                mediaViewer.index--; mediaViewer.zoom = 1; mediaViewer.rotation = 0; mediaViewer.forceIframe = false;
+                renderMediaViewerItem();
+            }
+        });
+        ui.mediaNextBtn.addEventListener('click', () => {
+            if (mediaViewer.index < mediaViewer.items.length - 1) {
+                mediaViewer.index++; mediaViewer.zoom = 1; mediaViewer.rotation = 0; mediaViewer.forceIframe = false;
+                renderMediaViewerItem();
+            }
+        });
+        ui.mediaZoomInBtn.addEventListener('click', () => {
+            mediaViewer.zoom = Math.min(3, +(mediaViewer.zoom + 0.35).toFixed(2));
+            applyMediaTransform();
+        });
+        ui.mediaZoomOutBtn.addEventListener('click', () => {
+            mediaViewer.zoom = Math.max(0.5, +(mediaViewer.zoom - 0.35).toFixed(2));
+            applyMediaTransform();
+        });
+        ui.mediaRotateBtn.addEventListener('click', () => {
+            mediaViewer.rotation = (mediaViewer.rotation + 90) % 360;
+            applyMediaTransform();
+        });
+        ui.mediaSwitchModeBtn.addEventListener('click', () => {
+            mediaViewer.forceIframe = !mediaViewer.forceIframe;
+            mediaViewer.zoom = 1; mediaViewer.rotation = 0;
+            renderMediaViewerItem();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (!ui.mediaModal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeMediaPreview();
+            else if (e.key === 'ArrowLeft') ui.mediaPrevBtn.click();
+            else if (e.key === 'ArrowRight') ui.mediaNextBtn.click();
+        });
+
         ui.clearFilterBtn.addEventListener('click', async () => {
             removeKpiActive();
             ui.searchBox.value = '';
+            ui.searchClearBtn.classList.remove('visible');
             ui.unitFilter.value = '';
             ui.staffFilter.value = '';
             ui.statusFilter.value = '';
+            ui.sortFilter.value = 'newest';
             ui.dateModeFilter.value = 'current_month';
             applyDateModeUI();
             ui.mainLayout.classList.remove('mobile-details-active');
@@ -778,9 +1711,6 @@
 
         document.querySelectorAll('.kpi-card').forEach((card, index) => {
             card.addEventListener('click', () => {
-                ui.searchBox.value = '';
-                ui.unitFilter.value = '';
-                ui.staffFilter.value = '';
                 const statuses = ['', 'Pending', 'Approved', 'Rejected'];
                 ui.statusFilter.value = statuses[index];
                 document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active-filter'));
@@ -789,47 +1719,44 @@
                 ui.mainLayout.classList.remove('mobile-details-active');
             });
         });
+
+        ui.applicantListContainer.addEventListener('scroll', () => {
+            const c = ui.applicantListContainer;
+            if (renderedCount < currentFilteredApplicants.length && c.scrollTop + c.clientHeight >= c.scrollHeight - 120) {
+                appendApplicantChunk();
+            }
+        });
     }
 
     function populateUnitFilter(applicants) {
-        const oldValue = ui.unitFilter.value;
-        const unitNames = [...new Set(applicants.map(app => String(app.Unit || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'mr'));
-        ui.unitFilter.innerHTML = '<option value="">सर्व युनिट</option>' + unitNames.map(name => `<option value="${name}">${name}</option>`).join('');
-        if (oldValue && unitNames.includes(oldValue)) ui.unitFilter.value = oldValue;
+        const oldVal = ui.unitFilter.value;
+        const units = [...new Set(applicants.map(a => a._unitClean).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'mr'));
+        ui.unitFilter.innerHTML = '<option value="">सर्व युनिट</option>' + units.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+        if (oldVal && units.includes(oldVal)) ui.unitFilter.value = oldVal;
     }
 
     function populateStaffFilter(applicants) {
-        const oldValue = ui.staffFilter.value;
-        const staffNames = [...new Set(applicants.map(app => String(app.fieldOfficerName || app.staffName || app.FieldOfficerName || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'mr'));
-        ui.staffFilter.innerHTML = '<option value="">सर्व अधिकारी</option>' + staffNames.map(name => `<option value="${name}">${name}</option>`).join('');
-        if (oldValue && staffNames.includes(oldValue)) ui.staffFilter.value = oldValue;
+        const oldVal = ui.staffFilter.value;
+        const staff = [...new Set(applicants.map(a => a._staffClean).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'mr'));
+        ui.staffFilter.innerHTML = '<option value="">सर्व अधिकारी</option>' + staff.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+        if (oldVal && staff.includes(oldVal)) ui.staffFilter.value = oldVal;
     }
 
-    // FAST FILTERING
     function filterAndRender() {
         const searchTerm = (ui.searchBox.value || '').toLowerCase().trim();
         const unit = ui.unitFilter.value;
         const staffName = ui.staffFilter.value;
         const status = ui.statusFilter.value;
+        const sortBy = ui.sortFilter.value || 'newest';
         const params = getDateFetchParams();
-        
         const fromKey = params.fromDate || '';
         const toKey = params.toDate || '';
-        
+
         const filtered = allApplicants.filter(app => {
-            const name = (app.customerName || '').toLowerCase();
-            const village = (app.villageName || '').toLowerCase();
-            const mobile = String(app.mobileNumber || '').toLowerCase();
-            const rowText = String(app.row || '').toLowerCase();
-
-            const passesBasicFilter = 
-                (!searchTerm || name.includes(searchTerm) || village.includes(searchTerm) || mobile.includes(searchTerm) || rowText.includes(searchTerm)) &&
-                (!unit || app.Unit === unit) &&
-                (!staffName || String(app.fieldOfficerName || app.staffName || app.FieldOfficerName || '').trim() === staffName) &&
-                (!status || app.ManagerApprovalStatus === status);
-
-            if (!passesBasicFilter) return false;
-            
+            if (searchTerm && !app._searchIndex.includes(searchTerm)) return false;
+            if (unit && app._unitClean !== unit) return false;
+            if (staffName && app._staffClean !== staffName) return false;
+            if (status && app.ManagerApprovalStatus !== status) return false;
             if (fromKey || toKey) {
                 if (!app._dateKey) return false;
                 if (fromKey && app._dateKey < fromKey) return false;
@@ -837,271 +1764,469 @@
             }
             return true;
         });
-        
+
+        if (sortBy === 'oldest') filtered.sort((a, b) => a._ts - b._ts);
+        else if (sortBy === 'amount_desc') filtered.sort((a, b) => b._loanNum - a._loanNum);
+        else if (sortBy === 'name_asc') filtered.sort((a, b) => String(a.customerName || '').localeCompare(String(b.customerName || ''), 'mr'));
+        else filtered.sort((a, b) => b._ts - a._ts);
+
+        currentFilteredApplicants = filtered;
         updateKpis(filtered);
         updateFilterSummary(filtered.length);
         renderApplicantList(filtered);
     }
 
     function updateKpis(applicants) {
-        ui.kpi.totalCount.textContent = applicants.length;
-        ui.kpi.pendingCount.textContent = applicants.filter(a => a.ManagerApprovalStatus === 'Pending').length;
-        ui.kpi.approvedCount.textContent = applicants.filter(a => a.ManagerApprovalStatus === 'Approved').length;
-        ui.kpi.rejectedCount.textContent = applicants.filter(a => a.ManagerApprovalStatus === 'Rejected').length;
-    }
+        let pending = 0, approved = 0, rejected = 0;
+        let totalAmt = 0, pendingAmt = 0, approvedAmt = 0, rejectedAmt = 0;
 
-    // FAST RENDERING (Using DocumentFragment)
-    function renderApplicantList(applicants) {
-        ui.applicantListContainer.innerHTML = ''; // Clear fast
-        
-        if (applicants.length === 0) {
-            ui.applicantListContainer.innerHTML = '<p style="text-align:center; padding:30px; color:#7f8c8d;">या filter मध्ये अर्ज सापडला नाही. तारीख, युनिट किंवा स्टेटस filter तपासा.</p>';
-            return;
+        for (let i = 0; i < applicants.length; i++) {
+            const a = applicants[i];
+            const amt = a._loanNum;
+            totalAmt += amt;
+            if (a.ManagerApprovalStatus === 'Approved') { approved++; approvedAmt += amt; }
+            else if (a.ManagerApprovalStatus === 'Rejected') { rejected++; rejectedAmt += amt; }
+            else { pending++; pendingAmt += amt; }
         }
 
+        ui.kpi.totalCount.textContent = applicants.length.toLocaleString('en-IN');
+        ui.kpi.pendingCount.textContent = pending.toLocaleString('en-IN');
+        ui.kpi.approvedCount.textContent = approved.toLocaleString('en-IN');
+        ui.kpi.rejectedCount.textContent = rejected.toLocaleString('en-IN');
+
+        ui.kpi.totalAmt.textContent = formatINR(totalAmt);
+        ui.kpi.pendingAmt.textContent = formatINR(pendingAmt);
+        ui.kpi.approvedAmt.textContent = formatINR(approvedAmt);
+        ui.kpi.rejectedAmt.textContent = formatINR(rejectedAmt);
+    }
+
+    function renderApplicantList(applicants) {
+        ui.applicantListContainer.innerHTML = '';
+        renderedCount = 0;
+
+        if (!applicants.length) {
+            ui.applicantListContainer.innerHTML = '<div style="text-align:center; padding:36px 20px; color:var(--text-muted);"><i class="fas fa-folder-open" style="font-size:2rem; margin-bottom:10px; display:block; opacity:.5;"></i>या फिल्टरमध्ये कोणताही अर्ज सापडला नाही.</div>';
+            return;
+        }
+        appendApplicantChunk();
+    }
+
+    function appendApplicantChunk() {
+        const oldBtn = ui.applicantListContainer.querySelector('.load-more-list-btn');
+        if (oldBtn) oldBtn.remove();
+
+        const slice = currentFilteredApplicants.slice(renderedCount, renderedCount + LIST_CHUNK_SIZE);
+        if (!slice.length) return;
+
         const fragment = document.createDocumentFragment();
-        
-        applicants.forEach(app => {
-            const item = document.createElement('div'); 
-            item.className = 'applicant-item'; 
-            
+        slice.forEach(app => {
+            const item = document.createElement('div');
+            item.className = 'applicant-item';
+            if (currentApplicant && currentApplicant._uniqueKey === app._uniqueKey) item.classList.add('active');
+            item.dataset.key = app._uniqueKey;
+
             const status = app.ManagerApprovalStatus;
             const statusText = status === 'Approved' ? '✅ पास' : status === 'Rejected' ? '❌ नामंजूर' : '⏳ पेंडिंग';
-            const displayDate = formatTimestamp(app._parsedDate); 
-            
-            item.innerHTML = `<div class="applicant-info"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><div><h4>${app.customerName || 'N/A'}</h4><p>${app.villageName || 'N/A'} | ${displayDate}</p></div><span class="status-pill ${status}">${statusText}</span></div></div>`;
-            
-            item.addEventListener('click', () => { 
-                displayApplicantDetails(app); 
-                document.querySelectorAll('.applicant-item').forEach(el => el.classList.remove('active')); 
-                item.classList.add('active'); 
-                ui.mainLayout.classList.add('mobile-details-active'); 
+            const officer = app._staffClean || app._unitClean || 'तपशील नाही';
+
+            item.innerHTML = `
+                <div class="app-item-top">
+                    <div class="applicant-info">
+                        <h4>${escapeHtml(app.customerName || 'N/A')}</h4>
+                        <p class="app-item-meta">
+                            <span><i class="fas fa-location-dot"></i> ${escapeHtml(app.villageName || 'N/A')}</span>
+                            <span>•</span>
+                            <span>${escapeHtml(app._displayDate)}</span>
+                        </p>
+                    </div>
+                    <span class="status-pill ${status}">${statusText}</span>
+                </div>
+                <div class="app-item-bottom">
+                    <span class="app-loan-tag">${formatINR(app._loanNum)}</span>
+                    <span class="app-officer-tag" title="${escapeHtml(officer)}"><i class="fas fa-user-tie"></i> ${escapeHtml(officer)}</span>
+                </div>`;
+
+            item.addEventListener('click', () => {
+                displayApplicantDetails(app);
+                document.querySelectorAll('.applicant-item').forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+                ui.mainLayout.classList.add('mobile-details-active');
             });
-            
             fragment.appendChild(item);
         });
-        
-        // Append all 1000+ items at once (Lightning Fast)
+
+        renderedCount += slice.length;
         ui.applicantListContainer.appendChild(fragment);
+
+        if (renderedCount < currentFilteredApplicants.length) {
+            const remaining = currentFilteredApplicants.length - renderedCount;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'load-more-list-btn';
+            btn.innerHTML = `<i class="fas fa-angles-down"></i> पुढील अर्ज पहा (${remaining.toLocaleString('en-IN')} शिल्लक)`;
+            btn.addEventListener('click', appendApplicantChunk);
+            ui.applicantListContainer.appendChild(btn);
+        }
+    }
+
+    function navigateApplicant(step) {
+        if (!currentApplicant || !currentFilteredApplicants.length) return;
+        const idx = currentFilteredApplicants.findIndex(a => a._uniqueKey === currentApplicant._uniqueKey);
+        const nextIdx = idx + step;
+        if (nextIdx < 0 || nextIdx >= currentFilteredApplicants.length) return;
+        const target = currentFilteredApplicants[nextIdx];
+        while (nextIdx >= renderedCount) appendApplicantChunk();
+        displayApplicantDetails(target);
+        document.querySelectorAll('.applicant-item').forEach(el => {
+            el.classList.toggle('active', el.dataset.key === target._uniqueKey);
+        });
+    }
+
+    function getInitials(name) {
+        const parts = String(name || 'A').trim().split(/\s+/);
+        return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'A';
+    }
+
+    function cleanIndianPhone(mobile) {
+        const digits = String(mobile || '').replace(/\D/g, '');
+        if (digits.length === 10) return '91' + digits;
+        if (digits.length === 12 && digits.startsWith('91')) return digits;
+        return digits;
     }
 
     function displayApplicantDetails(app) {
         currentApplicant = app;
         ui.welcomeMessage.style.display = 'none';
-        
-        // Scroll details panel to top
         ui.detailsMainPanel.scrollTop = 0;
         if (window.innerWidth >= 769) window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        const income = parseInt(app.familyTotalIncome || 0);
-        const expenseH = parseInt(app.expenseHousehold || 0); const expenseE = parseInt(app.expenseEducation || 0);
-        const expenseM = parseInt(app.expenseMedical || 0); const expenseEMI = parseInt(app.existingEMI || app.expenseExistingEMI || 0);
-        const expenseO = parseInt(app.expenseOther || 0);
+        const currentIdx = currentFilteredApplicants.findIndex(a => a._uniqueKey === app._uniqueKey);
+        const totalInList = currentFilteredApplicants.length;
+
+        const income = parseInt(app.familyTotalIncome || 0) || 0;
+        const expenseH = parseInt(app.expenseHousehold || 0) || 0;
+        const expenseE = parseInt(app.expenseEducation || 0) || 0;
+        const expenseM = parseInt(app.expenseMedical || 0) || 0;
+        const expenseEMI = parseInt(app.existingEMI || app.expenseExistingEMI || 0) || 0;
+        const expenseO = parseInt(app.expenseOther || 0) || 0;
         const totalExpenses = expenseH + expenseE + expenseM + expenseEMI + expenseO;
         const netIncome = income - totalExpenses;
-        
-        const netIncomeColor = netIncome >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
-        const netIncomeBorderColor = netIncome >= 0 ? 'var(--primary-color)' : 'var(--danger-color)';
+        const expenseRatio = income > 0 ? Math.min(100, Math.round((totalExpenses / income) * 100)) : 100;
+        const repaymentMonths = parseInt(app.repaymentPeriod || 0) || 0;
+        const approxPrincipalEMI = repaymentMonths > 0 ? Math.round(app._loanNum / repaymentMonths) : 0;
 
-        const requestedAmount = parseInt(app.loanAmountRequested || 0).toLocaleString('en-IN');
-        
-        const safeCustomerName = (app.customerName || 'ग्राहक').replace(/'/g, "\\'");
-        const jitsiUrl = generateJitsiUrl(safeCustomerName, app.row);
+        let healthColor = 'var(--success)', healthLabel = 'उत्तम परतफेड क्षमता';
+        if (netIncome <= 0 || expenseRatio >= 85) { healthColor = 'var(--danger)'; healthLabel = 'अधिक जोखीम (खर्च जास्त)'; }
+        else if (expenseRatio >= 65) { healthColor = 'var(--warning)'; healthLabel = 'मध्यम स्थिती (तपासून पहा)'; }
+
+        const safeName = (app.customerName || 'ग्राहक').replace(/'/g, "\\'");
+        const jitsiUrl = generateJitsiUrl(app.customerName || 'ग्राहक', app.row);
+        const waPhone = cleanIndianPhone(app.mobileNumber);
+        const waText = encodeURIComponent(`नमस्कार ${app.customerName || ''}, अनिक फायनान्शियल व्हिडिओ व्हेरिफिकेशन कॉलसाठी या लिंकवर क्लिक करा: ${jitsiUrl}`);
+        const waDirectUrl = waPhone ? `https://wa.me/${waPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
+
+        const status = app.ManagerApprovalStatus;
+        const statusText = status === 'Approved' ? '✅ पास' : status === 'Rejected' ? '❌ नामंजूर' : '⏳ पेंडिंग';
 
         ui.detailsView.innerHTML = `
-            <div class="details-header">
-                <div class="header-left">
-                    <button id="back-to-list-btn"><i class="fas fa-arrow-left"></i></button>
-                    <div><h2 style="margin:0; font-size:1.4rem; color:var(--primary-dark);">${app.customerName || 'N/A'}</h2><p style="margin:4px 0 0 0; color:var(--light-text); font-size:0.9rem;">${app.villageName || 'N/A'}, ${app.taluka || 'N/A'}</p></div>
+            <div class="details-nav-strip">
+                <div class="nav-strip-left">
+                    <button id="back-to-list-btn" title="यादीकडे परत"><i class="fas fa-arrow-left"></i></button>
+                    <span class="nav-position-badge">अर्ज ${currentIdx >= 0 ? currentIdx + 1 : 1} / ${totalInList}</span>
+                    <span class="status-pill ${status}">${statusText}</span>
                 </div>
-                <div class="loan-amounts">
-                    <div class="loan-amount">मागणी: ₹${requestedAmount}</div>
-                </div>
-                <div class="header-actions">
-                    <button class="action-button call-button" onclick="startVideoCall('${safeCustomerName}', ${app.row})">
-                        <i class="fas fa-video"></i> व्हिडिओ कॉल
-                    </button>
+                <div class="nav-strip-actions">
+                    <button type="button" class="mini-nav-btn" id="prev-app-btn" ${currentIdx <= 0 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i> मागील</button>
+                    <button type="button" class="mini-nav-btn" id="next-app-btn" ${currentIdx < 0 || currentIdx >= totalInList - 1 ? 'disabled' : ''}>पुढील <i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="mini-nav-btn" onclick="window.print()"><i class="fas fa-print"></i> प्रिंट</button>
                 </div>
             </div>
 
-            <div class="whatsapp-copy-tool active">
-                <div class="whatsapp-link-box-container">
-                    <h4><i class="fab fa-whatsapp"></i> WhatsApp व्हिडिओ कॉल लिंक</h4>
-                    <div id="jitsi-link-display">लिंक: <b id="jitsi-link-content">${jitsiUrl}</b></div>
-                    <button id="copy-whatsapp-btn" onclick="copyJitsiLink()"><i class="fas fa-copy"></i> लिंक कॉपी करा</button>
+            <div class="details-header">
+                <div class="header-left">
+                    <div class="avatar-circle">${escapeHtml(getInitials(app.customerName))}</div>
+                    <div class="header-title-block">
+                        <h2>${escapeHtml(app.customerName || 'N/A')}</h2>
+                        <div class="header-subline">
+                            <span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(app.villageName || 'N/A')}, ${escapeHtml(app.taluka || 'N/A')}</span>
+                            ${app.mobileNumber ? `<a class="header-phone-link" href="tel:${escapeHtml(app.mobileNumber)}"><i class="fas fa-phone"></i> ${escapeHtml(app.mobileNumber)}</a>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-right-cluster">
+                    <div class="loan-amount-box">
+                        <span>मागितलेली रक्कम</span>
+                        <strong>${formatINR(app._loanNum)}</strong>
+                    </div>
+                    <div class="header-actions">
+                        <a class="action-button wa-direct-btn" href="${waDirectUrl}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp पाठवा</a>
+                        <button type="button" class="action-button call-button" onclick="startVideoCall('${safeName}', ${JSON.stringify(app.row)})"><i class="fas fa-video"></i> व्हिडिओ कॉल</button>
+                    </div>
                 </div>
             </div>
-            
+
+            <div class="whatsapp-copy-tool">
+                <div class="whatsapp-link-box-container">
+                    <div class="whatsapp-link-info">
+                        <i class="fab fa-whatsapp"></i>
+                        <div id="jitsi-link-display">व्हिडिओ कॉल लिंक: <b id="jitsi-link-content">${escapeHtml(jitsiUrl)}</b></div>
+                    </div>
+                    <button type="button" id="copy-whatsapp-btn" onclick="copyJitsiLink()"><i class="fas fa-copy"></i> लिंक कॉपी करा</button>
+                </div>
+            </div>
+
             <div class="tabs-container">
                 <div class="tabs">
-                    <button class="tab-button active" onclick="openTab(event, 'tab-income-expense')"><i class="fas fa-chart-bar"></i> उत्पन्न/खर्च</button>
-                    <button class="tab-button" onclick="openTab(event, 'tab-details')"><i class="fas fa-user-tie"></i> माहिती</button>
-                    <button class="tab-button" onclick="openTab(event, 'tab-evidence')"><i class="fas fa-camera-retro"></i> पुरावा</button>
-                    <button class="tab-button" onclick="openTab(event, 'tab-documents')"><i class="fas fa-file-alt"></i> कागदपत्रे</button> 
-                    <button class="tab-button" onclick="openTab(event, 'tab-verification')"><i class="fas fa-check-double"></i> मॅनेजर अप्रूव्हल</button>
+                    <button type="button" class="tab-button active" onclick="openTab(event, 'tab-income-expense')"><i class="fas fa-chart-bar"></i> उत्पन्न/खर्च</button>
+                    <button type="button" class="tab-button" onclick="openTab(event, 'tab-details')"><i class="fas fa-user-tie"></i> संपूर्ण माहिती</button>
+                    <button type="button" class="tab-button" onclick="openTab(event, 'tab-evidence')"><i class="fas fa-camera-retro"></i> पुरावा व नकाशा</button>
+                    <button type="button" class="tab-button" onclick="openTab(event, 'tab-documents')"><i class="fas fa-file-alt"></i> कागदपत्रे</button>
+                    <button type="button" class="tab-button" onclick="openTab(event, 'tab-verification')"><i class="fas fa-check-double"></i> मॅनेजर अप्रूव्हल</button>
                 </div>
             </div>
 
             <div id="tab-income-expense" class="tab-content active">
-                <h3><i class="fas fa-chart-line"></i> उत्पन्न आणि खर्च विश्लेषण</h3>
-                <div style="display: flex; gap: 20px; margin-bottom: 25px; flex-wrap: wrap;">
-                    <div class="info-group" style="flex: 1; min-width: 200px; border-left-color: var(--success-color);">
-                        <i class="fas fa-hand-holding-usd" style="color: var(--success-color);"></i>
-                        <div><label>एकूण उत्पन्न</label><p style="font-size: 1.3rem; color: var(--success-color); font-weight: 700;">₹${income.toLocaleString('en-IN')}</p></div>
+                <h3><i class="fas fa-chart-line"></i> उत्पन्न, खर्च आणि परतफेड विश्लेषण</h3>
+                <div class="finance-hero-grid">
+                    <div class="finance-stat-card">
+                        <div class="finance-stat-icon" style="background:var(--success-soft); color:var(--success);"><i class="fas fa-arrow-trend-up"></i></div>
+                        <div><label>एकूण मासिक उत्पन्न</label><strong style="color:var(--success);">${formatINR(income)}</strong></div>
                     </div>
-                    <div class="info-group" style="flex: 1; min-width: 200px; border-left-color: ${netIncomeBorderColor};">
-                        <i class="fas fa-money-check-alt" style="color: ${netIncomeBorderColor};"></i>
-                        <div><label>शिल्लक (उत्पन्न - खर्च)</label><p style="font-size: 1.3rem; color: ${netIncomeColor}; font-weight: 700;">₹${netIncome.toLocaleString('en-IN')}</p></div>
+                    <div class="finance-stat-card">
+                        <div class="finance-stat-icon" style="background:var(--danger-soft); color:var(--danger);"><i class="fas fa-arrow-trend-down"></i></div>
+                        <div><label>एकूण मासिक खर्च</label><strong style="color:var(--danger);">${formatINR(totalExpenses)}</strong></div>
+                    </div>
+                    <div class="finance-stat-card">
+                        <div class="finance-stat-icon" style="background:var(--primary-soft); color:var(--primary);"><i class="fas fa-wallet"></i></div>
+                        <div><label>शिल्लक बचत (Net)</label><strong style="color:${netIncome >= 0 ? 'var(--success)' : 'var(--danger)'};">${formatINR(netIncome)}</strong></div>
+                    </div>
+                    ${approxPrincipalEMI > 0 ? `
+                    <div class="finance-stat-card">
+                        <div class="finance-stat-icon" style="background:var(--warning-soft); color:#b45309;"><i class="fas fa-calculator"></i></div>
+                        <div><label>अंदाजित मुद्दल/महिना (${repaymentMonths} महिने)</label><strong style="color:#b45309;">${formatINR(approxPrincipalEMI)}</strong></div>
+                    </div>` : ''}
+                </div>
+
+                <div class="health-meter-box">
+                    <div class="health-meter-head">
+                        <span>खर्चाचे प्रमाण (Expense Ratio): ${expenseRatio}%</span>
+                        <span style="color:${healthColor};">${healthLabel}</span>
+                    </div>
+                    <div class="health-bar-track">
+                        <div class="health-bar-fill" style="width:${expenseRatio}%; background:${healthColor};"></div>
                     </div>
                 </div>
-                
-                <h4><i class="fas fa-file-invoice-dollar"></i> तपशीलवार खर्च</h4>
+
+                <h4 style="margin:0 0 12px; font-size:0.95rem; color:var(--text-secondary);"><i class="fas fa-file-invoice-dollar"></i> खर्चाचे विभाजन</h4>
                 <div class="info-grid" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
-                    <div class="info-group" style="border-left-color: #3498db;"><i class="fas fa-home" style="color: #3498db;"></i><div><label>घरगुती</label><p>₹${expenseH.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #f39c12;"><i class="fas fa-graduation-cap" style="color: #f39c12;"></i><div><label>शिक्षण</label><p>₹${expenseE.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #e74c3c;"><i class="fas fa-heartbeat" style="color: #e74c3c;"></i><div><label>वैद्यकीय</label><p>₹${expenseM.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #4b77a9;"><i class="fas fa-building-columns" style="color: #4b77a9;"></i><div><label>चालू EMI</label><p>₹${expenseEMI.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #9b59b6;"><i class="fas fa-receipt" style="color: #9b59b6;"></i><div><label>इतर</label><p>₹${expenseO.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: var(--danger-color); background: rgba(var(--danger-rgb), 0.05);"><i class="fas fa-calculator" style="color: var(--danger-color);"></i><div><label>एकूण खर्च</label><p style="font-weight: 700;">₹${totalExpenses.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group" style="border-left-color:#3b82f6;"><i class="fas fa-home" style="color:#3b82f6;"></i><div><label>घरगुती खर्च</label><p>${formatINR(expenseH)}</p></div></div>
+                    <div class="info-group" style="border-left-color:#f59e0b;"><i class="fas fa-graduation-cap" style="color:#f59e0b;"></i><div><label>शिक्षण खर्च</label><p>${formatINR(expenseE)}</p></div></div>
+                    <div class="info-group" style="border-left-color:#ef4444;"><i class="fas fa-heartbeat" style="color:#ef4444;"></i><div><label>वैद्यकीय खर्च</label><p>${formatINR(expenseM)}</p></div></div>
+                    <div class="info-group" style="border-left-color:#6366f1;"><i class="fas fa-building-columns" style="color:#6366f1;"></i><div><label>इतर चालू EMI</label><p>${formatINR(expenseEMI)}</p></div></div>
+                    <div class="info-group" style="border-left-color:#8b5cf6;"><i class="fas fa-receipt" style="color:#8b5cf6;"></i><div><label>इतर खर्च</label><p>${formatINR(expenseO)}</p></div></div>
                 </div>
             </div>
 
             <div id="tab-details" class="tab-content"></div>
 
             <div id="tab-evidence" class="tab-content">
-                <h3><i class="fas fa-images"></i> GPS फोटो</h3>
+                <h3><i class="fas fa-images"></i> GPS फोटो (क्लिक करून पॉपअपमध्ये पहा)</h3>
                 <div class="photo-gallery"></div>
-                <h3 style="margin-top: 25px;"><i class="fas fa-map-marked-alt"></i> GPS नकाशा</h3>
+                <h3 style="margin-top:24px;"><i class="fas fa-map-marked-alt"></i> GPS लोकेशन नकाशा</h3>
                 <div class="map-container"></div>
             </div>
-            
+
             <div id="tab-documents" class="tab-content">
-                <h3><i class="fas fa-folder-open"></i> सहाय्यक कागदपत्रे</h3>
+                <h3><i class="fas fa-folder-open"></i> सहाय्यक कागदपत्रे (क्लिक करून पॉपअपमध्ये पहा)</h3>
                 <div class="document-gallery"></div>
             </div>
 
-            <div id="tab-verification" class="tab-content"><form id="verification-form"></form></div>`;
-        
+            <div id="tab-verification" class="tab-content">
+                <form id="verification-form"></form>
+            </div>`;
+
         ui.detailsView.style.display = 'block';
         document.getElementById('back-to-list-btn').addEventListener('click', () => ui.mainLayout.classList.remove('mobile-details-active'));
-        
-        // Build Details HTML efficiently
+        document.getElementById('prev-app-btn').addEventListener('click', () => navigateApplicant(-1));
+        document.getElementById('next-app-btn').addEventListener('click', () => navigateApplicant(1));
+
+        // Details HTML
         let detailHtml = '';
         for (const sectionTitle in STRUCTURED_FIELDS) {
-            const fields = STRUCTURED_FIELDS[sectionTitle];
             let sectionContent = '';
-            
-            fields.forEach(key => {
+            STRUCTURED_FIELDS[sectionTitle].forEach(key => {
                 const value = app[key];
                 if (value !== undefined && value !== null && String(value).trim() !== '') {
-                    let displayValue = value; let hasContent = true;
+                    let displayValue = value;
+                    let hasContent = true;
                     if (key === 'actualTime' || key === 'visitDate') {
-                        const formattedDate = formatTimestamp(app._parsedDate || value, true);
-                        if (formattedDate === 'तपशील उपलब्ध नाही') { hasContent = false; } else { displayValue = formattedDate; }
+                        const formatted = formatTimestamp(app._parsedDate || value, true);
+                        if (formatted === 'तपशील उपलब्ध नाही') hasContent = false;
+                        else displayValue = formatted;
                     } else if (key === 'loanAmountRequested' || key.endsWith('Amount') || key.endsWith('Income') || key.startsWith('expense') || key === 'existingEMI') {
-                        const numValue = parseInt(value) || 0; displayValue = `₹${numValue.toLocaleString('en-IN')}`;
+                        displayValue = formatINR(value);
                     } else if (key === 'isExistingCustomer' || key === 'savingsPigmy' || key === 'savingsInsurancePolicy') {
                         displayValue = value === 'Yes' ? 'होय' : (value === 'No' ? 'नाही' : value);
                     }
-                    const icon = FIELD_ICONS_MAP[key] || FIELD_ICONS_MAP.default;
-                    const label = formatHeader(key);
-                    if (hasContent) { sectionContent += `<div class="info-group"><i class="${icon}"></i><div><label>${label}</label><p>${displayValue}</p></div></div>`; }
+                    if (hasContent) {
+                        const icon = FIELD_ICONS_MAP[key] || FIELD_ICONS_MAP.default;
+                        sectionContent += `<div class="info-group"><i class="${icon}"></i><div><label>${escapeHtml(formatHeader(key))}</label><p>${escapeHtml(displayValue)}</p></div></div>`;
+                    }
                 }
             });
-            if (sectionContent) { detailHtml += `<div class="verification-section"><h4><i class="${FIELD_ICONS_MAP.default}"></i> ${sectionTitle}</h4><div class="info-grid">${sectionContent}</div></div>`; }
+            if (sectionContent) {
+                detailHtml += `<div class="verification-section"><h4><i class="fas fa-layer-group"></i> ${escapeHtml(sectionTitle)}</h4><div class="info-grid">${sectionContent}</div></div>`;
+            }
         }
         ui.detailsView.querySelector('#tab-details').innerHTML = detailHtml || '<p>तपशील उपलब्ध नाही.</p>';
-        
-        // Render Photos
+
+        // Photos -> Open inside Popup Modal
         const photoGallery = ui.detailsView.querySelector('.photo-gallery');
         const photoUrls = parseMultiUrlString(app.photoLinks);
-        photoGallery.innerHTML = photoUrls.length > 0 ? 
-            photoUrls.map((url, i) => `<a class="photo-link-item" href="${url}" target="_blank"><div class="photo-placeholder"><i class="fas fa-camera"></i><span>फोटो ${i + 1}</span></div></a>`).join('') : 
-            '<p>फोटो उपलब्ध नाहीत.</p>';
-        
-        // Render Map
+        if (photoUrls.length) {
+            photoGallery.innerHTML = photoUrls.map((_, i) => `
+                <button type="button" class="photo-link-item" data-index="${i}">
+                    <i class="fas fa-camera"></i>
+                    <span>फोटो ${i + 1}</span>
+                    <small><i class="fas fa-expand" style="font-size:0.7rem;"></i> पॉपअपमध्ये पहा</small>
+                </button>`).join('');
+            photoGallery.querySelectorAll('.photo-link-item').forEach(btn => {
+                btn.addEventListener('click', () => openMediaPreview(photoUrls, Number(btn.dataset.index), 'GPS फोटो'));
+            });
+        } else {
+            photoGallery.innerHTML = '<p style="color:var(--text-muted);">फोटो उपलब्ध नाहीत.</p>';
+        }
+
+        // Map
         const mapContainer = ui.detailsView.querySelector('.map-container');
         if (app.gpsLatitude && app.gpsLongitude) {
-            const mapImageUrl = `https://static-maps.yandex.ru/1.x/?ll=${app.gpsLongitude},${app.gpsLatitude}&z=17&l=sat,skl&size=650,300&pt=${app.gpsLongitude},${app.gpsLatitude},pm2rdl`;
-            const gmapLink = `https://www.google.com/maps?q=${app.gpsLatitude},${app.gpsLongitude}`;
-            mapContainer.innerHTML = `<a href="${gmapLink}" target="_blank"><img src="${mapImageUrl}" alt="Map"></a><br><a href="${gmapLink}" target="_blank" class="map-link">Google Maps <i class="fas fa-external-link-alt"></i></a>`;
-        } else { mapContainer.innerHTML = '<p>लोकेशन उपलब्ध नाही.</p>'; }
-        
-        // Render Docs
+            const mapImageUrl = `https://static-maps.yandex.ru/1.x/?ll=${encodeURIComponent(app.gpsLongitude)},${encodeURIComponent(app.gpsLatitude)}&z=17&l=sat,skl&size=650,300&pt=${encodeURIComponent(app.gpsLongitude)},${encodeURIComponent(app.gpsLatitude)},pm2rdl`;
+            const gmapLink = `https://www.google.com/maps?q=${encodeURIComponent(app.gpsLatitude)},${encodeURIComponent(app.gpsLongitude)}`;
+            mapContainer.innerHTML = `<a href="${gmapLink}" target="_blank" rel="noopener"><img src="${mapImageUrl}" loading="lazy" alt="GPS Map"></a><br><a href="${gmapLink}" target="_blank" rel="noopener" class="map-link"><i class="fas fa-map-pin"></i> Google Maps वर उघडा <i class="fas fa-external-link-alt"></i></a>`;
+        } else {
+            mapContainer.innerHTML = '<p style="color:var(--text-muted);">GPS लोकेशन उपलब्ध नाही.</p>';
+        }
+
+        // Documents -> Open inside Popup Modal
         const documentGallery = ui.detailsView.querySelector('.document-gallery');
         const docUrls = parseMultiUrlString(app.supportdoc);
-        documentGallery.innerHTML = docUrls.length > 0 ? 
-            docUrls.map((url, i) => `<a class="photo-link-item" href="${url}" target="_blank"><div class="photo-placeholder"><i class="fas fa-file-alt"></i><span>कागदपत्र ${i + 1}</span></div></a>`).join('') : 
-            '<p>कागदपत्रे उपलब्ध नाहीत.</p>';
+        if (docUrls.length) {
+            documentGallery.innerHTML = docUrls.map((_, i) => `
+                <button type="button" class="photo-link-item" data-index="${i}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>कागदपत्र ${i + 1}</span>
+                    <small><i class="fas fa-expand" style="font-size:0.7rem;"></i> पॉपअपमध्ये पहा</small>
+                </button>`).join('');
+            documentGallery.querySelectorAll('.photo-link-item').forEach(btn => {
+                btn.addEventListener('click', () => openMediaPreview(docUrls, Number(btn.dataset.index), 'सहाय्यक कागदपत्र'));
+            });
+        } else {
+            documentGallery.innerHTML = '<p style="color:var(--text-muted);">कागदपत्रे उपलब्ध नाहीत.</p>';
+        }
 
-        // Render Form
+        // Verification Form
+        const savedManagerName = localStorage.getItem(MANAGER_NAME_STORAGE_KEY) || '';
         const formContainer = ui.detailsView.querySelector('#verification-form');
+        const quickRemarks = [
+            'सर्व कागदपत्रे व माहिती योग्य आहे.',
+            'उत्पन्न व परतफेड क्षमता समाधानकारक आहे.',
+            'व्हिडिओ व्हेरिफिकेशन पूर्ण झाले आहे.',
+            'कागदपत्रे / फोटो अस्पष्ट आहेत, पुन्हा पाठवा.',
+            'कर्ज रक्कम कमी करून मंजूर करावी.',
+            'उत्पन्नाच्या तुलनेत खर्च व हप्ता जास्त आहे.'
+        ];
+
         formContainer.innerHTML = `
             <div class="verification-section">
-                <h4><i class="fas fa-check-double"></i> मॅनेजर अप्रूव्हल</h4>
+                <h4><i class="fas fa-check-double"></i> मॅनेजर अप्रूव्हल निर्णय</h4>
                 <div class="verification-grid">
                     <div class="form-group">
-                        <label for="managerStatus">फॉर्मची स्थिती (Status)</label>
+                        <label for="managerStatus">अर्जाची स्थिती (Status)</label>
                         <select id="managerStatus" name="managerStatus" required>
                             <option value="Pending">⏳ Pending (पेंडिंग ठेवा)</option>
-                            <option value="Approved">✅ Approve (पास करा)</option>
-                            <option value="Rejected">❌ Reject (नामंजूर करा)</option>
+                            <option value="Approved">✅ Approved (पास करा)</option>
+                            <option value="Rejected">❌ Rejected (नामंजूर करा)</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="managerName">मॅनेजरचे नाव</label>
-                        <input type="text" id="managerName" name="managerName" placeholder="तुमचे नाव" required>
+                        <input type="text" id="managerName" name="managerName" placeholder="तुमचे पूर्ण नाव" required>
                     </div>
                     <div class="form-group full-width">
                         <label for="managerRemarks">मॅनेजरचा अभिप्राय / सूचना</label>
-                        <textarea id="managerRemarks" name="managerRemarks" rows="2" placeholder="अभिप्राय येथे लिहा..."></textarea>
+                        <textarea id="managerRemarks" name="managerRemarks" rows="3" placeholder="अभिप्राय येथे लिहा किंवा खालील तयार पर्याय निवडा..."></textarea>
+                        <div class="quick-remarks-wrap">
+                            ${quickRemarks.map(r => `<button type="button" class="quick-remark-chip">${escapeHtml(r)}</button>`).join('')}
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="form-actions"><button type="submit" id="update-btn"><i class="fas fa-save"></i> सेव्ह करा</button></div>
-            <p id="update-status" style="margin-top:10px; font-weight:600; text-align:right;"></p>`;
-        
-        const form = formContainer;
-        form.elements.managerStatus.value = app.ManagerApprovalStatus || 'Pending'; 
-        form.elements.managerName.value = app.ManagerName || '';
-        form.elements.managerRemarks.value = app.ManagerRemarks || '';
-        form.addEventListener('submit', handleUpdate);
+            <div class="form-actions">
+                <button type="submit" id="update-btn"><i class="fas fa-save"></i> निर्णय सेव्ह करा</button>
+            </div>
+            <p id="update-status" style="margin-top:10px; font-weight:700; text-align:right;"></p>`;
+
+        formContainer.elements.managerStatus.value = app.ManagerApprovalStatus || 'Pending';
+        formContainer.elements.managerName.value = app.ManagerName || savedManagerName;
+        formContainer.elements.managerRemarks.value = app.ManagerRemarks || '';
+
+        formContainer.querySelectorAll('.quick-remark-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const ta = formContainer.elements.managerRemarks;
+                ta.value = ta.value.trim() ? `${ta.value.trim()} | ${chip.textContent}` : chip.textContent;
+                ta.focus();
+            });
+        });
+
+        formContainer.addEventListener('submit', handleUpdate);
     }
 
     async function handleUpdate(e) {
-        e.preventDefault(); if (!currentApplicant) return;
+        e.preventDefault();
+        if (!currentApplicant) return;
         const form = e.target;
         const updateBtn = form.querySelector('#update-btn');
         const updateStatus = form.querySelector('#update-status');
         const originalBtnText = updateBtn.innerHTML;
-        
-        updateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> सेव्ह करत आहे...'; updateBtn.disabled = true;
+
+        updateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> सेव्ह करत आहे...';
+        updateBtn.disabled = true;
+
         const formData = new FormData(form);
         const data = { action: 'updateManagerApproval', row: currentApplicant.row };
-        for (let [key, value] of formData.entries()) { data[key] = value; }
-        
+        for (const [key, value] of formData.entries()) data[key] = value;
+
+        if (data.managerName) {
+            localStorage.setItem(MANAGER_NAME_STORAGE_KEY, data.managerName.trim());
+        }
+
         try {
             const response = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) });
             const result = await response.json();
             if (result.status === 'success') {
-                updateStatus.style.color = 'green'; updateStatus.textContent = 'माहिती सेव्ह झाली! रिफ्रेश होत आहे...';
-                
-                // Update local array so we don't need a full fetch to see the change instantly
+                updateStatus.style.color = '#059669';
+                updateStatus.textContent = '✅ माहिती यशस्वीरित्या सेव्ह झाली!';
+
                 currentApplicant.ManagerApprovalStatus = data.managerStatus;
                 currentApplicant.ManagerName = data.managerName;
                 currentApplicant.ManagerRemarks = data.managerRemarks;
-                
-                setTimeout(() => { 
-                    updateKpis(allApplicants);
-                    filterAndRender(); 
-                    updateBtn.innerHTML = originalBtnText; 
-                    updateBtn.disabled = false;
-                    updateStatus.textContent = '';
-                }, 1500); 
-            } else { throw new Error(result.message); }
+
+                showToast(`${currentApplicant.customerName || 'ग्राहक'} - स्थिती अपडेट झाली (${data.managerStatus})`, 'success');
+                filterAndRender();
+                displayApplicantDetails(currentApplicant);
+                const verifyTabBtn = ui.detailsView.querySelector('.tab-button:last-child');
+                if (verifyTabBtn) verifyTabBtn.click();
+            } else {
+                throw new Error(result.message || 'सेव्ह करता आले नाही');
+            }
         } catch (error) {
-            updateStatus.style.color = 'red'; updateStatus.textContent = `त्रुटी: ${error.message}`;
-            updateBtn.innerHTML = originalBtnText; updateBtn.disabled = false;
+            updateStatus.style.color = 'var(--danger)';
+            updateStatus.textContent = `त्रुटी: ${error.message}`;
+            showToast(`त्रुटी: ${error.message}`, 'error');
+        } finally {
+            updateBtn.innerHTML = originalBtnText;
+            updateBtn.disabled = false;
         }
     }
 
@@ -1111,6 +2236,86 @@
         detailsView.querySelectorAll('.tab-button').forEach(tb => tb.classList.remove('active'));
         detailsView.querySelector(`#${tabName}`).classList.add('active');
         evt.currentTarget.classList.add('active');
+    }
+
+    function exportFilteredCSV() {
+        if (!currentFilteredApplicants.length) {
+            showToast('एक्सपोर्ट करण्यासाठी कोणताही डेटा उपलब्ध नाही.', 'error');
+            return;
+        }
+        const headers = ['Row', 'Date', 'Unit', 'Branch', 'FieldOfficer', 'CustomerName', 'Mobile', 'Village', 'Taluka', 'LoanAmount', 'MonthlyIncome', 'TotalExpenses', 'Status', 'ManagerName', 'ManagerRemarks'];
+        const csvEscape = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+        const lines = [headers.join(',')];
+        currentFilteredApplicants.forEach(a => {
+            const totalExp = (parseInt(a.expenseHousehold || 0) || 0) + (parseInt(a.expenseEducation || 0) || 0) + (parseInt(a.expenseMedical || 0) || 0) + (parseInt(a.existingEMI || a.expenseExistingEMI || 0) || 0) + (parseInt(a.expenseOther || 0) || 0);
+            lines.push([
+                a.row, a._displayDate, a._unitClean, a.branchName || '', a._staffClean,
+                a.customerName || '', a.mobileNumber || '', a.villageName || '', a.taluka || '',
+                a._loanNum, parseInt(a.familyTotalIncome || 0) || 0, totalExp,
+                a.ManagerApprovalStatus, a.ManagerName || '', a.ManagerRemarks || ''
+            ].map(csvEscape).join(','));
+        });
+
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `anik_branch_manager_${activeLoadMeta.fromDate || 'export'}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`${currentFilteredApplicants.length} अर्जांची CSV फाईल डाउनलोड झाली.`, 'success');
+    }
+
+    function openSummaryModal() {
+        const list = currentFilteredApplicants;
+        if (!list.length) {
+            showToast('गोषवारा पाहण्यासाठी डेटा उपलब्ध नाही.', 'error');
+            return;
+        }
+
+        const buildGroupTable = (title, keyFn) => {
+            const map = new Map();
+            list.forEach(a => {
+                const key = keyFn(a) || 'उल्लेख नाही';
+                if (!map.has(key)) map.set(key, { name: key, total: 0, pending: 0, approved: 0, rejected: 0, amount: 0 });
+                const rec = map.get(key);
+                rec.total++;
+                rec.amount += a._loanNum;
+                if (a.ManagerApprovalStatus === 'Approved') rec.approved++;
+                else if (a.ManagerApprovalStatus === 'Rejected') rec.rejected++;
+                else rec.pending++;
+            });
+
+            const rows = [...map.values()].sort((a, b) => b.total - a.total);
+            return `
+                <h4 style="margin:0 0 10px; color:var(--primary-dark);">${escapeHtml(title)}</h4>
+                <div class="summary-table-wrap">
+                    <table class="summary-table">
+                        <thead>
+                            <tr><th>नाव</th><th>एकूण</th><th>पेंडिंग</th><th>पास</th><th>नामंजूर</th><th>एकूण मागणी</th></tr>
+                        </thead>
+                        <tbody>
+                            ${rows.map(r => `
+                                <tr>
+                                    <td><strong>${escapeHtml(r.name)}</strong></td>
+                                    <td>${r.total}</td>
+                                    <td style="color:#b45309;font-weight:700;">${r.pending}</td>
+                                    <td style="color:#047857;font-weight:700;">${r.approved}</td>
+                                    <td style="color:#b91c1c;font-weight:700;">${r.rejected}</td>
+                                    <td><strong>${formatINR(r.amount)}</strong></td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        };
+
+        ui.summaryModalBody.innerHTML =
+            buildGroupTable('युनिट निहाय कामगिरी (Unit Summary)', a => a._unitClean) +
+            buildGroupTable('क्षेत्र अधिकारी निहाय कामगिरी (Officer Summary)', a => a._staffClean);
+        ui.summaryModal.classList.add('open');
     }
 </script>
 </body>
