@@ -437,16 +437,200 @@
         }
         .detail-section-card h4 i { color: var(--brand); }
 
-        /* Evidence & Documents */
-        .photo-gallery, .document-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
-        .photo-link-item {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            height: 110px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border);
-            text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.84rem;
-            transition: all 0.15s ease; gap: 8px;
+        /* Evidence & Documents Inline Gallery Cards */
+        .photo-gallery, .document-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+        .gallery-card {
+            position: relative;
+            display: flex; flex-direction: column;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            padding: 0;
+            font-family: inherit;
+            text-align: left;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
-        .photo-link-item:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-2px); box-shadow: var(--shadow-xs); }
-        .photo-link-item i { font-size: 1.75rem; color: var(--brand); }
+        .gallery-card:hover {
+            border-color: var(--brand);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .gallery-thumb-box {
+            position: relative;
+            width: 100%;
+            height: 135px;
+            background: #e2e8f0;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .gallery-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+        .gallery-card:hover .gallery-thumb-img { transform: scale(1.04); }
+        .gallery-fallback-icon {
+            display: none;
+            flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+            width: 100%; height: 100%;
+            background: var(--brand-soft); color: var(--brand);
+        }
+        .gallery-fallback-icon.visible { display: flex; }
+        .gallery-fallback-icon i { font-size: 2.1rem; }
+        .gallery-fallback-icon span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        .gallery-hover-badge {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.36);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            font-size: 0.82rem; font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+        .gallery-card:hover .gallery-hover-badge { opacity: 1; }
+        .gallery-card-footer {
+            padding: 8px 10px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            width: 100%;
+        }
+        .gallery-card-title {
+            font-size: 0.82rem; font-weight: 600; color: var(--text-main);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .gallery-card-tag {
+            font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 99px;
+            background: var(--brand-soft); color: var(--brand); flex-shrink: 0;
+        }
+
+        /* In-Page Lightbox Gallery Modal */
+        .gallery-modal {
+            position: fixed; inset: 0;
+            z-index: 10500;
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(6px);
+            display: flex; flex-direction: column;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        .gallery-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+        .gallery-modal-header {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 18px;
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            flex-shrink: 0;
+        }
+        .gallery-modal-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .gallery-modal-title { font-size: 0.96rem; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gallery-modal-counter {
+            font-size: 0.78rem; font-weight: 600;
+            background: rgba(255, 255, 255, 0.14); color: #e2e8f0;
+            padding: 3px 9px; border-radius: 99px; flex-shrink: 0;
+        }
+        .gallery-modal-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .gm-btn {
+            height: 34px; min-width: 34px; padding: 0 10px;
+            border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08); color: #f8fafc;
+            font-family: inherit; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            text-decoration: none; transition: background 0.15s ease;
+        }
+        .gm-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .gm-btn.close-btn { background: rgba(220, 38, 38, 0.25); border-color: rgba(248, 113, 113, 0.4); }
+        .gm-btn.close-btn:hover { background: rgba(220, 38, 38, 0.55); }
+
+        .gallery-modal-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+            padding: 16px 64px;
+        }
+        .gallery-stage-content {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            overflow: auto;
+        }
+        .gallery-stage-img {
+            max-width: 100%; max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+            user-select: none;
+        }
+        .gallery-stage-frame {
+            width: 100%;
+            height: 100%;
+            max-width: 980px;
+            border: none;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        .gallery-stage-loader {
+            position: absolute;
+            color: #e2e8f0;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            font-size: 0.9rem; font-weight: 500;
+            pointer-events: none;
+        }
+        .gallery-stage-loader.hidden { display: none; }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: grid; place-items: center;
+            z-index: 5;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .gallery-nav-btn:hover:not(:disabled) { background: var(--brand); transform: translateY(-50%) scale(1.06); }
+        .gallery-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+        .gallery-nav-btn.prev { left: 14px; }
+        .gallery-nav-btn.next { right: 14px; }
+
+        .gallery-thumbs-strip {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 16px;
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+            flex-shrink: 0;
+        }
+        .gallery-strip-item {
+            width: 58px; height: 44px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0; cursor: pointer; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: #cbd5e1; font-size: 1rem;
+            opacity: 0.65; transition: all 0.15s ease;
+        }
+        .gallery-strip-item:hover { opacity: 0.95; }
+        .gallery-strip-item.active { border-color: #60a5fa; opacity: 1; transform: scale(1.05); }
+        .gallery-strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .map-container img { max-width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border); display: block; }
         .map-link {
@@ -572,6 +756,14 @@
             .loan-amounts { width: 100%; text-align: left; }
             .tab-content { padding: 14px; }
             .info-grid, .verification-grid { grid-template-columns: 1fr; }
+
+            .photo-gallery, .document-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .gallery-thumb-box { height: 110px; }
+            .gallery-modal-stage { padding: 10px; }
+            .gallery-nav-btn { width: 36px; height: 36px; font-size: 0.9rem; }
+            .gallery-nav-btn.prev { left: 6px; }
+            .gallery-nav-btn.next { right: 6px; }
+            .gm-btn span.gm-label { display: none; }
         }
     </style>
 </head>
@@ -586,6 +778,38 @@
         <p id="loader-sub">कृपया थोडी प्रतीक्षा करा</p>
         <span id="loader-timer"></span>
     </div>
+</div>
+
+<!-- In-Page Lightbox Gallery Modal -->
+<div id="media-gallery-modal" class="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gm-title">
+    <div class="gallery-modal-header">
+        <div class="gallery-modal-title-wrap">
+            <h3 id="gm-title" class="gallery-modal-title">गॅलरी</h3>
+            <span id="gm-counter" class="gallery-modal-counter num">1 / 1</span>
+        </div>
+        <div class="gallery-modal-toolbar">
+            <button type="button" class="gm-btn" id="gm-zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+            <button type="button" class="gm-btn" id="gm-zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+            <button type="button" class="gm-btn" id="gm-rotate" title="फिरवा (Rotate 90°)"><i class="fas fa-redo"></i></button>
+            <button type="button" class="gm-btn" id="gm-reset" title="मूळ आकार"><i class="fas fa-compress-arrows-alt"></i></button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="gm-btn" id="gm-external" title="नवीन टॅबमध्ये उघडा">
+                <i class="fas fa-external-link-alt"></i> <span class="gm-label">उघडा</span>
+            </a>
+            <button type="button" class="gm-btn close-btn" id="gm-close" title="बंद करा (Esc)">
+                <i class="fas fa-times"></i> <span class="gm-label">बंद</span>
+            </button>
+        </div>
+    </div>
+    <div class="gallery-modal-stage">
+        <button type="button" class="gallery-nav-btn prev" id="gm-prev" title="मागील"><i class="fas fa-chevron-left"></i></button>
+        <div class="gallery-stage-loader" id="gm-loader">
+            <div class="loader-ring"></div>
+            <span>लोड होत आहे...</span>
+        </div>
+        <div class="gallery-stage-content" id="gm-stage-content"></div>
+        <button type="button" class="gallery-nav-btn next" id="gm-next" title="पुढील"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="gallery-thumbs-strip" id="gm-thumbs-strip"></div>
 </div>
 
 <div id="toast-container"></div>
@@ -712,6 +936,15 @@
     let loaderTimerInterval = null;
     const applicantDetailsCache = new Map();
 
+    // Gallery Lightbox State
+    const galleryState = {
+        items: [],
+        index: 0,
+        zoom: 1,
+        rotate: 0,
+        isOpen: false
+    };
+
     const FAST_PAGE_SIZE = 1200;
     const API_TIMEOUT_MS = 60000;
     const GET_MAX_RETRIES = 2;
@@ -749,6 +982,22 @@
             pendingCount: document.getElementById('pending-count'),
             approvedCount: document.getElementById('approved-count'),
             rejectedCount: document.getElementById('rejected-count')
+        },
+        gm: {
+            modal: document.getElementById('media-gallery-modal'),
+            title: document.getElementById('gm-title'),
+            counter: document.getElementById('gm-counter'),
+            stageContent: document.getElementById('gm-stage-content'),
+            loader: document.getElementById('gm-loader'),
+            thumbsStrip: document.getElementById('gm-thumbs-strip'),
+            prevBtn: document.getElementById('gm-prev'),
+            nextBtn: document.getElementById('gm-next'),
+            zoomInBtn: document.getElementById('gm-zoom-in'),
+            zoomOutBtn: document.getElementById('gm-zoom-out'),
+            rotateBtn: document.getElementById('gm-rotate'),
+            resetBtn: document.getElementById('gm-reset'),
+            externalBtn: document.getElementById('gm-external'),
+            closeBtn: document.getElementById('gm-close')
         }
     };
 
@@ -794,6 +1043,244 @@
             ui.loadDateDataBtn.innerHTML = '<i class="fas fa-search"></i> तारखेचा डेटा लोड करा';
             ui.loadCurrentMonthBtn.innerHTML = '<i class="fas fa-calendar-day"></i> चालू महिना';
         }
+    }
+
+    // Media / Drive URL Helpers for In-Page Gallery
+    function extractDriveFileId(url) {
+        if (!url) return null;
+        let m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return m[1];
+        m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m && url.includes('drive.google.com')) return m[1];
+        m = url.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return m[1];
+        return null;
+    }
+
+    function isPdfUrl(url) {
+        return /\.pdf(\?|#|$)/i.test(url || '');
+    }
+
+    function getMediaDescriptors(url, label, kind) {
+        const driveId = extractDriveFileId(url);
+        const pdf = isPdfUrl(url);
+        const thumbUrl = driveId
+            ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w600`
+            : (!pdf ? url : '');
+        const imageViewUrl = driveId
+            ? `https://lh3.googleusercontent.com/d/${driveId}`
+            : url;
+        const iframePreviewUrl = driveId
+            ? `https://drive.google.com/file/d/${driveId}/preview`
+            : url;
+
+        return {
+            rawUrl: url,
+            label,
+            kind,
+            driveId,
+            isPdf: pdf,
+            thumbUrl,
+            imageViewUrl,
+            iframePreviewUrl
+        };
+    }
+
+    function renderGalleryGrid(container, urls, prefixLabel, kind) {
+        if (!urls || !urls.length) {
+            container.innerHTML = kind === 'photo'
+                ? '<p style="color:var(--text-muted);">या अर्जासाठी फोटो उपलब्ध नाहीत.</p>'
+                : '<p style="color:var(--text-muted);">या अर्जासाठी सहाय्यक कागदपत्रे उपलब्ध नाहीत.</p>';
+            return;
+        }
+
+        const items = urls.map((u, i) => getMediaDescriptors(u, `${prefixLabel} ${i + 1}`, kind));
+        container.innerHTML = '';
+
+        items.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gallery-card';
+            const fallbackIcon = item.isPdf ? 'fas fa-file-pdf' : (kind === 'photo' ? 'fas fa-camera' : 'fas fa-file-alt');
+            const tagText = item.isPdf ? 'PDF' : (kind === 'photo' ? 'फोटो' : 'दस्तऐवज');
+
+            btn.innerHTML = `
+                <div class="gallery-thumb-box">
+                    ${item.thumbUrl ? `<img class="gallery-thumb-img" loading="lazy" src="${escapeHtml(item.thumbUrl)}" alt="${escapeHtml(item.label)}">` : ''}
+                    <div class="gallery-fallback-icon ${item.thumbUrl ? '' : 'visible'}">
+                        <i class="${fallbackIcon}"></i>
+                        <span>${escapeHtml(tagText)}</span>
+                    </div>
+                    <div class="gallery-hover-badge"><i class="fas fa-expand-alt"></i><span>गॅलरीमध्ये पहा</span></div>
+                </div>
+                <div class="gallery-card-footer">
+                    <span class="gallery-card-title">${escapeHtml(item.label)}</span>
+                    <span class="gallery-card-tag">${escapeHtml(tagText)}</span>
+                </div>`;
+
+            const imgEl = btn.querySelector('.gallery-thumb-img');
+            const fallbackEl = btn.querySelector('.gallery-fallback-icon');
+            if (imgEl && fallbackEl) {
+                imgEl.addEventListener('error', () => {
+                    imgEl.style.display = 'none';
+                    fallbackEl.classList.add('visible');
+                });
+            }
+
+            btn.addEventListener('click', () => openMediaGalleryModal(items, idx));
+            container.appendChild(btn);
+        });
+    }
+
+    function applyImageTransform() {
+        const img = ui.gm.stageContent.querySelector('.gallery-stage-img');
+        if (!img) return;
+        img.style.transform = `scale(${galleryState.zoom}) rotate(${galleryState.rotate}deg)`;
+    }
+
+    function setImageToolsVisible(visible) {
+        const display = visible ? 'inline-flex' : 'none';
+        ui.gm.zoomInBtn.style.display = display;
+        ui.gm.zoomOutBtn.style.display = display;
+        ui.gm.rotateBtn.style.display = display;
+        ui.gm.resetBtn.style.display = display;
+    }
+
+    function renderGalleryModalItem() {
+        const item = galleryState.items[galleryState.index];
+        if (!item) return;
+
+        galleryState.zoom = 1;
+        galleryState.rotate = 0;
+
+        ui.gm.title.textContent = item.label;
+        ui.gm.counter.textContent = `${galleryState.index + 1} / ${galleryState.items.length}`;
+        ui.gm.externalBtn.href = item.rawUrl;
+        ui.gm.prevBtn.disabled = galleryState.index <= 0;
+        ui.gm.nextBtn.disabled = galleryState.index >= galleryState.items.length - 1;
+
+        ui.gm.thumbsStrip.querySelectorAll('.gallery-strip-item').forEach((el, i) => {
+            el.classList.toggle('active', i === galleryState.index);
+            if (i === galleryState.index) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+
+        ui.gm.stageContent.innerHTML = '';
+        ui.gm.loader.classList.remove('hidden');
+
+        if (item.isPdf) {
+            setImageToolsVisible(false);
+            const frame = document.createElement('iframe');
+            frame.className = 'gallery-stage-frame';
+            frame.src = item.iframePreviewUrl;
+            frame.title = item.label;
+            frame.addEventListener('load', () => ui.gm.loader.classList.add('hidden'));
+            ui.gm.stageContent.appendChild(frame);
+            return;
+        }
+
+        setImageToolsVisible(true);
+        const img = document.createElement('img');
+        img.className = 'gallery-stage-img';
+        img.alt = item.label;
+        img.src = item.imageViewUrl;
+
+        img.addEventListener('load', () => {
+            ui.gm.loader.classList.add('hidden');
+            applyImageTransform();
+        });
+
+        img.addEventListener('error', () => {
+            // If direct image fails (e.g., Drive PDF without .pdf extension), load Drive/URL iframe preview inside modal
+            setImageToolsVisible(false);
+            ui.gm.stageContent.innerHTML = '';
+            const frame = document.createElement('iframe');
+            frame.className = 'gallery-stage-frame';
+            frame.src = item.iframePreviewUrl;
+            frame.title = item.label;
+            frame.addEventListener('load', () => ui.gm.loader.classList.add('hidden'));
+            ui.gm.stageContent.appendChild(frame);
+        });
+
+        ui.gm.stageContent.appendChild(img);
+    }
+
+    function openMediaGalleryModal(items, startIndex = 0) {
+        galleryState.items = items;
+        galleryState.index = Math.max(0, Math.min(startIndex, items.length - 1));
+        galleryState.isOpen = true;
+
+        ui.gm.thumbsStrip.innerHTML = '';
+        items.forEach((item, idx) => {
+            const thumbBtn = document.createElement('button');
+            thumbBtn.type = 'button';
+            thumbBtn.className = 'gallery-strip-item';
+            thumbBtn.title = item.label;
+            if (item.thumbUrl) {
+                const tImg = document.createElement('img');
+                tImg.src = item.thumbUrl;
+                tImg.alt = item.label;
+                tImg.addEventListener('error', () => {
+                    thumbBtn.innerHTML = `<i class="${item.isPdf ? 'fas fa-file-pdf' : 'fas fa-file-alt'}"></i>`;
+                });
+                thumbBtn.appendChild(tImg);
+            } else {
+                thumbBtn.innerHTML = `<i class="${item.isPdf ? 'fas fa-file-pdf' : 'fas fa-file-alt'}"></i>`;
+            }
+            thumbBtn.addEventListener('click', () => {
+                galleryState.index = idx;
+                renderGalleryModalItem();
+            });
+            ui.gm.thumbsStrip.appendChild(thumbBtn);
+        });
+
+        ui.gm.thumbsStrip.style.display = items.length > 1 ? 'flex' : 'none';
+        ui.gm.modal.classList.add('open');
+        renderGalleryModalItem();
+    }
+
+    function closeMediaGalleryModal() {
+        galleryState.isOpen = false;
+        ui.gm.modal.classList.remove('open');
+        ui.gm.stageContent.innerHTML = '';
+        ui.gm.loader.classList.add('hidden');
+    }
+
+    function bindGalleryModalEvents() {
+        ui.gm.closeBtn.addEventListener('click', closeMediaGalleryModal);
+        ui.gm.modal.addEventListener('click', (e) => {
+            if (e.target === ui.gm.modal || e.target.classList.contains('gallery-modal-stage')) {
+                closeMediaGalleryModal();
+            }
+        });
+        ui.gm.prevBtn.addEventListener('click', () => {
+            if (galleryState.index > 0) {
+                galleryState.index--;
+                renderGalleryModalItem();
+            }
+        });
+        ui.gm.nextBtn.addEventListener('click', () => {
+            if (galleryState.index < galleryState.items.length - 1) {
+                galleryState.index++;
+                renderGalleryModalItem();
+            }
+        });
+        ui.gm.zoomInBtn.addEventListener('click', () => {
+            galleryState.zoom = Math.min(3.5, +(galleryState.zoom + 0.35).toFixed(2));
+            applyImageTransform();
+        });
+        ui.gm.zoomOutBtn.addEventListener('click', () => {
+            galleryState.zoom = Math.max(0.5, +(galleryState.zoom - 0.35).toFixed(2));
+            applyImageTransform();
+        });
+        ui.gm.rotateBtn.addEventListener('click', () => {
+            galleryState.rotate = (galleryState.rotate + 90) % 360;
+            applyImageTransform();
+        });
+        ui.gm.resetBtn.addEventListener('click', () => {
+            galleryState.zoom = 1;
+            galleryState.rotate = 0;
+            applyImageTransform();
+        });
     }
 
     const MARATHI_LABELS = {
@@ -1024,7 +1511,11 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         setCurrentMonthFilters();
-        if (!window.listenersAdded) { addEventListeners(); window.listenersAdded = true; }
+        if (!window.listenersAdded) {
+            addEventListeners();
+            bindGalleryModalEvents();
+            window.listenersAdded = true;
+        }
         fetchData(false, 'init');
     });
 
@@ -1060,7 +1551,6 @@
 
         setFetchButtonsBusy(true, source);
 
-        // Fast cache check (unless user pressed Refresh)
         if (!forceNoCache) {
             const cached = readFastCache(baseUrl, false);
             if (cached && cached.status === 'success') {
@@ -1075,7 +1565,6 @@
             }
         }
 
-        // Always show clear loader whenever fetching from server
         showActionLoader(loaderConfig.title, loaderConfig.sub);
 
         try {
@@ -1148,6 +1637,19 @@
         });
 
         document.addEventListener('keydown', (e) => {
+            if (galleryState.isOpen) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeMediaGalleryModal();
+                } else if (e.key === 'ArrowLeft' && galleryState.index > 0) {
+                    galleryState.index--;
+                    renderGalleryModalItem();
+                } else if (e.key === 'ArrowRight' && galleryState.index < galleryState.items.length - 1) {
+                    galleryState.index++;
+                    renderGalleryModalItem();
+                }
+                return;
+            }
             if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
                 e.preventDefault();
                 ui.searchBox.focus();
@@ -1473,14 +1975,14 @@
             <div id="tab-details" class="tab-content"></div>
 
             <div id="tab-evidence" class="tab-content">
-                <h3 class="section-heading"><i class="fas fa-images"></i> GPS फोटो</h3>
+                <h3 class="section-heading"><i class="fas fa-images"></i> GPS फोटो गॅलरी</h3>
                 <div class="photo-gallery" id="media-photos"></div>
                 <h3 class="section-heading" style="margin-top:24px;"><i class="fas fa-map-marked-alt"></i> GPS नकाशा</h3>
                 <div class="map-container" id="media-map"></div>
             </div>
 
             <div id="tab-documents" class="tab-content">
-                <h3 class="section-heading"><i class="fas fa-folder-open"></i> सहाय्यक कागदपत्रे</h3>
+                <h3 class="section-heading"><i class="fas fa-folder-open"></i> सहाय्यक कागदपत्रे गॅलरी</h3>
                 <div class="document-gallery" id="media-docs"></div>
             </div>
 
@@ -1611,9 +2113,9 @@
         }
         detailTabContainer.innerHTML = detailHtml || '<p style="text-align:center; color:var(--text-muted);">तपशील उपलब्ध नाही.</p>';
 
-        ui.detailsView.querySelector('#media-photos').innerHTML = photos.length
-            ? photos.map((u, i) => `<a class="photo-link-item" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-camera"></i><span>फोटो ${i + 1}</span></a>`).join('')
-            : '<p style="color:var(--text-muted);">या अर्जासाठी फोटो उपलब्ध नाहीत.</p>';
+        // Render Evidence Photos & Supporting Documents inside In-Page Gallery
+        renderGalleryGrid(ui.detailsView.querySelector('#media-photos'), photos, 'GPS फोटो', 'photo');
+        renderGalleryGrid(ui.detailsView.querySelector('#media-docs'), docUrls, 'कागदपत्र', 'doc');
 
         const mapContainer = ui.detailsView.querySelector('#media-map');
         if (app.gpsLatitude && app.gpsLongitude) {
@@ -1623,16 +2125,6 @@
         } else {
             mapContainer.innerHTML = '<p style="color:var(--text-muted);">नकाशा किंवा लोकेशन लिंक उपलब्ध नाही.</p>';
         }
-
-        const docGallery = ui.detailsView.querySelector('#media-docs');
-        docGallery.innerHTML = docUrls.length
-            ? docUrls.map((u, i) => {
-                let icon = 'fas fa-file-alt';
-                if (u.toLowerCase().endsWith('.pdf')) icon = 'fas fa-file-pdf';
-                else if (/\.(jpg|jpeg|png|webp)$/i.test(u)) icon = 'fas fa-file-image';
-                return `<a class="photo-link-item" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><i class="${icon}"></i><span>कागदपत्र ${i + 1}</span></a>`;
-            }).join('')
-            : '<p style="color:var(--text-muted);">या अर्जासाठी सहाय्यक कागदपत्रे उपलब्ध नाहीत.</p>';
 
         const form = ui.detailsView.querySelector('#verification-form');
         form.elements.isInfoCorrect.value = app.IsInfoCorrect || '';
