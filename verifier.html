@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -8,304 +6,796 @@
     <title>व्हेरिफिकेशन डॅशबोर्ड - अनिक फायनान्शियल सर्व्हिसेस</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #007bff; --primary-rgb: 0, 123, 255; --primary-dark: #0056b3;
-            --success-color: #28a745; --success-rgb: 40, 167, 69;
-            --danger-color: #dc3545; --danger-rgb: 220, 53, 69;
-            --warning-color: #ffc107; --warning-rgb: 255, 193, 7;
-            --manager-color: #17a2b8; /* For Manager Section */
+            --brand: #2563eb;
+            --brand-hover: #1d4ed8;
+            --brand-soft: #eff6ff;
+            --brand-border: #bfdbfe;
 
-            --light-bg: #f5f7fa; --white-color: #ffffff;
-            --dark-text: #2c3e50; --light-text: #7f8c8d; --border-color: #dfe6e9;
+            --success: #16a34a;
+            --success-soft: #f0fdf4;
+            --success-border: #bbf7d0;
 
-            --card-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            --card-shadow-hover: 0 10px 25px rgba(0,0,0,0.1);
-            --border-radius-md: 10px; --border-radius-lg: 15px;
-            --transition-speed: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --warning: #d97706;
+            --warning-soft: #fffbeb;
+            --warning-border: #fde68a;
+
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --danger-border: #fecaca;
+
+            --manager: #0891b2;
+            --manager-soft: #ecfeff;
+            --manager-border: #a5f3fc;
+
+            --bg-app: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 16px 38px rgba(15, 23, 42, 0.16);
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-sans: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
         }
+
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; }
-        body { 
-            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; 
-            background-color: var(--light-bg); margin: 0; color: var(--dark-text);
-            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-            overflow: hidden; /* Prevent body scroll, let containers scroll */
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+            font-size: 14px;
+            line-height: 1.5;
         }
+        .num { font-variant-numeric: tabular-nums; }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(var(--primary-rgb), 0.4); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(var(--primary-rgb), 0.7); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Full Page Loader */
-        #full-page-loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.3s ease, visibility 0.3s; backdrop-filter: blur(4px); }
-        .loader-spinner { border: 4px solid rgba(var(--primary-rgb), 0.15); border-top: 4px solid var(--primary-color); border-radius: 50%; width: 45px; height: 45px; animation: spin 0.8s linear infinite; }
-        #full-page-loader p { font-weight: 600; margin-top: 20px; font-size: 1.1rem; color: var(--dark-text); letter-spacing: 0.5px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* Top Indeterminate Progress Bar */
+        #top-progress-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            z-index: 10000;
+            overflow: hidden;
+            background: rgba(37, 99, 235, 0.12);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        #top-progress-bar.active { opacity: 1; }
+        #top-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -40%;
+            width: 40%; height: 100%;
+            background: linear-gradient(90deg, transparent, var(--brand), #60a5fa, transparent);
+            animation: topProgress 1.1s infinite ease-in-out;
+        }
+        @keyframes topProgress {
+            0% { left: -40%; }
+            100% { left: 100%; }
+        }
+
+        /* Clear Action Loader Overlay */
+        #full-page-loader {
+            position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.32);
+            backdrop-filter: blur(4px);
+            display: flex; justify-content: center; align-items: center;
+            padding: 16px;
+            z-index: 9999;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
         #full-page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .loader-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 32px;
+            min-width: 290px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .loader-ring {
+            width: 42px; height: 42px;
+            border: 3.5px solid var(--brand-soft);
+            border-top-color: var(--brand);
+            border-right-color: var(--brand);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            margin-bottom: 4px;
+        }
+        #loader-title {
+            margin: 0;
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+        #loader-sub {
+            margin: 0;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+        }
+        #loader-timer {
+            margin: 2px 0 0;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--brand);
+            background: var(--brand-soft);
+            padding: 3px 10px;
+            border-radius: 99px;
+            display: none;
+        }
+        #loader-timer.visible { display: inline-block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         .dashboard-container { display: flex; flex-direction: column; height: 100vh; }
 
-        /* Top Bar & KPI Cards */
-        .top-bar { background-color: var(--white-color); padding: 12px 25px; border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.03); z-index: 50; }
-        .top-bar-header h1 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 15px; font-weight: 700; color: #1e2a38; }
-        .top-bar-header img { height: 35px; }
-        .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
-        .kpi-card { 
-            background-color: var(--white-color); border-radius: var(--border-radius-lg); 
-            padding: 12px 15px; transition: all 0.2s ease; cursor: pointer; display: flex; 
-            align-items: center; gap: 12px; border: 1px solid var(--border-color); 
-            box-shadow: var(--card-shadow); position: relative; overflow: hidden; 
+        /* Top Bar & Prominent KPI Cards */
+        .top-bar {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 22px 14px;
+            display: flex; flex-direction: column; gap: 12px;
+            z-index: 30; flex-shrink: 0; box-shadow: var(--shadow-xs);
         }
-        .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background-color: var(--color); transition: width 0.2s; }
-        .kpi-card:hover::before { width: 8px; }
-        .kpi-card:active { transform: scale(0.98); }
-        .kpi-icon { 
-            font-size: 1.3rem; width: 40px; height: 40px; border-radius: 50%; 
-            display: grid; place-items: center; color: var(--white-color); flex-shrink: 0; 
+        .top-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 12px; }
+        .brand-wrap img { height: 30px; width: auto; object-fit: contain; }
+        .brand-divider { width: 1px; height: 22px; background: var(--border); }
+        .brand-title { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+        .brand-sub { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; display: block; line-height: 1.1; }
+
+        .icon-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 36px; padding: 0 14px; border-radius: var(--radius-md);
+            border: 1px solid var(--border); background: var(--bg-subtle);
+            color: var(--text-secondary); font-family: inherit; font-size: 0.84rem; font-weight: 600;
+            cursor: pointer; transition: all 0.15s ease;
         }
-        #kpi-total { --color: var(--primary-color); } #kpi-pending { --color: var(--warning-color); } #kpi-approved { --color: var(--success-color); } #kpi-rejected { --color: var(--danger-color); }
-        #kpi-total .kpi-icon { background: linear-gradient(135deg, #007bff, #0056b3); } #kpi-pending .kpi-icon { background: linear-gradient(135deg, #ffc107, #e0a800); } #kpi-approved .kpi-icon { background: linear-gradient(135deg, #28a745, #1e7e34); } #kpi-rejected .kpi-icon { background: linear-gradient(135deg, #dc3545, #b02a37); }
-        .kpi-content h3 { margin: 0 0 2px 0; font-size: 1.6rem; font-weight: 700; }
-        .kpi-content p { margin: 0; color: var(--light-text); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        #kpi-total h3 { color: var(--primary-dark); } #kpi-pending h3 { color: #e0a800; } #kpi-approved h3 { color: var(--success-color); } #kpi-rejected h3 { color: var(--danger-color); }
+        .icon-btn:hover:not(:disabled) { background: var(--bg-surface); color: var(--text-main); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+        .icon-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .icon-btn.spinning i { animation: spin 0.7s linear infinite; }
 
-        /* Main Layout & Sidebar */
-        .main-layout { display: flex; flex: 1; overflow: hidden; position: relative; }
-        .applicant-sidebar { width: 380px; background-color: var(--white-color); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); will-change: transform; z-index: 10; }
+        /* Upgraded Larger Eye-Catching KPI Cards */
+        .kpi-container { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .kpi-card {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 12px 16px; background: var(--bg-surface);
+            border: 1px solid var(--border); border-radius: 12px;
+            cursor: pointer; transition: all 0.18s ease; user-select: none;
+            position: relative; overflow: hidden; box-shadow: var(--shadow-xs);
+        }
+        .kpi-card::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 4px; background: var(--kpi-accent); opacity: 0.75; transition: width 0.18s ease, opacity 0.18s ease;
+        }
+        .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--border-strong); }
+        .kpi-card:hover::before { opacity: 1; }
 
-        /* Sidebar Filters Grid */
-        .sidebar-filters { padding: 15px; border-bottom: 1px solid var(--border-color); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background-color: #fcfdff; flex-shrink: 0; }
+        .kpi-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .kpi-label { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; letter-spacing: 0.01em; }
+        .kpi-val { font-size: 1.55rem; font-weight: 700; line-height: 1.15; color: var(--text-main); }
+        .kpi-icon-box {
+            width: 42px; height: 42px; border-radius: 11px;
+            display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; transition: transform 0.18s ease;
+        }
+        .kpi-card:hover .kpi-icon-box { transform: scale(1.06); }
+
+        #kpi-total { --kpi-accent: var(--brand); }
+        #kpi-total .kpi-icon-box { background: var(--brand-soft); color: var(--brand); }
+        #kpi-total .kpi-val { color: #1e40af; }
+        #kpi-total.active { background: var(--brand-soft); border-color: var(--brand); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+
+        #kpi-pending { --kpi-accent: var(--warning); }
+        #kpi-pending .kpi-icon-box { background: var(--warning-soft); color: var(--warning); }
+        #kpi-pending .kpi-val { color: #b45309; }
+        #kpi-pending.active { background: var(--warning-soft); border-color: var(--warning); box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2); }
+
+        #kpi-approved { --kpi-accent: var(--success); }
+        #kpi-approved .kpi-icon-box { background: var(--success-soft); color: var(--success); }
+        #kpi-approved .kpi-val { color: #15803d; }
+        #kpi-approved.active { background: var(--success-soft); border-color: var(--success); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18); }
+
+        #kpi-rejected { --kpi-accent: var(--danger); }
+        #kpi-rejected .kpi-icon-box { background: var(--danger-soft); color: var(--danger); }
+        #kpi-rejected .kpi-val { color: #b91c1c; }
+        #kpi-rejected.active { background: var(--danger-soft); border-color: var(--danger); box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18); }
+
+        .kpi-card.active::before { width: 5px; opacity: 1; }
+
+        /* Main Split Layout */
+        .main-layout { display: flex; flex: 1; min-height: 0; position: relative; overflow: hidden; }
+
+        /* Sidebar */
+        .applicant-sidebar {
+            width: 385px; background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; min-height: 0; flex-shrink: 0; z-index: 10;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+        }
+
+        .sidebar-header-tools { padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--bg-surface); flex-shrink: 0; }
+        .search-row { display: flex; gap: 8px; align-items: center; }
+        .search-input-wrap { position: relative; flex: 1; }
+        .search-input-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.84rem; pointer-events: none; }
+        .search-input-wrap input {
+            width: 100%; height: 36px; padding: 0 30px 0 32px;
+            border: 1px solid var(--border); border-radius: var(--radius-md);
+            background: var(--bg-subtle); font-family: inherit; font-size: 0.86rem; color: var(--text-main);
+            transition: all 0.15s ease;
+        }
+        .search-input-wrap input:focus { outline: none; background: var(--bg-surface); border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        .search-clear {
+            position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+            border: none; background: transparent; color: var(--text-muted);
+            cursor: pointer; display: none; padding: 4px; font-size: 0.8rem;
+        }
+        .search-clear.visible { display: block; }
+
+        .filter-toggle-btn {
+            display: none; height: 36px; padding: 0 11px;
+            border: 1px solid var(--border); border-radius: var(--radius-md);
+            background: var(--bg-subtle); color: var(--text-secondary);
+            font-family: inherit; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; align-items: center; gap: 6px; white-space: nowrap;
+        }
+        .filter-toggle-btn.has-active { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+
+        .sidebar-filters { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .filter-group { display: flex; flex-direction: column; gap: 3px; }
         .filter-group.full-width { grid-column: 1 / -1; }
-        .sidebar-filters input, .sidebar-filters select { width: 100%; padding: 10px 12px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); font-size: 0.95rem; transition: border-color 0.2s; background: var(--white-color); }
-        .sidebar-filters input:focus, .sidebar-filters select:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.1); }
-        .date-filter-label { font-size: 0.8rem; font-weight: 600; color: var(--dark-text); margin-bottom: 4px; display: block; }
-        .fast-load-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .fast-load-actions button { border: none; border-radius: var(--border-radius-md); padding: 11px 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
-        #load-date-data-btn { background: var(--primary-color); color: #fff; }
-        #load-current-month-btn { background: #eef4ff; color: var(--primary-dark); border: 1px solid #cfe0ff; }
+        .date-filter-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
 
-        .applicant-list-container { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-        .applicant-item { display: flex; flex-direction: column; gap: 6px; padding: 15px; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background-color 0.2s; position: relative; }
-        .applicant-item:hover { background-color: #f8f9fa; }
-        .applicant-item.active { background-color: rgba(var(--primary-rgb), 0.05); }
-        .applicant-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background-color: var(--primary-color); }
-        .applicant-info h4 { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--dark-text); }
-        .applicant-info p { margin: 4px 0 0; font-size: 0.85rem; color: var(--light-text); }
-        .status-pill { padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-        .status-pill.Approved { background-color: rgba(var(--success-rgb), 0.1); color: var(--success-color); border: 1px solid rgba(var(--success-rgb), 0.2); } .status-pill.Rejected { background-color: rgba(var(--danger-rgb), 0.1); color: var(--danger-color); border: 1px solid rgba(var(--danger-rgb), 0.2); } .status-pill.Pending { background-color: rgba(var(--warning-rgb), 0.15); color: #b07d03; border: 1px solid rgba(var(--warning-rgb), 0.2); }
-        .verification-summary { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.8rem; color: var(--light-text); margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e0e0e0; }
-        .summary-item { display: flex; align-items: center; gap: 5px; font-weight: 500; }
-        .summary-item .fa-check-circle { color: var(--success-color); } .summary-item .fa-times-circle { color: var(--danger-color); }
+        .sidebar-filters input, .sidebar-filters select {
+            width: 100%; height: 33px; padding: 0 9px;
+            border-radius: var(--radius-sm); border: 1px solid var(--border);
+            background: var(--bg-surface); font-family: inherit; font-size: 0.82rem; color: var(--text-main);
+        }
+        .sidebar-filters input:focus, .sidebar-filters select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); }
+
+        .fast-load-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px; }
+        .btn-load-primary, .btn-load-secondary {
+            height: 33px; border-radius: var(--radius-sm); border: 1px solid transparent;
+            font-family: inherit; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            transition: all 0.15s ease;
+        }
+        .btn-load-primary { background: var(--brand); color: #fff; }
+        .btn-load-primary:hover:not(:disabled) { background: var(--brand-hover); }
+        .btn-load-secondary { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); }
+        .btn-load-secondary:hover:not(:disabled) { background: #e2e8f0; color: var(--text-main); }
+        .btn-load-primary:disabled, .btn-load-secondary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .list-meta-bar {
+            padding: 6px 14px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+            font-size: 0.75rem; color: var(--text-muted); font-weight: 600;
+            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+        }
+
+        .applicant-list-container { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg-surface); }
+        .applicant-item {
+            padding: 12px 14px; border-bottom: 1px solid var(--border);
+            cursor: pointer; transition: background-color 0.12s ease; position: relative;
+        }
+        .applicant-item:hover { background-color: var(--bg-subtle); }
+        .applicant-item.active { background-color: var(--brand-soft); }
+        .applicant-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--brand); }
+        .app-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .app-item-name { margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--text-main); line-height: 1.3; }
+        .app-item-sub { margin: 3px 0 0; font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 2px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+        }
+        .status-pill.Approved { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+        .status-pill.Rejected { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+        .status-pill.Pending { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+
+        .verification-summary {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+            font-size: 0.75rem; color: var(--text-secondary);
+            margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border);
+        }
+        .summary-item { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+        .summary-item .fa-check-circle { color: var(--success); }
+        .summary-item .fa-times-circle { color: var(--danger); }
 
         /* Details Panel */
-        .details-panel { flex: 1; padding: 20px; overflow-y: auto; background-color: var(--light-bg); -webkit-overflow-scrolling: touch; will-change: transform; transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        #welcome-message { text-align: center; padding-top: 15vh; color: var(--light-text); opacity: 0.7; }
-        #welcome-message i { animation: pulse 2s infinite ease-in-out; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-        .details-view-card { background-color: var(--white-color); border-radius: var(--border-radius-lg); box-shadow: var(--card-shadow); overflow: hidden; margin-bottom: 20px; }
+        .details-panel { flex: 1; min-width: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg-app); padding: 18px 22px; }
 
-        .details-header { 
-            padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; 
-            border-bottom: 1px solid var(--border-color); background: linear-gradient(to right, #fdfdff, #f8faff); 
-            flex-wrap: wrap; gap: 15px;
+        #welcome-message {
+            max-width: 440px; margin: 12vh auto 0; background: var(--bg-surface);
+            border: 1px solid var(--border); border-radius: var(--radius-lg);
+            padding: 36px 28px; text-align: center; box-shadow: var(--shadow-xs);
         }
-        .details-header .header-left { display: flex; align-items: center; gap: 15px; flex: 1; min-width: 250px;}
+        .welcome-icon {
+            width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 14px;
+            background: var(--brand-soft); color: var(--brand);
+            display: grid; place-items: center; font-size: 1.45rem;
+        }
+        #welcome-message h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--text-main); }
+        #welcome-message p { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
 
-        /* Back button styling */
+        .details-view-card {
+            background: var(--bg-surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+            overflow: hidden; max-width: 1120px; margin: 0 auto 24px;
+        }
+
+        /* Details Header */
+        .details-header {
+            padding: 18px 22px; border-bottom: 1px solid var(--border); background: var(--bg-surface);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+        }
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
         #back-to-list-btn {
-            display: none; margin-right: 5px; background: #f0f2f5; border: 1px solid var(--border-color); 
-            color: var(--dark-text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
-            font-size: 1.1rem; place-items: center; transition: background 0.2s;
+            display: none; width: 36px; height: 36px; border-radius: var(--radius-md);
+            border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-main);
+            place-items: center; cursor: pointer; flex-shrink: 0;
         }
-        #back-to-list-btn:active { background: #e2e6ea; }
+        .avatar-circle {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff; font-weight: 700; font-size: 0.98rem;
+            display: grid; place-items: center; flex-shrink: 0;
+        }
+        .header-title-block { min-width: 0; }
+        .header-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .header-title-block h2 { margin: 0; font-size: 1.16rem; font-weight: 700; color: var(--text-main); }
+        .header-meta { margin: 3px 0 0; font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .header-phone-link { color: var(--brand); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+        .header-phone-link:hover { text-decoration: underline; }
 
-        /* WhatsApp Copy Box Styling */
-        .whatsapp-copy-tool { padding: 15px 25px; background-color: #f1fff7; border-bottom: 1px solid var(--border-color); }
-        .whatsapp-link-box-container { border: 1px solid #c7e5d2; border-radius: var(--border-radius-md); background-color: var(--white-color); padding: 15px; display: flex; flex-direction: column; gap: 10px; }
-        .whatsapp-link-box-container h4 { margin: 0; font-size: 1.05rem; color: #075e54; font-weight: 600; display: flex; align-items: center; gap: 8px;}
-        #jitsi-link-display { padding: 10px; border: 1px dashed #a7d0b8; border-radius: var(--border-radius-md); font-size: 0.9rem; background-color: #f7f9fb; overflow-x: auto; white-space: nowrap; }
-        #jitsi-link-display b { font-family: 'Poppins', monospace; color: var(--primary-dark); font-weight: 500; }
-        #copy-whatsapp-btn { background-color: #25d366; color: white; padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; align-self: flex-start; box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3); }
-        #copy-whatsapp-btn:active { transform: translateY(1px); }
+        .loan-amounts {
+            text-align: right; padding: 7px 14px;
+            background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+        }
+        .loan-amount-requested { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+        .loan-amount-approved { font-size: 1.06rem; font-weight: 700; }
 
-        /* Video Call Button Group */
-        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .action-button { padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
-        .call-button { background-color: var(--success-color); color: white; box-shadow: 0 4px 10px rgba(var(--success-rgb), 0.3); }
-        .call-button:active { transform: translateY(1px); }
+        /* Tabs */
+        .tabs-container { overflow-x: auto; background: var(--bg-subtle); border-bottom: 1px solid var(--border); padding: 0 18px; scrollbar-width: none; }
+        .tabs-container::-webkit-scrollbar { display: none; }
+        .tabs { display: flex; gap: 4px; width: max-content; }
+        .tab-button {
+            padding: 12px 16px; border: none; background: transparent; cursor: pointer;
+            font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--text-muted);
+            border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 7px;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .tab-button:hover { color: var(--text-main); }
+        .tab-button.active { color: var(--brand); border-bottom-color: var(--brand); background: var(--bg-surface); }
+        .tab-count { font-size: 0.7rem; padding: 1px 6px; border-radius: 99px; background: var(--border); color: var(--text-secondary); font-weight: 700; }
+        .tab-button.active .tab-count { background: var(--brand-soft); color: var(--brand); }
 
-        /* Loan Amount Display */
-        .details-header .loan-amount { font-size: 1.15rem; font-weight: 600; color: var(--light-text); }
-        .details-header .loan-amounts { text-align: right; display: flex; flex-direction: column; gap: 3px; }
-        .details-header .loan-amount-requested { font-size: 0.9rem; color: var(--light-text); font-weight: 500; }
-        .details-header .loan-amount-approved { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.5px; }
-
-        /* Tabs Container - Scrollable on mobile */
-        .tabs-container { overflow-x: auto; white-space: nowrap; background-color: var(--white-color); border-bottom: 1px solid var(--border-color); padding: 0 15px; -webkit-overflow-scrolling: touch; scrollbar-width: none; /* Firefox */ }
-        .tabs-container::-webkit-scrollbar { display: none; /* Safari and Chrome */ }
-        .tabs { display: flex; border-bottom: 2px solid transparent; width: max-content; }
-        .tab-button { padding: 15px 20px; border: none; background: transparent; cursor: pointer; font-size: 0.95rem; font-weight: 600; color: var(--light-text); transition: color 0.2s; display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; border-bottom: 3px solid transparent; }
-        .tab-button.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
-
-        .tab-content { display: none; padding: 25px; animation: fadeIn 0.3s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-content { display: none; padding: 22px; animation: fadeIn 0.18s ease; }
         .tab-content.active { display: block; }
-        .tab-content h3 { font-size: 1.25rem; margin: 0 0 20px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; display: flex; align-items: center; gap: 10px; color: var(--primary-dark); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Data Grid */
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
-        .info-group { display: flex; align-items: flex-start; gap: 12px; background: #fcfdff; padding: 15px; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); border-left: 4px solid var(--primary-color); }
-        .info-group i { color: var(--primary-color); font-size: 1.15rem; margin-top: 4px; }
-        .info-group label { font-weight: 600; color: var(--dark-text); font-size: 0.85rem; margin-bottom: 3px; display: block; }
-        .info-group p { margin: 0; color: var(--light-text); font-weight: 500; font-size: 0.95rem; word-break: break-word;}
+        .section-heading { margin: 0 0 16px; font-size: 0.98rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+        .section-heading i { color: var(--brand); }
 
-        /* Map and Gallery */
-        .map-container img { max-width: 100%; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); box-shadow: var(--card-shadow); }
-        .map-container a.map-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; text-decoration: none; color: var(--primary-color); font-weight: 600; }
-        .photo-gallery, .document-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; }
-        .photo-link-item { display: block; border-radius: var(--border-radius-md); overflow: hidden; background-color: #f0f2f5; border: 1px solid var(--border-color); transition: transform 0.2s; text-decoration: none; }
-        .photo-link-item:hover { transform: translateY(-3px); box-shadow: var(--card-shadow); }
-        .photo-link-item .photo-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 110px; color: var(--dark-text); font-weight: 600; font-size: 0.9rem;}
-        .photo-link-item i { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 8px; }
+        /* Finance Summary */
+        .finance-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .finance-stat {
+            padding: 14px 16px; border-radius: var(--radius-md); border: 1px solid var(--border);
+            background: var(--bg-subtle); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .finance-stat label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; }
+        .finance-stat .val { font-size: 1.25rem; font-weight: 700; margin: 0; }
+        .finance-stat .stat-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 1rem; }
 
-        /* Verification Form & Manager Section */
-        .verification-section { border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); padding: 20px; margin-bottom: 20px; background-color: var(--white-color); }
-        .verification-section h4 { margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 18px; font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 10px; color: var(--primary-dark); }
+        .ratio-card { padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-surface); margin-bottom: 20px; }
+        .ratio-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 7px; }
+        .ratio-track { height: 8px; background: var(--success-soft); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+        .ratio-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
 
-        /* Special Styling for Manager Section */
+        /* Info Grid */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+        .info-group {
+            display: flex; align-items: flex-start; gap: 10px;
+            background: var(--bg-subtle); padding: 11px 13px;
+            border-radius: var(--radius-md); border: 1px solid var(--border);
+        }
+        .info-group i { color: var(--text-muted); font-size: 0.92rem; margin-top: 3px; width: 16px; text-align: center; }
+        .info-group label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; }
+        .info-group p { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-main); word-break: break-word; }
+
+        .detail-section-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; background: var(--bg-surface); }
+        .detail-section-card h4 {
+            margin: 0 0 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+            font-size: 0.92rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px;
+        }
+        .detail-section-card h4 i { color: var(--brand); }
+
+        /* Evidence & Documents */
+        .photo-gallery, .document-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+        .photo-link-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 110px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border);
+            text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.84rem;
+            transition: all 0.15s ease; gap: 8px;
+        }
+        .photo-link-item:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-2px); box-shadow: var(--shadow-xs); }
+        .photo-link-item i { font-size: 1.75rem; color: var(--brand); }
+
+        .map-container img { max-width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border); display: block; }
+        .map-link {
+            display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+            padding: 7px 12px; border-radius: var(--radius-sm); background: var(--brand-soft);
+            color: var(--brand); text-decoration: none; font-weight: 600; font-size: 0.83rem;
+        }
+        .map-link:hover { background: #dbeafe; }
+
+        /* Manager Review & Verification Form */
         .manager-review-box {
-            background: linear-gradient(145deg, #f0f8ff, #f6faff);
-            border-left: 5px solid var(--manager-color);
-            border-radius: var(--border-radius-lg);
-            padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border-top: 1px solid #e1f0fa;
-            border-right: 1px solid #e1f0fa;
-            border-bottom: 1px solid #e1f0fa;
+            background: var(--manager-soft); border: 1px solid var(--manager-border);
+            border-left: 4px solid var(--manager); border-radius: var(--radius-md);
+            padding: 16px; margin-bottom: 18px;
         }
         .manager-review-box h4 {
-            color: #0c5460;
-            border-bottom: 1px solid #bee5eb;
-            margin-top: 0; padding-bottom: 12px; margin-bottom: 15px;
-            display: flex; align-items: center; gap: 8px; font-size: 1.15rem;
+            margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--manager-border);
+            color: #0e7490; font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
         }
-        .manager-content-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;
-        }
-        .manager-item {
-            display: flex; align-items: flex-start; gap: 12px;
-        }
-        .manager-item i { color: var(--manager-color); font-size: 1.3rem; margin-top: 3px; }
-        .manager-item label { display: block; font-size: 0.85rem; color: #6c757d; font-weight: 600; margin-bottom: 4px; }
-        .manager-item p { margin: 0; font-size: 1rem; color: #2c3e50; font-weight: 500; }
+        .manager-content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .manager-item { display: flex; align-items: flex-start; gap: 10px; }
+        .manager-item i { color: var(--manager); font-size: 1rem; margin-top: 3px; }
+        .manager-item label { display: block; font-size: 0.74rem; font-weight: 600; color: #155e75; margin-bottom: 2px; }
+        .manager-item p { margin: 0; font-size: 0.9rem; color: var(--text-main); font-weight: 500; }
 
-        /* Form Grid */
-        .verification-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .verification-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
         .form-group.full-width { grid-column: 1 / -1; }
-        .form-group { display: flex; flex-direction: column; }
-        .form-group label { font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--dark-text); }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border-radius: var(--border-radius-md); border: 1px solid #ced4da; font-size: 0.95rem; background-color: #fff; transition: border-color 0.2s; font-family: 'Poppins', sans-serif;}
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1); }
+        .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .quick-fill-btn {
+            border: 1px solid var(--brand-border); background: var(--brand-soft); color: var(--brand);
+            font-family: inherit; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; cursor: pointer;
+        }
+        .quick-fill-btn:hover { background: #dbeafe; }
 
-        .form-actions { text-align: right; margin-top: 20px; }
-        .form-actions button { background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; padding: 12px 30px; border: none; border-radius: 50px; cursor: pointer; font-size: 1.05rem; font-weight: 600; box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3); transition: transform 0.2s; display: inline-flex; align-items: center; gap: 8px;}
-        .form-actions button:active { transform: translateY(2px); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+            background: var(--bg-surface); font-family: inherit; font-size: 0.88rem; color: var(--text-main);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-actions {
+            margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        #update-status { margin: 0; font-size: 0.86rem; font-weight: 600; }
+        .btn-submit {
+            height: 40px; padding: 0 22px; border: none; border-radius: var(--radius-md);
+            background: var(--brand); color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3); transition: all 0.15s ease;
+        }
+        .btn-submit:hover:not(:disabled) { background: var(--brand-hover); }
+        .btn-submit:disabled { opacity: 0.75; cursor: not-allowed; }
+
+        /* Skeleton & Row Loading Card */
+        .skeleton-box { padding: 24px; }
+        .row-loading-banner {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 14px; margin-bottom: 18px;
+            border-radius: var(--radius-md);
+            background: var(--brand-soft); border: 1px solid var(--brand-border);
+            color: var(--brand); font-weight: 600; font-size: 0.88rem;
+        }
+        .skeleton-line {
+            height: 14px; border-radius: 6px; margin-bottom: 12px;
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%; animation: shimmer 1.2s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* Toast */
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+        .toast {
+            background: #0f172a; color: #fff; padding: 10px 16px; border-radius: var(--radius-md);
+            font-size: 0.85rem; font-weight: 500; box-shadow: var(--shadow-lg);
+            display: flex; align-items: center; gap: 8px; pointer-events: auto; animation: slideUp 0.2s ease;
+        }
+        .toast.success i { color: #4ade80; }
+        .toast.error i { color: #f87171; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 1024px) {
-            .details-header { flex-direction: column; align-items: flex-start; }
-            .details-header .loan-amounts { align-self: flex-start; text-align: left; margin-top: 10px; }
+            .applicant-sidebar { width: 330px; }
+            .details-panel { padding: 14px; }
+            .kpi-card { padding: 10px 12px; }
+            .kpi-val { font-size: 1.35rem; }
+            .kpi-icon-box { width: 36px; height: 36px; font-size: 0.95rem; }
         }
 
-        @media (max-width: 768px) { 
-            .top-bar { padding: 12px 15px; } 
-            .top-bar-header h1 { font-size: 1.3rem; }
-            .sidebar-filters { grid-template-columns: 1fr; } 
+        @media (max-width: 768px) {
+            .top-bar { padding: 10px 12px; gap: 10px; }
+            .brand-divider, .brand-sub { display: none; }
+            .brand-wrap img { height: 24px; }
+            .brand-title { font-size: 0.96rem; }
+            .icon-btn { height: 32px; padding: 0 10px; font-size: 0.78rem; }
 
-            /* Slide Animation Logic for Mobile */
-            .main-layout { overflow-x: hidden; } 
-            .applicant-sidebar { position: absolute; width: 100%; height: 100%; transform: translate3d(0,0,0); z-index: 10; border-right: none;} 
-            .details-panel { position: absolute; width: 100%; height: 100%; padding: 10px; transform: translate3d(100%,0,0); z-index: 20; background: var(--light-bg); } 
+            .kpi-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .kpi-card { padding: 10px 12px; border-radius: 10px; }
+            .kpi-label { font-size: 0.74rem; }
+            .kpi-val { font-size: 1.3rem; }
+            .kpi-icon-box { width: 34px; height: 34px; font-size: 0.95rem; border-radius: 9px; }
 
-            .main-layout.mobile-details-active .applicant-sidebar { transform: translate3d(-30%,0,0); opacity: 0; pointer-events: none; } 
-            .main-layout.mobile-details-active .details-panel { transform: translate3d(0,0,0); } 
+            .filter-toggle-btn { display: inline-flex; }
+            .sidebar-filters { display: none; }
+            .sidebar-filters.mobile-open { display: grid; grid-template-columns: 1fr 1fr; }
 
-            #back-to-list-btn { display: grid; flex-shrink: 0; } 
-            .whatsapp-copy-tool { padding: 15px; }
-            .tab-button { padding: 12px 15px; font-size: 0.9rem; }
-            .info-grid { grid-template-columns: 1fr; }
-            .verification-grid { grid-template-columns: 1fr; } /* Stack fields vertically on mobile */
-            .tab-content { padding: 15px; }
-            #welcome-message { display: none !important; } /* Hide on mobile to show list immediately */
+            .applicant-sidebar { position: absolute; inset: 0; width: 100%; height: 100%; border-right: none; }
+            .details-panel {
+                position: absolute; inset: 0; width: 100%; height: 100%; padding: 8px;
+                transform: translate3d(100%, 0, 0); z-index: 20;
+                transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .main-layout.mobile-details-active .applicant-sidebar { transform: translate3d(-25%, 0, 0); opacity: 0; pointer-events: none; }
+            .main-layout.mobile-details-active .details-panel { transform: translate3d(0, 0, 0); }
+
+            #back-to-list-btn { display: grid; }
+            #welcome-message { display: none !important; }
+            .details-header { padding: 14px; }
+            .avatar-circle { display: none; }
+            .loan-amounts { width: 100%; text-align: left; }
+            .tab-content { padding: 14px; }
+            .info-grid, .verification-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<div id="full-page-loader"><div class="loader-spinner"></div><p>डॅशबोर्ड लोड होत आहे...</p></div>
+<div id="top-progress-bar"></div>
+
+<div id="full-page-loader">
+    <div class="loader-card">
+        <div class="loader-ring"></div>
+        <p id="loader-title">डॅशबोर्ड लोड होत आहे...</p>
+        <p id="loader-sub">कृपया थोडी प्रतीक्षा करा</p>
+        <span id="loader-timer"></span>
+    </div>
+</div>
+
+<div id="toast-container"></div>
 
 <div class="dashboard-container">
     <header class="top-bar">
-        <div class="top-bar-header"><h1><img src="https://anikfin.com/wp-content/uploads/2024/06/anik-horizontal-1-1024x400.png" alt="Logo"> व्हेरिफिकेशन डॅशबोर्ड</h1></div>
+        <div class="top-bar-row">
+            <div class="brand-wrap">
+                <img src="https://anikfin.com/wp-content/uploads/2024/06/anik-horizontal-1-1024x400.png" alt="Anik Financial Services">
+                <span class="brand-divider"></span>
+                <div>
+                    <h1 class="brand-title">व्हेरिफिकेशन डॅशबोर्ड</h1>
+                    <span class="brand-sub">अनिक फायनान्शियल सर्व्हिसेस</span>
+                </div>
+            </div>
+            <button type="button" class="icon-btn" id="refresh-data-btn" title="नवीन डेटा रिफ्रेश करा">
+                <i class="fas fa-sync-alt"></i> <span>रिफ्रेश</span>
+            </button>
+        </div>
+
         <div class="kpi-container">
-            <div class="kpi-card" id="kpi-total"><div class="kpi-icon"><i class="fas fa-file-invoice"></i></div><div class="kpi-content"><h3 id="total-count">0</h3><p>एकूण अर्ज</p></div></div>
-            <div class="kpi-card" id="kpi-pending"><div class="kpi-icon"><i class="fas fa-hourglass-half"></i></div><div class="kpi-content"><h3 id="pending-count">0</h3><p>प्रलंबित</p></div></div>
-            <div class="kpi-card" id="kpi-approved"><div class="kpi-icon"><i class="fas fa-check-double"></i></div><div class="kpi-content"><h3 id="approved-count">0</h3><p>मंजूर</p></div></div>
-            <div class="kpi-card" id="kpi-rejected"><div class="kpi-icon"><i class="fas fa-times-circle"></i></div><div class="kpi-content"><h3 id="rejected-count">0</h3><p>नामंजूर</p></div></div>
+            <div class="kpi-card active" id="kpi-total" data-status="">
+                <div class="kpi-left">
+                    <span class="kpi-label">एकूण अर्ज</span>
+                    <span class="kpi-val num" id="total-count">0</span>
+                </div>
+                <div class="kpi-icon-box"><i class="fas fa-layer-group"></i></div>
+            </div>
+            <div class="kpi-card" id="kpi-pending" data-status="Pending">
+                <div class="kpi-left">
+                    <span class="kpi-label">प्रलंबित</span>
+                    <span class="kpi-val num" id="pending-count">0</span>
+                </div>
+                <div class="kpi-icon-box"><i class="fas fa-hourglass-half"></i></div>
+            </div>
+            <div class="kpi-card" id="kpi-approved" data-status="Approved">
+                <div class="kpi-left">
+                    <span class="kpi-label">मंजूर</span>
+                    <span class="kpi-val num" id="approved-count">0</span>
+                </div>
+                <div class="kpi-icon-box"><i class="fas fa-check-double"></i></div>
+            </div>
+            <div class="kpi-card" id="kpi-rejected" data-status="Rejected">
+                <div class="kpi-left">
+                    <span class="kpi-label">नामंजूर</span>
+                    <span class="kpi-val num" id="rejected-count">0</span>
+                </div>
+                <div class="kpi-icon-box"><i class="fas fa-times-circle"></i></div>
+            </div>
         </div>
     </header>
 
     <div class="main-layout" id="main-layout">
         <aside class="applicant-sidebar">
-            <div class="sidebar-filters">
-                <div class="filter-group full-width"><input type="text" id="search-box" placeholder="नाव किंवा गाव शोधा..."></div>
-                <div class="filter-group">
-                    <label for="fromDateFilter" class="date-filter-label">पासूनची तारीख</label>
-                    <input type="date" id="fromDateFilter">
+            <div class="sidebar-header-tools">
+                <div class="search-row">
+                    <div class="search-input-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-box" placeholder="नाव, गाव किंवा मोबाईल शोधा... ( / )">
+                        <button type="button" class="search-clear" id="search-clear-btn" title="साफ करा"><i class="fas fa-times"></i></button>
+                    </div>
+                    <button type="button" class="filter-toggle-btn" id="mobile-filter-toggle">
+                        <i class="fas fa-sliders-h"></i> फिल्टर
+                    </button>
                 </div>
-                <div class="filter-group">
-                    <label for="toDateFilter" class="date-filter-label">पर्यंतची तारीख</label>
-                    <input type="date" id="toDateFilter">
+
+                <div class="sidebar-filters" id="sidebar-filters">
+                    <div class="filter-group">
+                        <label for="fromDateFilter" class="date-filter-label">पासूनची तारीख</label>
+                        <input type="date" id="fromDateFilter">
+                    </div>
+                    <div class="filter-group">
+                        <label for="toDateFilter" class="date-filter-label">पर्यंतची तारीख</label>
+                        <input type="date" id="toDateFilter">
+                    </div>
+                    <div class="filter-group full-width fast-load-actions">
+                        <button type="button" class="btn-load-primary" id="load-date-data-btn"><i class="fas fa-search"></i> तारखेचा डेटा लोड करा</button>
+                        <button type="button" class="btn-load-secondary" id="load-current-month-btn"><i class="fas fa-calendar-day"></i> चालू महिना</button>
+                    </div>
+                    <div class="filter-group"><select id="unit-filter"><option value="">सर्व युनिट</option></select></div>
+                    <div class="filter-group"><select id="staff-filter"><option value="">सर्व अधिकारी</option></select></div>
+                    <div class="filter-group full-width">
+                        <select id="status-filter">
+                            <option value="">सर्व स्टेटस</option>
+                            <option value="Pending">⏳ Pending (प्रलंबित)</option>
+                            <option value="Approved">✅ Approved (मंजूर)</option>
+                            <option value="Rejected">❌ Rejected (नामंजूर)</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="filter-group full-width fast-load-actions">
-                    <button type="button" id="load-date-data-btn"><i class="fas fa-search"></i> या तारखेचा डेटा लोड करा</button>
-                    <button type="button" id="load-current-month-btn"><i class="fas fa-calendar-day"></i> चालू महिना</button>
-                </div>
-                <div class="filter-group"><select id="unit-filter"><option value="">सर्व युनिट</option></select></div>
-                <div class="filter-group"><select id="staff-filter"><option value="">सर्व अधिकारी</option></select></div>
-                <div class="filter-group full-width"><select id="status-filter"><option value="">सर्व स्टेटस</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></div>
             </div>
+
+            <div class="list-meta-bar">
+                <span id="list-count-text">0 अर्ज</span>
+                <span id="active-filter-hint"></span>
+            </div>
+
             <div class="applicant-list-container" id="applicant-list-container"></div>
         </aside>
 
-        <main class="details-panel">
-            <div id="welcome-message"><h2><i class="fas fa-file-alt fa-3x"></i></h2><h2>डॅशबोर्डमध्ये आपले स्वागत आहे!</h2><p>माहिती पाहण्यासाठी डावीकडील यादीतून एका नावावर क्लिक करा.</p></div>
+        <main class="details-panel" id="details-panel">
+            <div id="welcome-message">
+                <div class="welcome-icon"><i class="fas fa-file-signature"></i></div>
+                <h2>व्हेरिफिकेशन डॅशबोर्ड</h2>
+                <p>ग्राहकाची संपूर्ण माहिती व व्हेरिफिकेशन करण्यासाठी डावीकडील यादीतून एका नावावर क्लिक करा.</p>
+            </div>
             <div class="details-view-card" id="details-view" style="display: none;"></div>
         </main>
     </div>
 </div>
 
 <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpqr11pG1WIM6mhcltwUFM9lktbueurVSRUVzKjnEp0RCJY-Qmi_FEcew00wYcpWM/exec'; 
-    const JITSI_BASE_URL = 'https://meet.jit.si/'; 
-    let allApplicants = [], currentApplicant = null;
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpqr11pG1WIM6mhcltwUFM9lktbueurVSRUVzKjnEp0RCJY-Qmi_FEcew00wYcpWM/exec';
+
+    let allApplicants = [];
+    let filteredApplicants = [];
+    let renderedCount = 0;
+    const RENDER_BATCH_SIZE = 60;
+    let listObserver = null;
+
+    let currentApplicant = null;
+    let activeRowRequestId = 0;
     let dataFetchController = null;
+    let loaderTimerInterval = null;
     const applicantDetailsCache = new Map();
 
+    const FAST_PAGE_SIZE = 1200;
+    const API_TIMEOUT_MS = 60000;
+    const GET_MAX_RETRIES = 2;
+    const RETRY_BASE_DELAY_MS = 900;
+    const FAST_CACHE_TTL_MS = 60000;
+    const FAST_CACHE_PREFIX = 'anik_verifier_fast_v3:';
+
     const ui = {
-        pageLoader: document.getElementById('full-page-loader'), applicantListContainer: document.getElementById('applicant-list-container'),
-        detailsView: document.getElementById('details-view'), welcomeMessage: document.getElementById('welcome-message'),
-        searchBox: document.getElementById('search-box'), fromDateFilter: document.getElementById('fromDateFilter'), toDateFilter: document.getElementById('toDateFilter'),
-        loadDateDataBtn: document.getElementById('load-date-data-btn'), loadCurrentMonthBtn: document.getElementById('load-current-month-btn'),
-        unitFilter: document.getElementById('unit-filter'), staffFilter: document.getElementById('staff-filter'), statusFilter: document.getElementById('status-filter'),
+        topProgress: document.getElementById('top-progress-bar'),
+        pageLoader: document.getElementById('full-page-loader'),
+        loaderTitle: document.getElementById('loader-title'),
+        loaderSub: document.getElementById('loader-sub'),
+        loaderTimer: document.getElementById('loader-timer'),
+        applicantListContainer: document.getElementById('applicant-list-container'),
+        detailsPanel: document.getElementById('details-panel'),
+        detailsView: document.getElementById('details-view'),
+        welcomeMessage: document.getElementById('welcome-message'),
+        searchBox: document.getElementById('search-box'),
+        searchClearBtn: document.getElementById('search-clear-btn'),
+        mobileFilterToggle: document.getElementById('mobile-filter-toggle'),
+        sidebarFilters: document.getElementById('sidebar-filters'),
+        fromDateFilter: document.getElementById('fromDateFilter'),
+        toDateFilter: document.getElementById('toDateFilter'),
+        loadDateDataBtn: document.getElementById('load-date-data-btn'),
+        loadCurrentMonthBtn: document.getElementById('load-current-month-btn'),
+        refreshDataBtn: document.getElementById('refresh-data-btn'),
+        unitFilter: document.getElementById('unit-filter'),
+        staffFilter: document.getElementById('staff-filter'),
+        statusFilter: document.getElementById('status-filter'),
         mainLayout: document.getElementById('main-layout'),
-        kpi: { totalCount: document.getElementById('total-count'), pendingCount: document.getElementById('pending-count'), approvedCount: document.getElementById('approved-count'), rejectedCount: document.getElementById('rejected-count') }
+        listCountText: document.getElementById('list-count-text'),
+        activeFilterHint: document.getElementById('active-filter-hint'),
+        kpi: {
+            totalCount: document.getElementById('total-count'),
+            pendingCount: document.getElementById('pending-count'),
+            approvedCount: document.getElementById('approved-count'),
+            rejectedCount: document.getElementById('rejected-count')
+        }
     };
 
-    // Original complete Marathi Labels Mapping
+    // Unified Action Loader Helpers
+    function showActionLoader(title, sub = 'कृपया थोडी प्रतीक्षा करा...') {
+        ui.loaderTitle.textContent = title;
+        ui.loaderSub.textContent = sub;
+        ui.loaderTimer.classList.remove('visible');
+        ui.loaderTimer.textContent = '';
+        ui.pageLoader.classList.remove('hidden');
+        ui.topProgress.classList.add('active');
+
+        if (loaderTimerInterval) clearInterval(loaderTimerInterval);
+        const start = Date.now();
+        loaderTimerInterval = setInterval(() => {
+            const sec = Math.floor((Date.now() - start) / 1000);
+            if (sec >= 2) {
+                ui.loaderTimer.textContent = `सर्व्हरकडून डेटा येत आहे... ${sec} सेकंद`;
+                ui.loaderTimer.classList.add('visible');
+            }
+        }, 500);
+    }
+
+    function hideActionLoader() {
+        if (loaderTimerInterval) {
+            clearInterval(loaderTimerInterval);
+            loaderTimerInterval = null;
+        }
+        ui.pageLoader.classList.add('hidden');
+        ui.topProgress.classList.remove('active');
+    }
+
+    function setFetchButtonsBusy(isBusy, activeSource = '') {
+        ui.loadDateDataBtn.disabled = isBusy;
+        ui.loadCurrentMonthBtn.disabled = isBusy;
+        ui.refreshDataBtn.disabled = isBusy;
+        ui.refreshDataBtn.classList.toggle('spinning', isBusy);
+
+        if (isBusy) {
+            if (activeSource === 'date') ui.loadDateDataBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> लोड होत आहे...';
+            else if (activeSource === 'month') ui.loadCurrentMonthBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> लोड होत आहे...';
+        } else {
+            ui.loadDateDataBtn.innerHTML = '<i class="fas fa-search"></i> तारखेचा डेटा लोड करा';
+            ui.loadCurrentMonthBtn.innerHTML = '<i class="fas fa-calendar-day"></i> चालू महिना';
+        }
+    }
+
     const MARATHI_LABELS = {
         actualTime: "अर्ज केल्याची वेळ", Unit: "युनिट", customerName: "ग्राहक नाव", applicantAge: "वय", applicantGender: "लिंग", castcat: "जात प्रवर्ग",
         villageName: "गाव", taluka: "तालुका", district: "जिल्हा", mobileNumber: "मोबाईल क्रमांक", aadhaarNumber: "आधार क्रमांक", panNumber: "पॅन क्रमांक",
@@ -314,8 +804,8 @@
         loanPurpose: "कर्जाचा उद्देश", loanProductType: "कर्ज प्रकार", repaymentPeriod: "परतफेड कालावधी (महिने)", loanCycle: "कर्ज सायकल (कितवे कर्ज?)",
         isExistingCustomer: "सध्या अनिकचे ग्राहक आहात?", existingAccountNumber: "सध्याचा खाते क्रमांक", familyTotalMembers: "घरातील एकूण सदस्य",
         familyEarningMembers: "कमावणारे सदस्य", familyTotalIncome: "एकूण मासिक उत्पन्न (रु)", expenseHousehold: "घरखर्च (रु)", expenseEducation: "शिक्षण खर्च (रु)",
-        expenseMedical: "वैद्यकीय खर्च (रु)", expenseExistingEMI: "इतर कर्जाचा चालू EMI", existingEMI: "इतर कर्जाचा चालू EMI", expenseOther: "इतर खर्च (रु)", 
-        expenseTotal: "एकूण मासिक खर्च (रु)", primaryIncomeSource: "प्राथमिक उत्पन्न स्रोत", primaryIncomeTypeDetails: "प्राथमिक उत्पन्नाचा तपशील", 
+        expenseMedical: "वैद्यकीय खर्च (रु)", expenseExistingEMI: "इतर कर्जाचा चालू EMI", existingEMI: "इतर कर्जाचा चालू EMI", expenseOther: "इतर खर्च (रु)",
+        expenseTotal: "एकूण मासिक खर्च (रु)", primaryIncomeSource: "प्राथमिक उत्पन्न स्रोत", primaryIncomeTypeDetails: "प्राथमिक उत्पन्नाचा तपशील",
         primaryIncomeAmount: "प्राथमिक मासिक उत्पन्न (रु)", secondaryIncomeSource: "दुय्यम उत्पन्न स्रोत", secondaryIncomeAmount: "दुय्यम मासिक उत्पन्न (रु)",
         Milkincome: "दुग्धउत्पादन (मासिक उत्पन्न/ लिटर)", assetLandAcres: "जमीन (एकर)", assetLandType: "जमीनीचा प्रकार", assetHouseType: "घराचा प्रकार",
         assetPlots: "प्लॉट्स/शॉप्स", assetEquipmentFarm: "शेतीसाठीची उपकरणे", assetEquipmentBusiness: "व्यवसायासाठीची उपकरणे", assetVehicle: "वाहन (उदा. दुचाकी, ट्रॅक्टर)",
@@ -327,7 +817,7 @@
         googleMapsLink: "गुगल मॅप्स लिंक", VerificationStatus: "व्हेरिफिकेशन स्थिती", IsInfoCorrect: "माहिती योग्य आहे का?", IsVideoCallDone: "व्हिडिओ कॉल झाला का?",
         ApprovedLoanAmount: "मंजूर केलेली रक्कम", VerifierRemarks: "व्हेरिफायरचे मत", VerifierName: "व्हेरिफायरचे नाव", VerificationTimestamp: "व्हेरिफिकेशन वेळ",
         cast: "जात प्रवर्ग", ManagerName: "मॅनेजर यांचे नांव", ManagerRemarks: "मॅनेजर यांचे मत"
-    }; 
+    };
 
     const STRUCTURED_FIELDS = {
         'ऑपरेशन्स आणि संपर्क तपशील': ['actualTime', 'Unit', 'branchName', 'centerName', 'villageName', 'taluka', 'district', 'gpsAddress', 'fieldOfficerName', 'visitDate', 'remarks'],
@@ -337,40 +827,67 @@
         'कर्ज मागणी व परतफेड': ['loanAmountRequested', 'loanProductType', 'loanCycle', 'loanPurpose', 'repaymentPeriod', 'existingEMI', 'previousLoanSource', 'previousLoanDetails', 'guarantorDetails'],
         'मालमत्ता तपशील': ['assetLandAcres', 'assetLandType', 'assetHouseType', 'assetPlots', 'assetEquipmentFarm', 'assetEquipmentBusiness'],
         'पशुधन माहिती': ['cows', 'buffaloes', 'goats', 'poultry', 'pigs', 'bulls', 'other livestok', 'milkincome'],
-        'बचत आणि गुंतवणूक': ['savingsBankAccount', 'savingsPigmy', 'savingsInsurancePolicy', 'savingsInsuranceType', 'savingsOther'],
+        'बचत आणि गुंतवणूक': ['savingsBankAccount', 'savingsPigmy', 'savingsInsurancePolicy', 'savingsInsuranceType', 'savingsOther']
     };
 
     const FIELD_ICONS_MAP = {
         customerName: "fas fa-user", mobileNumber: "fas fa-phone-alt", aadhaarNumber: "fas fa-id-card", panNumber: "fas fa-address-card", castcat: "fas fa-address-card", applicantAge: "fas fa-birthday-cake", applicantGender: "fas fa-venus-mars", maritalStatus: "fas fa-ring", educationLevel: "fas fa-book", familyTotalMembers: "fas fa-users", familyEarningMembers: "fas fa-user-check", familyTotalIncome: "fas fa-money-bill-wave", expenseHousehold: "fas fa-home", expenseEducation: "fas fa-graduation-cap", expenseMedical: "fas fa-heartbeat", expenseExistingEMI: "fas fa-building-columns", expenseOther: "fas fa-receipt", expenseTotal: "fas fa-calculator", coApplicantName: "fas fa-user-friends", coApplicantAadhaar: "fas fa-id-card-alt", coApplicantPan: "fas fa-address-card", Unit: "fas fa-cubes", branchName: "fas fa-building", taluka: "fas fa-city", district: "fas fa-globe-asia", centerName: "fas fa-map-pin", fieldOfficerName: "fas fa-user-tie", villageName: "fas fa-map-marker-alt", gpsAddress: "fas fa-location-dot", primaryIncomeSource: "fas fa-briefcase", secondaryIncomeSource: "fas fa-sack-dollar", Milkincome: "fas fa-cow", primaryIncomeAmount: "fas fa-money-bill-wave", secondaryIncomeAmount: "fas fa-money-bill-transfer", savingsBankAccount: "fas fa-wallet", savingsPigmy: "fas fa-piggy-bank", savingsInsurancePolicy: "fas fa-shield-alt", savingsInsuranceType: "fas fa-file-contract", savingsOther: "fas fa-layer-group", assetLandAcres: "fas fa-mountain", assetLandType: "fas fa-seedling", assetHouseType: "fas fa-house-chimney", assetPlots: "fas fa-vector-square", assetEquipmentFarm: "fas fa-tractor", assetEquipmentBusiness: "fas fa-shop", assetVehicle: "fas fa-car", cows: "fas fa-cow", buffaloes: "fas fa-paw", goats: "fas fa-paw", 'other livestok': "fas fa-paw", bulls: "fas fa-paw", pigs: "fas fa-paw", poultry: "fas fa-egg", loanAmountRequested: "fas fa-rupee-sign", loanPurpose: "fas fa-hand-holding-dollar", repaymentPeriod: "fas fa-calendar-alt", previousLoanSource: "fas fa-landmark", existingEMI: "fas fa-bank", guarantorDetails: "fas fa-handshake", loanProductType: "fas fa-tags", loanCycle: "fas fa-circle-notch", visitDate: "fas fa-calendar-check", actualTime: "fas fa-clock", remarks: "fas fa-comment-dots", cast: "fas fa-users-cog", ManagerName: "fas fa-user-tie", ManagerRemarks: "fas fa-comment-dots", default: "fas fa-info-circle"
     };
 
-    function formatHeader(key) { return MARATHI_LABELS[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()).trim(); }
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const isValidUrl = (url) => /^https?:\/\/.+/.test(url);
 
-    // Robust Date Parsing
+    function escapeHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+        toast.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.2s';
+            setTimeout(() => toast.remove(), 220);
+        }, 3000);
+    }
+
+    function formatHeader(key) {
+        return MARATHI_LABELS[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()).trim();
+    }
+
+    function getInitials(name) {
+        if (!name) return 'NA';
+        const parts = String(name).trim().split(/\s+/);
+        return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+    }
+
     function parseDate(dateStr) {
         if (!dateStr || typeof dateStr !== 'string') return null;
-        dateStr = dateStr.trim();
-        let date = null;
-
-        if (dateStr.match(/^\d{1,2}\/\d{1,2}\/\d{4}/)) {
-            const parts = dateStr.split(' '); 
-            const dateParts = parts[0].split('/'); 
-            if (dateParts.length === 3) {
-                const day = dateParts[0].padStart(2, '0');    
-                const month = dateParts[1].padStart(2, '0');  
-                const year = dateParts[2];                    
-                date = new Date(`${year}-${month}-${day}T${parts[1] || '00:00:00'}`);
-                if (!isNaN(date.getTime())) return date; 
+        const s = dateStr.trim();
+        if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(s)) {
+            const parts = s.split(' ');
+            const d = parts[0].split('/');
+            if (d.length === 3) {
+                const dt = new Date(`${d[2]}-${d[1].padStart(2, '0')}-${d[0].padStart(2, '0')}T${parts[1] || '00:00:00'}`);
+                if (!isNaN(dt.getTime())) return dt;
             }
         }
-        if (dateStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
-            const parts = dateStr.split('-');
-            date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-            if (!isNaN(date.getTime())) return date;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+            const p = s.split('-');
+            const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+            if (!isNaN(dt.getTime())) return dt;
         }
-        date = new Date(dateStr);
-        if (!isNaN(date.getTime())) return date;
-        return null;
+        const dt = new Date(s);
+        return isNaN(dt.getTime()) ? null : dt;
     }
 
     function formatTimestamp(timestamp, includeTime = false) {
@@ -378,54 +895,25 @@
         if (!date) return 'तपशील उपलब्ध नाही';
         const options = { year: 'numeric', month: 'short', day: 'numeric' };
         if (includeTime) { options.hour = '2-digit'; options.minute = '2-digit'; options.hour12 = true; }
-        try { return date.toLocaleString('en-IN', options).replace(/, /g, ' '); } 
+        try { return date.toLocaleString('en-IN', options).replace(/, /g, ' '); }
         catch { return date.toLocaleDateString('en-IN'); }
     }
 
-    const isValidUrl = (url) => /^https?:\/\/.+/.test(url);
+    function getDateRangeLabel() {
+        const df = ui.fromDateFilter.value;
+        const dt = ui.toDateFilter.value;
+        if (df && dt) return `${formatTimestamp(df)} ते ${formatTimestamp(dt)}`;
+        if (df) return `${formatTimestamp(df)} पासून पुढे`;
+        if (dt) return `${formatTimestamp(dt)} पर्यंत`;
+        return 'चालू महिना';
+    }
 
     function parseMultiUrlString(urlString) {
         if (!urlString || typeof urlString !== 'string') return [];
-        return urlString.replace(/[\n;]/g, ',').split(',').map(url => url.trim()).filter(url => url && isValidUrl(url));
+        return urlString.replace(/[\n;]/g, ',').split(',').map(u => u.trim()).filter(u => u && isValidUrl(u));
     }
-
-    function generateJitsiUrl(applicantName, rowId) {
-        const safeName = (applicantName || 'Applicant').trim().replace(/[^a-zA-Z0-9]/g, '_').substring(0, 20);
-        return JITSI_BASE_URL + encodeURIComponent(`AnikVeri_${safeName}_${rowId}`);
-    }
-
-    window.copyJitsiLink = function() {
-        const linkDisplayElement = document.getElementById('jitsi-link-content');
-        if (!linkDisplayElement) return;
-        const tempInput = document.createElement('textarea');
-        tempInput.value = `व्हिडिओ कॉल लिंक: ${linkDisplayElement.innerText.trim()}`; 
-        document.body.appendChild(tempInput); tempInput.select(); document.execCommand('copy'); document.body.removeChild(tempInput);
-        alert('✅ व्हिडिओ कॉल लिंक यशस्वीरित्या कॉपी केली आहे!');
-    }
-
-    window.startVideoCall = function(applicantName, rowId) {
-        const jitsiUrl = generateJitsiUrl(applicantName, rowId);
-        if (confirm(`तुम्ही ${applicantName} सोबत व्हिडिओ कॉल सुरू करत आहात. कॉल रेकॉर्ड करण्यासाठी कृपया तुमचे स्क्रीन रेकॉर्डिंग सॉफ्टवेअर सुरू ठेवा. तुम्ही तयार आहात का?\n\nलिंक: ${jitsiUrl}`)) {
-            window.open(jitsiUrl, '_blank');
-        }
-    }
-
-    // Fast list load: only lightweight summary rows are loaded first.
-    // Full customer data is fetched only when a user opens that applicant.
-    const FAST_PAGE_SIZE = 1200;
-
-    // Reliability settings: Apps Script/Sheets can occasionally be slow when many users hit it together.
-    // Do not fail after only 25 seconds. GET requests retry automatically; POST is never auto-retried.
-    const API_TIMEOUT_MS = 60000;
-    const GET_MAX_RETRIES = 2;
-    const RETRY_BASE_DELAY_MS = 900;
-    const FAST_CACHE_TTL_MS = 60000; // 1 minute browser cache prevents repeated list calls.
-    const FAST_CACHE_PREFIX = 'anik_verifier_fast_v3:';
-
-    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     function fastCacheKey(url) {
-        // noCache is intentionally excluded so a forced refresh never creates another cache key.
         return FAST_CACHE_PREFIX + url.replace(/([?&])noCache=1(&|$)/, '$1').replace(/[?&]$/, '');
     }
 
@@ -437,15 +925,12 @@
             if (!cached || !cached.savedAt || !cached.result) return null;
             if (!allowStale && (Date.now() - cached.savedAt) > FAST_CACHE_TTL_MS) return null;
             return cached.result;
-        } catch (_) { return null; }
+        } catch { return null; }
     }
 
     function writeFastCache(url, result) {
-        try {
-            localStorage.setItem(fastCacheKey(url), JSON.stringify({ savedAt: Date.now(), result }));
-        } catch (_) {
-            // Storage full/private mode: dashboard must continue normally.
-        }
+        try { localStorage.setItem(fastCacheKey(url), JSON.stringify({ savedAt: Date.now(), result })); }
+        catch { /* ignore */ }
     }
 
     async function fetchJsonSafe(url, options = {}, timeoutMs = API_TIMEOUT_MS, retryCount = null) {
@@ -461,9 +946,7 @@
 
             if (externalSignal) {
                 if (externalSignal.aborted) {
-                    const cancelled = new Error('REQUEST_CANCELLED');
-                    cancelled.code = 'REQUEST_CANCELLED';
-                    throw cancelled;
+                    const err = new Error('REQUEST_CANCELLED'); err.code = 'REQUEST_CANCELLED'; throw err;
                 }
                 externalAbortHandler = () => { cancelledByCaller = true; controller.abort(); };
                 externalSignal.addEventListener('abort', externalAbortHandler, { once: true });
@@ -483,41 +966,29 @@
                     }
                 });
 
-                // Temporary Google/server errors can recover on the next try.
                 if ([429, 500, 502, 503, 504].includes(response.status) && attempt < maxRetries) {
-                    await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 350));
+                    await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 300));
                     continue;
                 }
 
-                const raw = await response.text();
-                const text = (raw || '').trim();
-
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}${response.statusText ? ' - ' + response.statusText : ''}`);
-                }
+                const text = ((await response.text()) || '').trim();
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 if (!text) throw new Error('Server returned an empty response.');
-                if (/^<!doctype\s+html/i.test(text) || /^<html/i.test(text) || text.charAt(0) === '<') {
-                    throw new Error('Google Apps Script returned HTML instead of JSON. Check Web App deployment/access.');
+                if (/^<!doctype\s+html/i.test(text) || text.charAt(0) === '<') {
+                    throw new Error('Google Apps Script returned HTML instead of JSON.');
                 }
 
-                try {
-                    return JSON.parse(text);
-                } catch (_) {
-                    throw new Error('Server response is not valid JSON. First response: ' + text.slice(0, 120));
-                }
+                try { return JSON.parse(text); }
+                catch { throw new Error('Invalid JSON response from server.'); }
             } catch (error) {
                 if (cancelledByCaller) {
-                    const cancelled = new Error('REQUEST_CANCELLED');
-                    cancelled.code = 'REQUEST_CANCELLED';
-                    throw cancelled;
+                    const err = new Error('REQUEST_CANCELLED'); err.code = 'REQUEST_CANCELLED'; throw err;
                 }
-
-                const retryableNetworkError = error && (error.name === 'TypeError' || error.name === 'AbortError');
-                if ((timedOut || retryableNetworkError) && attempt < maxRetries) {
-                    await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 350));
+                const retryable = error && (error.name === 'TypeError' || error.name === 'AbortError');
+                if ((timedOut || retryable) && attempt < maxRetries) {
+                    await sleep(RETRY_BASE_DELAY_MS * Math.pow(2, attempt) + Math.floor(Math.random() * 300));
                     continue;
                 }
-
                 if (timedOut || (error && error.name === 'AbortError')) {
                     throw new Error('Server busy आहे. थोडा उशीर झाला; कृपया पुन्हा प्रयत्न करा.');
                 }
@@ -527,20 +998,16 @@
                 if (externalSignal && externalAbortHandler) externalSignal.removeEventListener('abort', externalAbortHandler);
             }
         }
-
-        throw new Error('Request failed. Please try again.');
+        throw new Error('Request failed.');
     }
 
     function getTodayISO() {
         const d = new Date();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        return `${d.getFullYear()}-${mm}-${dd}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
     function getMonthStartISO() {
         const d = new Date();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        return `${d.getFullYear()}-${mm}-01`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
     }
     function setCurrentMonthFilters() {
         ui.fromDateFilter.value = getMonthStartISO();
@@ -555,166 +1022,298 @@
         return url;
     }
 
-    // Initialize once. Event listeners are added even if the first API call fails,
-    // so the user can retry without refreshing the whole page.
     window.addEventListener('DOMContentLoaded', () => {
         setCurrentMonthFilters();
         if (!window.listenersAdded) { addEventListeners(); window.listenersAdded = true; }
-        fetchData();
+        fetchData(false, 'init');
     });
 
+    function indexApplicant(app) {
+        const rawDate = app.actualTime || app.timestamp || app.Timestamp || app.visitDate;
+        const dt = parseDate(rawDate);
+        app._time = dt ? dt.getTime() : 0;
+        app._displayDate = formatTimestamp(rawDate);
+        app._searchStr = `${app.customerName || ''} ${app.villageName || ''} ${app.mobileNumber || ''}`.toLowerCase();
+        return app;
+    }
+
     function applyFastResult(result) {
-        allApplicants = (Array.isArray(result && result.data) ? result.data : []).sort((a, b) => {
-            const dateA = parseDate(a.actualTime || a.timestamp || a.Timestamp || a.visitDate);
-            const dateB = parseDate(b.actualTime || b.timestamp || b.Timestamp || b.visitDate);
-            return (dateB ? dateB.getTime() : 0) - (dateA ? dateA.getTime() : 0);
-        });
-        populateUnitFilter(allApplicants);
-        populateStaffFilter(allApplicants);
+        const rawList = Array.isArray(result && result.data) ? result.data : [];
+        allApplicants = rawList.map(indexApplicant).sort((a, b) => b._time - a._time);
+        populateFilterOptions(allApplicants);
         filterAndRender();
     }
 
-    async function fetchData(forceNoCache = false) {
-        // Only one list request per browser tab. Older request is cancelled when filters are reloaded.
+    async function fetchData(forceNoCache = false, source = 'refresh') {
         if (dataFetchController) dataFetchController.abort();
         const requestController = new AbortController();
         dataFetchController = requestController;
-        const showFullLoader = allApplicants.length === 0;
         const baseUrl = buildFastDataUrl();
+        const rangeText = getDateRangeLabel();
 
-        // Very recent cache = instant dashboard and zero extra server hit.
+        const loaderConfig = {
+            init:    { title: 'डॅशबोर्ड लोड होत आहे...', sub: `कालावधी: ${rangeText}` },
+            date:    { title: 'निवडलेल्या तारखेचा डेटा लोड होत आहे...', sub: rangeText },
+            month:   { title: 'चालू महिन्याचा डेटा लोड होत आहे...', sub: rangeText },
+            refresh: { title: 'नवीन डेटा रिफ्रेश होत आहे...', sub: rangeText }
+        }[source] || { title: 'डेटा लोड होत आहे...', sub: rangeText };
+
+        setFetchButtonsBusy(true, source);
+
+        // Fast cache check (unless user pressed Refresh)
         if (!forceNoCache) {
             const cached = readFastCache(baseUrl, false);
             if (cached && cached.status === 'success') {
                 applyFastResult(cached);
-                if (showFullLoader) ui.pageLoader.classList.add('hidden');
+                hideActionLoader();
+                setFetchButtonsBusy(false);
                 if (dataFetchController === requestController) dataFetchController = null;
+                if (source === 'date' || source === 'month') {
+                    showToast(`${allApplicants.length} अर्ज लोड झाले (${rangeText})`);
+                }
                 return;
             }
         }
 
-        try {
-            if (showFullLoader) ui.pageLoader.classList.remove('hidden');
-            let url = baseUrl;
-            if (forceNoCache === true) url += '&noCache=1';
+        // Always show clear loader whenever fetching from server
+        showActionLoader(loaderConfig.title, loaderConfig.sub);
 
+        try {
+            const url = forceNoCache ? `${baseUrl}&noCache=1` : baseUrl;
             const result = await fetchJsonSafe(url, { method: 'GET', signal: requestController.signal }, API_TIMEOUT_MS, GET_MAX_RETRIES);
+            if (requestController.signal.aborted) return;
             if (result.status !== 'success') throw new Error(result.message || 'Unknown server error');
 
             writeFastCache(baseUrl, result);
             applyFastResult(result);
-        } catch (error) {
-            // A newer request replaced this one; do not show a false timeout/cancel error.
-            if (requestController.signal.aborted || error.code === 'REQUEST_CANCELLED') return;
 
-            // If server is temporarily busy, show older cached data instead of a blank/error page.
+            if (source !== 'init') {
+                showToast(`${allApplicants.length} अर्ज यशस्वीरित्या लोड झाले!`);
+            }
+        } catch (error) {
+            if (requestController.signal.aborted || error.code === 'REQUEST_CANCELLED') return;
             const stale = readFastCache(baseUrl, true);
             if (allApplicants.length === 0 && stale && stale.status === 'success') {
                 applyFastResult(stale);
-                console.warn('Server busy; showing cached data.', error);
+                showToast('Server busy; जुना cached डेटा दाखवला आहे.', 'error');
             } else if (allApplicants.length === 0) {
-                ui.applicantListContainer.innerHTML = `<p style="text-align:center; padding:20px; color:var(--danger-color); font-weight:600;">डेटा सध्या लोड होत नाही: ${error.message}<br><button type="button" onclick="fetchData(true)" style="margin-top:12px;padding:9px 16px;border:0;border-radius:20px;cursor:pointer;">पुन्हा प्रयत्न करा</button></p>`;
+                ui.applicantListContainer.innerHTML = `<div style="text-align:center; padding:30px 20px; color:var(--danger); font-weight:600;">डेटा लोड होत नाही: ${escapeHtml(error.message)}<br><button type="button" class="btn-load-primary" onclick="fetchData(true, 'refresh')" style="margin-top:12px; padding:0 16px;">पुन्हा प्रयत्न करा</button></div>`;
             } else {
-                console.error('Refresh failed:', error);
+                showToast(`डेटा लोड अयशस्वी: ${error.message}`, 'error');
             }
         } finally {
-            if (dataFetchController === requestController) dataFetchController = null;
-            if (showFullLoader) ui.pageLoader.classList.add('hidden');
+            if (dataFetchController === requestController) {
+                dataFetchController = null;
+                hideActionLoader();
+                setFetchButtonsBusy(false);
+            }
         }
+    }
+
+    function debounce(fn, wait = 120) {
+        let t;
+        return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
     }
 
     function addEventListeners() {
-        [ui.searchBox, ui.unitFilter, ui.staffFilter, ui.statusFilter].forEach(el => el.addEventListener('input', filterAndRender));
-        [ui.fromDateFilter, ui.toDateFilter].forEach(el => el.addEventListener('input', filterAndRender));
-        ui.loadDateDataBtn.addEventListener('click', () => fetchData(false));
-        ui.loadCurrentMonthBtn.addEventListener('click', () => { setCurrentMonthFilters(); fetchData(); });
-        document.querySelectorAll('.kpi-card').forEach((card, index) => {
+        const debouncedFilter = debounce(filterAndRender, 120);
+
+        ui.searchBox.addEventListener('input', () => {
+            ui.searchClearBtn.classList.toggle('visible', ui.searchBox.value.length > 0);
+            debouncedFilter();
+        });
+        ui.searchClearBtn.addEventListener('click', () => {
+            ui.searchBox.value = '';
+            ui.searchClearBtn.classList.remove('visible');
+            filterAndRender();
+            ui.searchBox.focus();
+        });
+
+        [ui.unitFilter, ui.staffFilter, ui.statusFilter, ui.fromDateFilter, ui.toDateFilter]
+            .forEach(el => el.addEventListener('change', filterAndRender));
+
+        ui.loadDateDataBtn.addEventListener('click', () => fetchData(false, 'date'));
+        ui.loadCurrentMonthBtn.addEventListener('click', () => { setCurrentMonthFilters(); fetchData(false, 'month'); });
+        ui.refreshDataBtn.addEventListener('click', () => fetchData(true, 'refresh'));
+
+        ui.mobileFilterToggle.addEventListener('click', () => {
+            ui.sidebarFilters.classList.toggle('mobile-open');
+        });
+
+        document.querySelectorAll('.kpi-card').forEach(card => {
             card.addEventListener('click', () => {
-                const statuses = ['', 'Pending', 'Approved', 'Rejected'];
-                ui.statusFilter.value = statuses[index]; filterAndRender();
+                ui.statusFilter.value = card.dataset.status || '';
+                filterAndRender();
             });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                ui.searchBox.focus();
+            } else if (e.key === 'Escape') {
+                ui.mainLayout.classList.remove('mobile-details-active');
+            }
         });
     }
 
-    function populateUnitFilter(applicants) {
-        const unitNames = [...new Set(applicants.map(app => app.Unit).filter(Boolean))].sort();
-        ui.unitFilter.innerHTML = '<option value="">सर्व युनिट</option>' + unitNames.map(name => `<option value="${name}">${name}</option>`).join('');
-    }
+    function populateFilterOptions(applicants) {
+        const prevUnit = ui.unitFilter.value;
+        const prevStaff = ui.staffFilter.value;
+        const units = [...new Set(applicants.map(a => a.Unit).filter(Boolean))].sort();
+        const staff = [...new Set(applicants.map(a => a.fieldOfficerName).filter(Boolean))].sort();
 
-    function populateStaffFilter(applicants) {
-        const staffNames = [...new Set(applicants.map(app => app.fieldOfficerName).filter(Boolean))].sort();
-        ui.staffFilter.innerHTML = '<option value="">सर्व अधिकारी</option>' + staffNames.map(name => `<option value="${name}">${name}</option>`).join('');
+        ui.unitFilter.innerHTML = '<option value="">सर्व युनिट</option>' + units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+        ui.staffFilter.innerHTML = '<option value="">सर्व अधिकारी</option>' + staff.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+        if (units.includes(prevUnit)) ui.unitFilter.value = prevUnit;
+        if (staff.includes(prevStaff)) ui.staffFilter.value = prevStaff;
     }
 
     function filterAndRender() {
-        const searchTerm = ui.searchBox.value.toLowerCase();
-        const unit = ui.unitFilter.value; const staffName = ui.staffFilter.value; const status = ui.statusFilter.value;
-        const fDate = ui.fromDateFilter.value ? parseDate(ui.fromDateFilter.value) : null; if (fDate) fDate.setHours(0, 0, 0, 0); 
-        const tDate = ui.toDateFilter.value ? parseDate(ui.toDateFilter.value) : null; if (tDate) tDate.setHours(23, 59, 59, 999); 
+        const searchTerm = ui.searchBox.value.trim().toLowerCase();
+        const unit = ui.unitFilter.value;
+        const staffName = ui.staffFilter.value;
+        const status = ui.statusFilter.value;
 
-        const filtered = allApplicants.filter(app => {
-            const appDate = parseDate(app.actualTime || app.timestamp || app.Timestamp || app.visitDate); 
-            const passesBasic = (app.customerName?.toLowerCase().includes(searchTerm) || app.villageName?.toLowerCase().includes(searchTerm)) && 
-                                (!unit || app.Unit === unit) && (!staffName || app.fieldOfficerName === staffName) && 
-                                (!status || (app.VerificationStatus || 'Pending') === status);
-            if (!passesBasic) return false;
-            if (fDate || tDate) {
-                if (!appDate) return false;
-                if (fDate && appDate.getTime() < fDate.getTime()) return false;
-                if (tDate && appDate.getTime() > tDate.getTime()) return false;
+        const fDate = ui.fromDateFilter.value ? parseDate(ui.fromDateFilter.value) : null;
+        if (fDate) fDate.setHours(0, 0, 0, 0);
+        const fTime = fDate ? fDate.getTime() : null;
+
+        const tDate = ui.toDateFilter.value ? parseDate(ui.toDateFilter.value) : null;
+        if (tDate) tDate.setHours(23, 59, 59, 999);
+        const tTime = tDate ? tDate.getTime() : null;
+
+        const baseFiltered = [];
+        let pendingCount = 0, approvedCount = 0, rejectedCount = 0;
+
+        for (let i = 0; i < allApplicants.length; i++) {
+            const app = allApplicants[i];
+            if (searchTerm && !app._searchStr.includes(searchTerm)) continue;
+            if (unit && app.Unit !== unit) continue;
+            if (staffName && app.fieldOfficerName !== staffName) continue;
+            if (fTime !== null || tTime !== null) {
+                if (!app._time) continue;
+                if (fTime !== null && app._time < fTime) continue;
+                if (tTime !== null && app._time > tTime) continue;
             }
-            return true;
-        });
-
-        updateKpis(filtered); renderApplicantList(filtered);
-    }
-
-    function updateKpis(applicants) {
-        ui.kpi.totalCount.textContent = applicants.length;
-        ui.kpi.pendingCount.textContent = applicants.filter(a => (a.VerificationStatus || 'Pending') === 'Pending').length;
-        ui.kpi.approvedCount.textContent = applicants.filter(a => a.VerificationStatus === 'Approved').length;
-        ui.kpi.rejectedCount.textContent = applicants.filter(a => a.VerificationStatus === 'Rejected').length;
-    }
-
-    // Using DocumentFragment for fast DOM rendering
-    function renderApplicantList(applicants) {
-        ui.applicantListContainer.innerHTML = '';
-        if (applicants.length === 0) {
-            ui.applicantListContainer.innerHTML = '<p style="text-align:center; padding:20px;">एकही अर्ज सापडला नाही.</p>';
-            return;
+            baseFiltered.push(app);
+            const st = app.VerificationStatus || 'Pending';
+            if (st === 'Approved') approvedCount++;
+            else if (st === 'Rejected') rejectedCount++;
+            else pendingCount++;
         }
 
-        const fragment = document.createDocumentFragment();
-        applicants.forEach(app => {
-            const item = document.createElement('div'); item.className = 'applicant-item';
-            const status = app.VerificationStatus || 'Pending';
-            const statusText = status === 'Approved' ? '✅ मंजूर' : status === 'Rejected' ? '❌ नामंजूर' : '⏳ प्रलंबित';
-            const displayDate = formatTimestamp(app.actualTime || app.timestamp || app.Timestamp || app.visitDate); 
+        ui.kpi.totalCount.textContent = baseFiltered.length;
+        ui.kpi.pendingCount.textContent = pendingCount;
+        ui.kpi.approvedCount.textContent = approvedCount;
+        ui.kpi.rejectedCount.textContent = rejectedCount;
 
-            let summaryHtml = '';
-            if (status === 'Approved' || status === 'Rejected') {
-                const callStatusIcon = app.IsVideoCallDone === 'Yes' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>';
-                summaryHtml = `<div class="verification-summary"> ${app.ApprovedLoanAmount && parseInt(app.ApprovedLoanAmount) > 0 ? `<div class="summary-item"><i class="fas fa-rupee-sign"></i> ${parseInt(app.ApprovedLoanAmount).toLocaleString('en-IN')}</div>` : ''} <div class="summary-item">${callStatusIcon} व्हिडिओ कॉल</div> ${app.VerifierName ? `<div class="summary-item"><i class="fas fa-user-check"></i> ${app.VerifierName}</div>` : ''} </div>`;
-            }
-            item.innerHTML = `<div class="applicant-info"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><div><h4>${app.customerName || 'N/A'}</h4><p>${app.villageName || 'N/A'} | ${displayDate}</p></div><span class="status-pill ${status}">${statusText}</span></div></div>${summaryHtml}`;
-
-            item.addEventListener('click', () => {
-                document.querySelectorAll('.applicant-item').forEach(el => el.classList.remove('active'));
-                item.classList.add('active');
-
-                // Hardware accelerated slide for mobile. Full row is lazy-loaded only now.
-                requestAnimationFrame(() => {
-                    ui.mainLayout.classList.add('mobile-details-active');
-                    setTimeout(() => openApplicantFast(app), 30);
-                });
-            });
-            fragment.appendChild(item);
+        document.querySelectorAll('.kpi-card').forEach(c => {
+            c.classList.toggle('active', (c.dataset.status || '') === status);
         });
-        ui.applicantListContainer.appendChild(fragment);
+
+        filteredApplicants = status
+            ? baseFiltered.filter(a => (a.VerificationStatus || 'Pending') === status)
+            : baseFiltered;
+
+        ui.listCountText.textContent = `${filteredApplicants.length} अर्ज`;
+        ui.activeFilterHint.textContent = status ? `फिल्टर: ${status}` : '';
+        ui.mobileFilterToggle.classList.toggle('has-active', Boolean(unit || staffName || status));
+
+        renderApplicantListInitial(filteredApplicants);
+    }
+
+    function createApplicantItemElement(app) {
+        const item = document.createElement('div');
+        const isActive = currentApplicant && Number(currentApplicant.row) === Number(app.row);
+        item.className = 'applicant-item' + (isActive ? ' active' : '');
+        item.dataset.row = app.row;
+
+        const status = app.VerificationStatus || 'Pending';
+        const statusText = status === 'Approved' ? '✅ मंजूर' : status === 'Rejected' ? '❌ नामंजूर' : '⏳ प्रलंबित';
+
+        let summaryHtml = '';
+        if (status === 'Approved' || status === 'Rejected') {
+            const callIcon = app.IsVideoCallDone === 'Yes' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>';
+            const amt = parseInt(app.ApprovedLoanAmount || 0);
+            summaryHtml = `<div class="verification-summary">
+                ${amt > 0 ? `<div class="summary-item num"><i class="fas fa-rupee-sign"></i> ${amt.toLocaleString('en-IN')}</div>` : ''}
+                <div class="summary-item">${callIcon} व्हिडिओ कॉल</div>
+                ${app.VerifierName ? `<div class="summary-item"><i class="fas fa-user-check"></i> ${escapeHtml(app.VerifierName)}</div>` : ''}
+            </div>`;
+        }
+
+        item.innerHTML = `
+            <div class="app-item-top">
+                <div>
+                    <h4 class="app-item-name">${escapeHtml(app.customerName || 'N/A')}</h4>
+                    <p class="app-item-sub">
+                        <span>${escapeHtml(app.villageName || 'N/A')}</span>
+                        <span>•</span>
+                        <span>${escapeHtml(app._displayDate)}</span>
+                    </p>
+                </div>
+                <span class="status-pill ${status}">${statusText}</span>
+            </div>
+            ${summaryHtml}`;
+
+        item.addEventListener('click', () => {
+            document.querySelectorAll('.applicant-item.active').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
+            ui.mainLayout.classList.add('mobile-details-active');
+            openApplicantFast(app);
+        });
+        return item;
+    }
+
+    function renderApplicantListInitial(applicants) {
+        if (listObserver) { listObserver.disconnect(); listObserver = null; }
+        ui.applicantListContainer.innerHTML = '';
+        renderedCount = 0;
+
+        if (applicants.length === 0) {
+            ui.applicantListContainer.innerHTML = '<div style="text-align:center; padding:36px 20px; color:var(--text-muted); font-weight:500;">एकही अर्ज सापडला नाही.</div>';
+            return;
+        }
+        appendNextBatch();
+    }
+
+    function appendNextBatch() {
+        const oldSentinel = document.getElementById('list-scroll-sentinel');
+        if (oldSentinel) oldSentinel.remove();
+
+        const nextEnd = Math.min(renderedCount + RENDER_BATCH_SIZE, filteredApplicants.length);
+        const fragment = document.createDocumentFragment();
+        for (let i = renderedCount; i < nextEnd; i++) {
+            fragment.appendChild(createApplicantItemElement(filteredApplicants[i]));
+        }
+        renderedCount = nextEnd;
+
+        if (renderedCount < filteredApplicants.length) {
+            const sentinel = document.createElement('div');
+            sentinel.id = 'list-scroll-sentinel';
+            sentinel.style.height = '20px';
+            fragment.appendChild(sentinel);
+            ui.applicantListContainer.appendChild(fragment);
+
+            listObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    listObserver.disconnect();
+                    appendNextBatch();
+                }
+            }, { root: ui.applicantListContainer, rootMargin: '200px' });
+            listObserver.observe(sentinel);
+        } else {
+            ui.applicantListContainer.appendChild(fragment);
+        }
     }
 
     async function openApplicantFast(summaryApp) {
         const rowId = Number(summaryApp && summaryApp.row);
+        const requestToken = ++activeRowRequestId;
+        ui.detailsPanel.scrollTop = 0;
+
         if (!rowId) return displayApplicantDetails(summaryApp);
 
         if (applicantDetailsCache.has(rowId)) {
@@ -724,118 +1323,168 @@
 
         if (ui.welcomeMessage) ui.welcomeMessage.style.display = 'none';
         ui.detailsView.style.display = 'block';
-        ui.detailsView.innerHTML = `<div style="padding:40px;text-align:center;color:var(--light-text);"><i class="fas fa-spinner fa-spin fa-2x"></i><p>माहिती लोड होत आहे...</p></div>`;
+        ui.topProgress.classList.add('active');
+        ui.detailsView.innerHTML = `
+            <div class="skeleton-box">
+                <div class="row-loading-banner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>"${escapeHtml(summaryApp.customerName || 'ग्राहक')}" यांचा संपूर्ण तपशील लोड होत आहे...</span>
+                </div>
+                <div class="skeleton-line" style="width:45%; height:22px;"></div>
+                <div class="skeleton-line" style="width:70%;"></div>
+                <div class="skeleton-line" style="width:100%; height:90px; margin-top:20px;"></div>
+                <div class="skeleton-line" style="width:100%; height:140px;"></div>
+            </div>`;
 
         try {
             const url = `${SCRIPT_URL}?action=loadRow&row=${encodeURIComponent(rowId)}`;
             const result = await fetchJsonSafe(url, { method: 'GET' });
+            if (requestToken !== activeRowRequestId) return;
             if (result.status !== 'success' || !result.data) throw new Error(result.message || 'Applicant data not found.');
 
             const fullApp = { ...summaryApp, ...result.data };
             applicantDetailsCache.set(rowId, fullApp);
             displayApplicantDetails(fullApp);
         } catch (error) {
-            ui.detailsView.innerHTML = `<div style="padding:30px;text-align:center;color:var(--danger-color);font-weight:600;">माहिती लोड करताना त्रुटी: ${error.message}<br><br><button type="button" onclick="document.getElementById('main-layout').classList.remove('mobile-details-active')" style="padding:10px 18px;border:0;border-radius:20px;cursor:pointer;">यादीकडे परत जा</button></div>`;
+            if (requestToken !== activeRowRequestId) return;
+            ui.detailsView.innerHTML = `
+                <div style="padding:36px 20px; text-align:center; color:var(--danger); font-weight:600;">
+                    माहिती लोड करताना त्रुटी: ${escapeHtml(error.message)}<br><br>
+                    <button type="button" class="icon-btn" onclick="document.getElementById('main-layout').classList.remove('mobile-details-active')">यादीकडे परत जा</button>
+                </div>`;
+        } finally {
+            if (requestToken === activeRowRequestId && !dataFetchController) {
+                ui.topProgress.classList.remove('active');
+            }
         }
     }
 
     function displayApplicantDetails(app) {
         currentApplicant = app;
-        if(ui.welcomeMessage) ui.welcomeMessage.style.display = 'none';
+        if (ui.welcomeMessage) ui.welcomeMessage.style.display = 'none';
 
-        // 1. Calculations
-        const income = parseInt(app.familyTotalIncome || 0); const expenseH = parseInt(app.expenseHousehold || 0); const expenseE = parseInt(app.expenseEducation || 0); const expenseM = parseInt(app.expenseMedical || 0); const expenseEMI = parseInt(app.existingEMI || app.expenseExistingEMI || 0); const expenseO = parseInt(app.expenseOther || 0);
-        const totalExpenses = expenseH + expenseE + expenseM + expenseEMI + expenseO; const netIncome = income - totalExpenses;
-        const netIncomeColor = netIncome >= 0 ? 'var(--success-color)' : 'var(--danger-color)'; const netIncomeBorderColor = netIncome >= 0 ? 'var(--primary-color)' : 'var(--danger-color)';
+        const income = parseInt(app.familyTotalIncome || 0);
+        const expenseH = parseInt(app.expenseHousehold || 0);
+        const expenseE = parseInt(app.expenseEducation || 0);
+        const expenseM = parseInt(app.expenseMedical || 0);
+        const expenseEMI = parseInt(app.existingEMI || app.expenseExistingEMI || 0);
+        const expenseO = parseInt(app.expenseOther || 0);
+        const totalExpenses = expenseH + expenseE + expenseM + expenseEMI + expenseO;
+        const netIncome = income - totalExpenses;
 
-        // 2. Loan Amount Display
-        const requestedAmount = parseInt(app.loanAmountRequested || 0).toLocaleString('en-IN');
-        const approvedAmountValue = parseInt(app.ApprovedLoanAmount || 0);
+        const netColor = netIncome >= 0 ? 'var(--success)' : 'var(--danger)';
+        const expenseRatio = income > 0 ? Math.min(100, Math.round((totalExpenses / income) * 100)) : (totalExpenses > 0 ? 100 : 0);
+        const ratioBarColor = expenseRatio > 80 ? 'var(--danger)' : expenseRatio > 55 ? 'var(--warning)' : 'var(--brand)';
+
+        const requestedVal = parseInt(app.loanAmountRequested || 0);
+        const requestedAmount = requestedVal.toLocaleString('en-IN');
+        const approvedVal = parseInt(app.ApprovedLoanAmount || 0);
         const status = app.VerificationStatus || 'Pending';
+        const statusText = status === 'Approved' ? '✅ मंजूर' : status === 'Rejected' ? '❌ नामंजूर' : '⏳ प्रलंबित';
 
-        let loanAmountDisplay = `<div class="loan-amount">मागणी: ₹${requestedAmount}</div>`;
-        if (approvedAmountValue > 0 && (status === 'Approved' || status === 'Rejected')) {
-            const color = status === 'Approved' ? 'var(--success-color)' : 'var(--danger-color)';
-            loanAmountDisplay = `<div class="loan-amounts"><div class="loan-amount-requested">मागणी: ₹${requestedAmount}</div><div class="loan-amount-approved" style="color: ${color};">${status === 'Approved' ? 'मंजूर' : 'नामंजूर'}: ₹${approvedAmountValue.toLocaleString('en-IN')}</div></div>`;
+        let loanAmountDisplay = `<div class="loan-amounts"><div class="loan-amount-requested">मागितलेली रक्कम</div><div class="loan-amount-approved num">₹${requestedAmount}</div></div>`;
+        if (approvedVal > 0 && (status === 'Approved' || status === 'Rejected')) {
+            const c = status === 'Approved' ? 'var(--success)' : 'var(--danger)';
+            loanAmountDisplay = `<div class="loan-amounts"><div class="loan-amount-requested num">मागणी: ₹${requestedAmount}</div><div class="loan-amount-approved num" style="color:${c};">${status === 'Approved' ? 'मंजूर' : 'नामंजूर'}: ₹${approvedVal.toLocaleString('en-IN')}</div></div>`;
         } else if (status === 'Rejected') {
-            loanAmountDisplay = `<div class="loan-amounts"><div class="loan-amount-requested">मागणी: ₹${requestedAmount}</div><div class="loan-amount-approved" style="color: var(--danger-color);">नामंजूर</div></div>`;
+            loanAmountDisplay = `<div class="loan-amounts"><div class="loan-amount-requested num">मागणी: ₹${requestedAmount}</div><div class="loan-amount-approved" style="color:var(--danger);">नामंजूर</div></div>`;
         }
 
-        const safeCustomerName = (app.customerName || 'ग्राहक').replace(/'/g, "\\'");
-        const jitsiUrl = generateJitsiUrl(safeCustomerName, app.row);
+        const photos = parseMultiUrlString(app.photoLinks);
+        const docUrls = parseMultiUrlString(app.supportdoc);
+        const phoneClean = String(app.mobileNumber || '').replace(/[^0-9+]/g, '');
 
-        // 3. Main HTML Structure (Tabs in Original Order: Income -> Details -> Evidence -> Docs -> Verification)
         ui.detailsView.innerHTML = `
             <div class="details-header">
                 <div class="header-left">
-                    <button id="back-to-list-btn"><i class="fas fa-arrow-left"></i></button>
-                    <div><h2 style="margin:0;">${app.customerName || 'N/A'}</h2><p style="margin:4px 0 0;">${app.villageName || 'N/A'}, ${app.taluka || 'N/A'}</p></div>
+                    <button id="back-to-list-btn" title="मागे जा"><i class="fas fa-arrow-left"></i></button>
+                    <div class="avatar-circle">${escapeHtml(getInitials(app.customerName))}</div>
+                    <div class="header-title-block">
+                        <div class="header-title-row">
+                            <h2>${escapeHtml(app.customerName || 'N/A')}</h2>
+                            <span class="status-pill ${status}">${statusText}</span>
+                        </div>
+                        <p class="header-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(app.villageName || 'N/A')}, ${escapeHtml(app.taluka || 'N/A')}</span>
+                            ${phoneClean ? `<a class="header-phone-link" href="tel:${escapeHtml(phoneClean)}"><i class="fas fa-phone-alt"></i> ${escapeHtml(app.mobileNumber)}</a>` : ''}
+                        </p>
+                    </div>
                 </div>
                 ${loanAmountDisplay}
-                <div class="header-actions">
-                    <button class="action-button call-button" onclick="startVideoCall('${safeCustomerName}', ${app.row})"><i class="fas fa-video"></i> कॉल सुरू करा</button>
-                </div>
-            </div>
-
-            <div class="whatsapp-copy-tool">
-                <div class="whatsapp-link-box-container">
-                    <h4><i class="fab fa-whatsapp"></i> WhatsApp व्हिडिओ कॉल लिंक</h4>
-                    <div id="jitsi-link-display">व्हिडिओ कॉल लिंक: <b id="jitsi-link-content">${jitsiUrl}</b></div>
-                    <button id="copy-whatsapp-btn" onclick="copyJitsiLink()"><i class="fas fa-copy"></i> लिंक कॉपी करा</button>
-                </div>
             </div>
 
             <div class="tabs-container">
                 <div class="tabs">
-                    <button class="tab-button active" onclick="openTab(event, 'tab-income-expense')"><i class="fas fa-chart-bar"></i> उत्पन्न/खर्च</button>
-                    <button class="tab-button" onclick="openTab(event, 'tab-details')"><i class="fas fa-user-tie"></i> माहिती</button>
-                    <button class="tab-button" onclick="openTab(event, 'tab-evidence')"><i class="fas fa-camera-retro"></i> पुरावा</button>
-                    <button class="tab-button" onclick="openTab(event, 'tab-documents')"><i class="fas fa-file-alt"></i> कागदपत्रे</button> 
+                    <button class="tab-button active" onclick="openTab(event, 'tab-income-expense')"><i class="fas fa-chart-pie"></i> उत्पन्न/खर्च</button>
+                    <button class="tab-button" onclick="openTab(event, 'tab-details')"><i class="fas fa-id-card"></i> माहिती</button>
+                    <button class="tab-button" onclick="openTab(event, 'tab-evidence')"><i class="fas fa-camera"></i> पुरावा <span class="tab-count">${photos.length}</span></button>
+                    <button class="tab-button" onclick="openTab(event, 'tab-documents')"><i class="fas fa-folder-open"></i> कागदपत्रे <span class="tab-count">${docUrls.length}</span></button>
                     <button class="tab-button" onclick="openTab(event, 'tab-verification')"><i class="fas fa-user-check"></i> व्हेरिफिकेशन</button>
                 </div>
             </div>
 
             <div id="tab-income-expense" class="tab-content active">
-                <h3><i class="fas fa-chart-line"></i> उत्पन्न आणि खर्च विश्लेषण</h3>
-                <div style="display: flex; gap: 20px; margin-bottom: 25px; flex-wrap: wrap;">
-                    <div class="info-group" style="flex: 1; min-width: 200px; border-left-color: var(--success-color);">
-                        <i class="fas fa-hand-holding-usd" style="color: var(--success-color);"></i>
-                        <div><label>कौटुंबिक एकूण उत्पन्न</label><p style="font-size: 1.3rem; color: var(--success-color); font-weight: 700;">₹${income.toLocaleString('en-IN')}</p></div>
+                <h3 class="section-heading"><i class="fas fa-chart-line"></i> उत्पन्न आणि खर्च विश्लेषण</h3>
+                <div class="finance-hero">
+                    <div class="finance-stat">
+                        <div>
+                            <label>कौटुंबिक एकूण उत्पन्न</label>
+                            <p class="val num" style="color:var(--success);">₹${income.toLocaleString('en-IN')}</p>
+                        </div>
+                        <div class="stat-icon" style="background:var(--success-soft); color:var(--success);"><i class="fas fa-arrow-down"></i></div>
                     </div>
-                    <div class="info-group" style="flex: 1; min-width: 200px; border-left-color: ${netIncomeBorderColor};">
-                        <i class="fas fa-money-check-alt" style="color: ${netIncomeBorderColor};"></i>
-                        <div><label>उत्पन्न वजा खर्च (शिल्लक)</label><p style="font-size: 1.3rem; color: ${netIncomeColor}; font-weight: 700;">₹${netIncome.toLocaleString('en-IN')}</p></div>
+                    <div class="finance-stat">
+                        <div>
+                            <label>एकूण मासिक खर्च</label>
+                            <p class="val num" style="color:var(--danger);">₹${totalExpenses.toLocaleString('en-IN')}</p>
+                        </div>
+                        <div class="stat-icon" style="background:var(--danger-soft); color:var(--danger);"><i class="fas fa-arrow-up"></i></div>
+                    </div>
+                    <div class="finance-stat">
+                        <div>
+                            <label>शिल्लक उत्पन्न (Net)</label>
+                            <p class="val num" style="color:${netColor};">₹${netIncome.toLocaleString('en-IN')}</p>
+                        </div>
+                        <div class="stat-icon" style="background:var(--brand-soft); color:var(--brand);"><i class="fas fa-wallet"></i></div>
                     </div>
                 </div>
 
-                <h4><i class="fas fa-file-invoice-dollar"></i> तपशीलवार खर्च</h4>
+                <div class="ratio-card">
+                    <div class="ratio-meta">
+                        <span>उत्पन्नाच्या तुलनेत खर्चाचे प्रमाण</span>
+                        <span class="num">${expenseRatio}% खर्च</span>
+                    </div>
+                    <div class="ratio-track">
+                        <div class="ratio-fill" style="width:${expenseRatio}%; background:${ratioBarColor};"></div>
+                    </div>
+                </div>
+
+                <h4 class="section-heading" style="font-size:0.9rem;"><i class="fas fa-receipt"></i> तपशीलवार खर्च</h4>
                 <div class="info-grid">
-                    <div class="info-group" style="border-left-color: #3498db;"><i class="fas fa-home" style="color: #3498db;"></i><div><label>घरगुती खर्च</label><p>₹${expenseH.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #f39c12;"><i class="fas fa-graduation-cap" style="color: #f39c12;"></i><div><label>शैक्षणिक खर्च</label><p>₹${expenseE.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #e74c3c;"><i class="fas fa-heartbeat" style="color: #e74c3c;"></i><div><label>वैद्यकीय खर्च</label><p>₹${expenseM.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #4b77a9;"><i class="fas fa-building-columns" style="color: #4b77a9;"></i><div><label>विद्यमान EMI खर्च</label><p>₹${expenseEMI.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: #9b59b6;"><i class="fas fa-receipt" style="color: #9b59b6;"></i><div><label>इतर खर्च</label><p>₹${expenseO.toLocaleString('en-IN')}</p></div></div>
-                    <div class="info-group" style="border-left-color: var(--danger-color); background: rgba(var(--danger-rgb), 0.05);"><i class="fas fa-calculator" style="color: var(--danger-color);"></i><div><label>एकूण खर्च</label><p style="font-weight: 700; font-size:1.1rem;">₹${totalExpenses.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group"><i class="fas fa-home" style="color:#3b82f6;"></i><div><label>घरगुती खर्च</label><p class="num">₹${expenseH.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group"><i class="fas fa-graduation-cap" style="color:#f59e0b;"></i><div><label>शैक्षणिक खर्च</label><p class="num">₹${expenseE.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group"><i class="fas fa-heartbeat" style="color:#ef4444;"></i><div><label>वैद्यकीय खर्च</label><p class="num">₹${expenseM.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group"><i class="fas fa-building-columns" style="color:#6366f1;"></i><div><label>विद्यमान EMI खर्च</label><p class="num">₹${expenseEMI.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group"><i class="fas fa-receipt" style="color:#8b59b6;"></i><div><label>इतर खर्च</label><p class="num">₹${expenseO.toLocaleString('en-IN')}</p></div></div>
+                    <div class="info-group" style="background:var(--danger-soft); border-color:var(--danger-border);"><i class="fas fa-calculator" style="color:var(--danger);"></i><div><label>एकूण खर्च</label><p class="num" style="color:var(--danger);">₹${totalExpenses.toLocaleString('en-IN')}</p></div></div>
                 </div>
             </div>
 
             <div id="tab-details" class="tab-content"></div>
 
             <div id="tab-evidence" class="tab-content">
-                <h3><i class="fas fa-images"></i> GPS फोटो</h3>
+                <h3 class="section-heading"><i class="fas fa-images"></i> GPS फोटो</h3>
                 <div class="photo-gallery" id="media-photos"></div>
-                <h3 style="margin-top: 25px;"><i class="fas fa-map-marked-alt"></i> GPS नकाशा</h3>
+                <h3 class="section-heading" style="margin-top:24px;"><i class="fas fa-map-marked-alt"></i> GPS नकाशा</h3>
                 <div class="map-container" id="media-map"></div>
             </div>
 
             <div id="tab-documents" class="tab-content">
-                <h3><i class="fas fa-folder-open"></i> सहाय्यक कागदपत्रे</h3>
+                <h3 class="section-heading"><i class="fas fa-folder-open"></i> सहाय्यक कागदपत्रे</h3>
                 <div class="document-gallery" id="media-docs"></div>
             </div>
 
             <div id="tab-verification" class="tab-content">
-
-                <!-- NEW: Manager Review Section (At Top of Verification Tab) -->
                 <div class="manager-review-box">
                     <h4><i class="fas fa-user-tie"></i> मॅनेजर यांचा अभिप्राय</h4>
                     <div class="manager-content-grid">
@@ -843,62 +1492,77 @@
                             <i class="fas fa-id-badge"></i>
                             <div>
                                 <label>मॅनेजर यांचे नांव</label>
-                                <p>${app.ManagerName ? `<strong>${app.ManagerName}</strong>` : '<span style="color:#aaa; font-weight:400; font-size:0.9rem;">माहिती उपलब्ध नाही</span>'}</p>
+                                <p>${app.ManagerName ? `<strong>${escapeHtml(app.ManagerName)}</strong>` : '<span style="color:var(--text-muted); font-weight:400;">माहिती उपलब्ध नाही</span>'}</p>
                             </div>
                         </div>
-                        <div class="manager-item" style="grid-column: 1 / -1;">
+                        <div class="manager-item" style="grid-column:1 / -1;">
                             <i class="fas fa-comment-dots"></i>
                             <div>
                                 <label>मॅनेजर यांचे मत / शेरा</label>
-                                <p>${app.ManagerRemarks ? app.ManagerRemarks : '<span style="color:#aaa; font-size:0.9rem;">अभिप्राय दिलेला नाही</span>'}</p>
+                                <p>${app.ManagerRemarks ? escapeHtml(app.ManagerRemarks) : '<span style="color:var(--text-muted);">अभिप्राय दिलेला नाही</span>'}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <form id="verification-form">
-                    <div class="verification-section">
+                    <div class="detail-section-card">
                         <h4><i class="fas fa-tasks"></i> मूलभूत तपासणी</h4>
                         <div class="verification-grid">
                             <div class="form-group">
                                 <label>माहिती योग्य आहे का?</label>
                                 <select name="isInfoCorrect" required>
-                                    <option value="">निवडा</option><option value="Yes">✅ होय</option><option value="No">❌ नाही</option>
+                                    <option value="">निवडा</option>
+                                    <option value="Yes">✅ होय</option>
+                                    <option value="No">❌ नाही</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label>व्हिडिओ कॉल झाला का?</label>
                                 <select name="isVideoCallDone" required>
-                                    <option value="">निवडा</option><option value="Yes">✅ होय</option><option value="No">❌ नाही</option>
+                                    <option value="">निवडा</option>
+                                    <option value="Yes">✅ होय</option>
+                                    <option value="No">❌ नाही</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label>जात प्रवर्ग (Caste)</label>
                                 <select name="cast" required>
                                     <option value="">निवडा</option>
-                                    <option value="Open">ओपन (Open)</option><option value="OBC">ओबीसी (OBC)</option>
-                                    <option value="SC">एससी (SC)</option><option value="NT">एनटी (NT)</option><option value="ST">एसटी (ST)</option>
+                                    <option value="Open">ओपन (Open)</option>
+                                    <option value="OBC">ओबीसी (OBC)</option>
+                                    <option value="SC">एससी (SC)</option>
+                                    <option value="NT">एनटी (NT)</option>
+                                    <option value="ST">एसटी (ST)</option>
                                 </select>
                             </div>
                         </div>
                     </div>
-                    <div class="verification-section">
+
+                    <div class="detail-section-card">
                         <h4><i class="fas fa-hand-holding-usd"></i> कर्ज मंजुरी व तुमचा अभिप्राय</h4>
                         <div class="verification-grid">
                             <div class="form-group">
-                                <label>मंजूर रक्कम (रु)</label>
+                                <label>
+                                    <span>मंजूर रक्कम (रु)</span>
+                                    ${requestedVal > 0 ? `<button type="button" class="quick-fill-btn" id="fill-req-amt">मागणी: ₹${requestedAmount}</button>` : ''}
+                                </label>
                                 <input type="number" name="approvedLoanAmount" placeholder="उदा. 50000" required>
                             </div>
                             <div class="form-group">
                                 <label>अंतिम स्थिती</label>
                                 <select name="verificationStatus" required>
-                                    <option value="Pending">⏳ Pending</option><option value="Approved">✅ Approved</option><option value="Rejected">❌ Rejected</option>
+                                    <option value="Pending">⏳ Pending</option>
+                                    <option value="Approved">✅ Approved</option>
+                                    <option value="Rejected">❌ Rejected</option>
                                 </select>
                             </div>
                             <div class="form-group full-width">
                                 <label>तुमचे नाव (व्हेरिफायर)</label>
                                 <select name="verifierName" required>
-                                    <option value="">नाव निवडा</option><option value="Vilas Godge">विलास गोडगे</option><option value="Tejshri Todkar">तेजश्री तोडकर</option>
+                                    <option value="">नाव निवडा</option>
+                                    <option value="Vilas Godge">विलास गोडगे</option>
+                                    <option value="Tejshri Todkar">तेजश्री तोडकर</option>
                                 </select>
                             </div>
                             <div class="form-group full-width">
@@ -907,9 +1571,9 @@
                             </div>
                         </div>
                         <div class="form-actions">
-                            <button type="submit" id="update-btn"><i class="fas fa-save"></i> माहिती अपडेट करा</button>
+                            <p id="update-status"></p>
+                            <button type="submit" class="btn-submit" id="update-btn"><i class="fas fa-save"></i> माहिती अपडेट करा</button>
                         </div>
-                        <p id="update-status" style="text-align:right; margin-top:10px; font-weight:600; font-size:0.95rem;"></p>
                     </div>
                 </form>
             </div>`;
@@ -917,19 +1581,19 @@
         ui.detailsView.style.display = 'block';
         document.getElementById('back-to-list-btn').addEventListener('click', () => ui.mainLayout.classList.remove('mobile-details-active'));
 
-        // 4. Populate Details Tab strictly as per original logic
         const detailTabContainer = ui.detailsView.querySelector('#tab-details');
         let detailHtml = '';
         for (const sectionTitle in STRUCTURED_FIELDS) {
-            const fields = STRUCTURED_FIELDS[sectionTitle];
             let sectionContent = '';
-            fields.forEach(key => {
+            STRUCTURED_FIELDS[sectionTitle].forEach(key => {
                 const value = app[key];
                 if (value !== undefined && value !== null && String(value).trim() !== '') {
-                    let displayValue = value; let hasContent = true;
+                    let displayValue = value;
+                    let hasContent = true;
                     if (key === 'actualTime' || key === 'visitDate') {
-                        const formattedDate = formatTimestamp(value, true);
-                        if (formattedDate === 'तपशील उपलब्ध नाही') hasContent = false; else displayValue = formattedDate;
+                        const fmt = formatTimestamp(value, true);
+                        if (fmt === 'तपशील उपलब्ध नाही') hasContent = false;
+                        else displayValue = fmt;
                     } else if (key === 'loanAmountRequested' || key.endsWith('Amount') || key.endsWith('Income') || key.startsWith('expense') || key === 'existingEMI') {
                         displayValue = `₹${(parseInt(value) || 0).toLocaleString('en-IN')}`;
                     } else if (key === 'isExistingCustomer' || key === 'savingsPigmy' || key === 'savingsInsurancePolicy') {
@@ -937,99 +1601,121 @@
                     }
                     if (hasContent) {
                         const icon = FIELD_ICONS_MAP[key] || FIELD_ICONS_MAP.default;
-                        sectionContent += `<div class="info-group"><i class="${icon}"></i><div><label>${formatHeader(key)}</label><p>${displayValue}</p></div></div>`;
+                        sectionContent += `<div class="info-group"><i class="${icon}"></i><div><label>${escapeHtml(formatHeader(key))}</label><p>${escapeHtml(displayValue)}</p></div></div>`;
                     }
                 }
             });
-            if (sectionContent) detailHtml += `<div class="verification-section"><h4><i class="${FIELD_ICONS_MAP.default}"></i> ${sectionTitle}</h4><div class="info-grid">${sectionContent}</div></div>`;
+            if (sectionContent) {
+                detailHtml += `<div class="detail-section-card"><h4><i class="fas fa-list-ul"></i> ${escapeHtml(sectionTitle)}</h4><div class="info-grid">${sectionContent}</div></div>`;
+            }
         }
-        detailTabContainer.innerHTML = detailHtml || '<p style="text-align: center; color: var(--light-text);">तपशील उपलब्ध नाही.</p>';
+        detailTabContainer.innerHTML = detailHtml || '<p style="text-align:center; color:var(--text-muted);">तपशील उपलब्ध नाही.</p>';
 
-        // 5. Populate Media & Map 
-        const photos = parseMultiUrlString(app.photoLinks);
-        ui.detailsView.querySelector('#media-photos').innerHTML = photos.length ? photos.map((u,i) => `<a class="photo-link-item" href="${u}" target="_blank" rel="noopener noreferrer"><div class="photo-placeholder"><i class="fas fa-camera"></i><span>फोटो ${i+1}</span></div></a>`).join('') : '<p>या अर्जासाठी फोटो उपलब्ध नाहीत.</p>';
+        ui.detailsView.querySelector('#media-photos').innerHTML = photos.length
+            ? photos.map((u, i) => `<a class="photo-link-item" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-camera"></i><span>फोटो ${i + 1}</span></a>`).join('')
+            : '<p style="color:var(--text-muted);">या अर्जासाठी फोटो उपलब्ध नाहीत.</p>';
 
         const mapContainer = ui.detailsView.querySelector('#media-map');
         if (app.gpsLatitude && app.gpsLongitude) {
-            mapContainer.innerHTML = `<a href="https://www.google.com/maps?q=${app.gpsLatitude},${app.gpsLongitude}" target="_blank"><img loading="lazy" src="https://static-maps.yandex.ru/1.x/?ll=${app.gpsLongitude},${app.gpsLatitude}&z=17&l=sat,skl&size=650,300&pt=${app.gpsLongitude},${app.gpsLatitude},pm2rdl" alt="Location Map"></a><br><a href="https://www.google.com/maps?q=${app.gpsLatitude},${app.gpsLongitude}" target="_blank" class="map-link">Google Maps वर पाहा <i class="fas fa-external-link-alt"></i></a>`; 
-        } else { mapContainer.innerHTML = '<p>नकाशा किंवा लोकेशन लिंक उपलब्ध नाही.</p>'; } 
+            const lat = encodeURIComponent(app.gpsLatitude);
+            const lng = encodeURIComponent(app.gpsLongitude);
+            mapContainer.innerHTML = `<a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="https://static-maps.yandex.ru/1.x/?ll=${lng},${lat}&z=17&l=sat,skl&size=650,300&pt=${lng},${lat},pm2rdl" alt="Location Map"></a><a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener noreferrer" class="map-link"><i class="fas fa-external-link-alt"></i> Google Maps वर पाहा</a>`;
+        } else {
+            mapContainer.innerHTML = '<p style="color:var(--text-muted);">नकाशा किंवा लोकेशन लिंक उपलब्ध नाही.</p>';
+        }
 
-        // 6. Populate Documents 
-        const docUrls = parseMultiUrlString(app.supportdoc); 
-        const docGallery = ui.detailsView.querySelector('#media-docs'); 
-        if (docUrls.length > 0) { 
-            docGallery.innerHTML = docUrls.map((u,i) => { 
-                let icon = 'fas fa-file-alt'; if(u.toLowerCase().endsWith('.pdf')) icon = 'fas fa-file-pdf'; else if(u.toLowerCase().match(/\.(jpg|jpeg|png|webp)$/i)) icon = 'fas fa-file-image'; 
-                return `<a class="photo-link-item" href="${u}" target="_blank" rel="noopener noreferrer"><div class="photo-placeholder"><i class="${icon}"></i><span>कागदपत्र ${i+1}</span></div></a>`; 
-            }).join(''); 
-        } else { docGallery.innerHTML = '<p>या अर्जासाठी सहाय्यक कागदपत्रे उपलब्ध नाहीत.</p>'; } 
+        const docGallery = ui.detailsView.querySelector('#media-docs');
+        docGallery.innerHTML = docUrls.length
+            ? docUrls.map((u, i) => {
+                let icon = 'fas fa-file-alt';
+                if (u.toLowerCase().endsWith('.pdf')) icon = 'fas fa-file-pdf';
+                else if (/\.(jpg|jpeg|png|webp)$/i.test(u)) icon = 'fas fa-file-image';
+                return `<a class="photo-link-item" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><i class="${icon}"></i><span>कागदपत्र ${i + 1}</span></a>`;
+            }).join('')
+            : '<p style="color:var(--text-muted);">या अर्जासाठी सहाय्यक कागदपत्रे उपलब्ध नाहीत.</p>';
 
-        // 7. Form Handling 
-        const form = ui.detailsView.querySelector('#verification-form'); 
-        form.elements.isInfoCorrect.value = app.IsInfoCorrect || '';  
-        form.elements.isVideoCallDone.value = app.IsVideoCallDone || ''; 
-        form.elements.cast.value = app.cast || '';  
-        form.elements.verificationStatus.value = app.VerificationStatus || 'Pending';  
-        form.elements.verifierRemarks.value = app.VerifierRemarks || ''; 
-        form.elements.verifierName.value = app.VerifierName || '';  
-        form.elements.approvedLoanAmount.value = app.ApprovedLoanAmount || app.loanAmountRequested || ''; 
+        const form = ui.detailsView.querySelector('#verification-form');
+        form.elements.isInfoCorrect.value = app.IsInfoCorrect || '';
+        form.elements.isVideoCallDone.value = app.IsVideoCallDone || '';
+        form.elements.cast.value = app.cast || '';
+        form.elements.verificationStatus.value = app.VerificationStatus || 'Pending';
+        form.elements.verifierRemarks.value = app.VerifierRemarks || '';
+        form.elements.verifierName.value = app.VerifierName || '';
+        form.elements.approvedLoanAmount.value = app.ApprovedLoanAmount || app.loanAmountRequested || '';
 
-        form.addEventListener('submit', async (e) => { 
-            e.preventDefault();  
-            const btn = form.querySelector('#update-btn'); const statusEl = form.querySelector('#update-status'); 
-            const originalBtnHtml = btn.innerHTML; 
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> अपडेट करत आहे...'; btn.disabled = true; 
-            try { 
-                const formData = new FormData(form); 
-                const data = { action: 'updateVerification', row: currentApplicant.row }; 
-                for (let [k, v] of formData.entries()) data[k] = v; 
-                const result = await fetchJsonSafe(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) }, 60000, 0); 
-                if (result.status === 'success') { 
-                    applicantDetailsCache.delete(Number(currentApplicant.row)); 
-                    statusEl.style.color = 'var(--success-color)'; 
-                    statusEl.textContent = '✅ माहिती यशस्वीरित्या अपडेट झाली!'; 
+        const fillBtn = ui.detailsView.querySelector('#fill-req-amt');
+        if (fillBtn) {
+            fillBtn.addEventListener('click', () => {
+                form.elements.approvedLoanAmount.value = requestedVal;
+            });
+        }
 
-                    // Success state - spinner इथे थांबतो
-                    btn.innerHTML = '<i class="fas fa-check-circle"></i> अपडेट पूर्ण झाले';
-                    btn.style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('#update-btn');
+            const statusEl = form.querySelector('#update-status');
+            const originalBtnHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> अपडेट करत आहे...';
+            btn.disabled = true;
+            statusEl.textContent = '';
 
-                    // पूर्ण list पुन्हा server वरून आणू नका.
-                    // अनेक verifier एकाच वेळी update करत असतील तर हा बदल server load खूप कमी करतो.
-                    const localUpdate = {
-                        VerificationStatus: data.verificationStatus || 'Pending',
-                        IsInfoCorrect: data.isInfoCorrect || '',
-                        IsVideoCallDone: data.isVideoCallDone || '',
-                        cast: data.cast || '',
-                        ApprovedLoanAmount: data.approvedLoanAmount || '',
-                        VerifierRemarks: data.verifierRemarks || '',
-                        VerifierName: data.verifierName || ''
-                    };
-                    Object.assign(currentApplicant, localUpdate);
-                    const summaryRow = allApplicants.find(a => Number(a.row) === Number(currentApplicant.row));
-                    if (summaryRow) Object.assign(summaryRow, localUpdate);
-                    applicantDetailsCache.set(Number(currentApplicant.row), { ...currentApplicant });
-                    filterAndRender();
+            showActionLoader('व्हेरिफिकेशन माहिती अपडेट होत आहे...', `${app.customerName || 'ग्राहक'} - कृपया प्रतीक्षा करा`);
 
-                    // Button पुन्हा normal
-                    setTimeout(() => {
-                        btn.innerHTML = originalBtnHtml;
-                        btn.style.background = '';
-                        btn.disabled = false;
-                    }, 1500);
-                } else throw new Error(result.message || 'Update failed'); 
-            } catch (err) { 
-                statusEl.style.color = 'var(--danger-color)'; statusEl.textContent = `त्रुटी: ${err.message}`; 
-                btn.innerHTML = originalBtnHtml; btn.style.background = ''; btn.disabled = false; 
-            } 
-        }); 
-    } 
+            try {
+                const formData = new FormData(form);
+                const data = { action: 'updateVerification', row: currentApplicant.row };
+                for (const [k, v] of formData.entries()) data[k] = v;
 
-    function openTab(evt, tabName) { 
-        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active')); 
-        document.querySelectorAll('.tab-button').forEach(tb => tb.classList.remove('active')); 
-        document.getElementById(tabName).classList.add('active'); 
-        evt.currentTarget.classList.add('active'); 
-    } 
-</script> 
-</body> 
+                const result = await fetchJsonSafe(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) }, 60000, 0);
+                if (result.status !== 'success') throw new Error(result.message || 'Update failed');
+
+                applicantDetailsCache.delete(Number(currentApplicant.row));
+                statusEl.style.color = 'var(--success)';
+                statusEl.textContent = '✅ माहिती यशस्वीरित्या अपडेट झाली!';
+                showToast('व्हेरिफिकेशन माहिती अपडेट झाली!');
+
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> अपडेट पूर्ण झाले';
+                btn.style.background = 'var(--success)';
+
+                const localUpdate = {
+                    VerificationStatus: data.verificationStatus || 'Pending',
+                    IsInfoCorrect: data.isInfoCorrect || '',
+                    IsVideoCallDone: data.isVideoCallDone || '',
+                    cast: data.cast || '',
+                    ApprovedLoanAmount: data.approvedLoanAmount || '',
+                    VerifierRemarks: data.verifierRemarks || '',
+                    VerifierName: data.verifierName || ''
+                };
+                Object.assign(currentApplicant, localUpdate);
+                const summaryRow = allApplicants.find(a => Number(a.row) === Number(currentApplicant.row));
+                if (summaryRow) Object.assign(summaryRow, localUpdate);
+                applicantDetailsCache.set(Number(currentApplicant.row), { ...currentApplicant });
+                filterAndRender();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalBtnHtml;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 1400);
+            } catch (err) {
+                statusEl.style.color = 'var(--danger)';
+                statusEl.textContent = `त्रुटी: ${err.message}`;
+                showToast(`त्रुटी: ${err.message}`, 'error');
+                btn.innerHTML = originalBtnHtml;
+                btn.style.background = '';
+                btn.disabled = false;
+            } finally {
+                hideActionLoader();
+            }
+        });
+    }
+
+    function openTab(evt, tabName) {
+        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+        document.querySelectorAll('.tab-button').forEach(tb => tb.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+</script>
+</body>
 </html>
